@@ -181,3 +181,31 @@ html:not(.edu-ready) .ui-page > .edu-tools ~ .edu-bar { visibility: hidden; anim
 .edu-people__head > .edu-period { flex: none; max-width: 100%; margin: 0; }
 /* ملف الفصل: شريطا البحث فوق بعضهما (الأسر ثم الخدمة) بجوار أزرار الفصل */
 .ui-page:has(> .edu-class-body) > .edu-tools--bar > .edu-tools__search { grid-template-columns: minmax(0, 1fr); }
+/* (2026-11-30) المراحل: «إضافة مرحلة»، وقسم لكل مرحلة في «الفصول»، وعناوينها في قوائم الفصول */
+.edu-fab--stage { background: #b45309; }
+.edu-stage { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.edu-stage + .edu-stage { margin-top: .6rem; }
+.edu-stage__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; border-inline-start: 5px solid var(--ui-primary); padding: .15rem .65rem; }
+.edu-stage__head h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+.edu-stage__head h2 small { font-size: .8rem; font-weight: 600; color: #64748b; margin-inline-start: .35rem; }
+.edu-stage__empty { margin: 0; padding: .7rem 1rem; }
+@media (min-width: 992px) {
+    .edu-classes--stage { table-layout: fixed; width: 100%; }
+    .edu-classes--stage th:nth-child(1) { width: 4%; }
+    .edu-classes--stage th:nth-child(2) { width: 16%; }
+    .edu-classes--stage th:nth-child(3) { width: 9%; }
+    .edu-classes--stage th:nth-child(4) { width: 10%; }
+    .edu-classes--stage th:nth-child(5) { width: 9%; }
+    .edu-classes--stage th:nth-child(6) { width: 22%; }
+    .edu-classes--stage td { overflow-wrap: anywhere; }
+}
+.edu-strip__stage { flex: 0 0 auto; align-self: center; font-size: .78rem; font-weight: 800; color: #64748b; white-space: nowrap; }
+.edu-classes__menu > nav.edu-strip--menu .edu-strip__stage { flex: 0 0 100%; margin-top: .25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: .1rem; }
+.edu-stage-label { grid-column: 1 / -1; flex-basis: 100%; width: 100%; margin: .35rem 0 .1rem; font-size: .85rem; font-weight: 800; color: #64748b; }
+.edu-stages { display: flex; flex-direction: column; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.edu-stages li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: .5rem; }
+.edu-stages li:last-child { border-bottom: 0; padding-bottom: 0; }
+.edu-stages__body { display: flex; flex: 1 1 14rem; flex-wrap: wrap; align-items: baseline; gap: .5rem; min-width: 0; }
+.edu-stages__acts { display: flex; align-items: center; gap: .4rem; }
+.edu-stages__classes { display: flex; flex-wrap: wrap; gap: .3rem; flex-basis: 100%; }
+.edu-stages__classes a { border: 1px solid #cbd5e1; border-radius: 999px; padding: .1rem .65rem; font-size: .85rem; text-decoration: none; }
