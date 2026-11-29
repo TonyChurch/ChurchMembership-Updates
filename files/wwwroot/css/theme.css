@@ -1772,3 +1772,7 @@ tr.is-search-hidden {
 /* (2026-11-26) شعار «خدمة التربية الكنسية» في رأس صفحات مراحلها وفصولها (Partials/_ChurchEducationLogo) وصفحات حضور الفصول */
 .ce-logo { width: 64px; height: 64px; object-fit: contain; flex: 0 0 auto; }
 @media (max-width: 575px) { .ce-logo { width: 48px; height: 48px; } }
+
+/* «ضم» تحت رسالة تكرار الرقم القومي/التليفون أو الاسم: ربط السجل بملف موجود في البرنامج */
+.id-check__merge { padding: .1rem .7rem; font-size: .78rem; margin-inline-start: .35rem; vertical-align: middle; }
+.edu-dup__line { display: block; margin-top: .2rem; }

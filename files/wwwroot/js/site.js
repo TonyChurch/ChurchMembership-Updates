@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return params;
     };
 
-    const showMessage = (input, ok, message) => {
+    const showMessage = (input, ok, message, owner) => {
         let note = input.parentElement.querySelector(".id-check");
         if (!note) {
             note = document.createElement("small");
@@ -144,6 +144,20 @@ document.addEventListener("DOMContentLoaded", () => {
         note.classList.toggle("is-ok", ok && !!message);
         input.classList.toggle("is-invalid", !ok);
         input.setCustomValidity(ok ? "" : message || "قيمة غير صحيحة");
+        // «ضم»: الرقم مسجل لعضو (أو خادم) والنموذج يقبل الربط بملف موجود (data-owner-merge) فيُربط به بدل التكرار
+        const merge = input.form?.querySelector("[data-owner-merge]");
+        if (!ok && owner?.id && merge && merge.dataset.ownerMerge.split(" ").includes(owner.type)) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "ui-btn fin-btn-small id-check__merge";
+            button.textContent = "ضم";
+            button.title = `اربط هذا السجل بملف ${owner.name} الموجود في البرنامج`;
+            button.addEventListener("click", () => {
+                input.dispatchEvent(new CustomEvent("owner-merge", { bubbles: true, detail: owner }));
+                showMessage(input, true, "");
+            });
+            note.append(" ", button);
+        }
     };
 
     const fillFromNationalId = (input, data) => {
@@ -212,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (kind === "NationalId" && data.birthDate) fillFromNationalId(input, data);
             const genderError = kind === "NationalId" && data.ok && data.gender ? roleGenderError(input, data.gender) : "";
             if (genderError) { showMessage(input, false, genderError); return; }
-            showMessage(input, data.ok, data.ok ? (kind === "NationalId" && data.birthDate ? `✓ ${data.gender} · ${data.age} سنة` : "✓") : data.message);
+            showMessage(input, data.ok, data.ok ? (kind === "NationalId" && data.birthDate ? `✓ ${data.gender} · ${data.age} سنة` : "✓") : data.message, data.owner);
         } catch { /* الفحص الفوري اختياري؛ الحفظ يتحقق مرة أخرى */ }
     };
 

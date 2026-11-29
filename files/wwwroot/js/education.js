@@ -67,6 +67,52 @@ document.addEventListener('submit', function (event) {
             if (servant) servant.value = '';
             setLinked('');
         });
+        // «ضم»: ربط السجل بملف موجود في البرنامج (من رسالة تكرار الرقم القومي/التليفون في site.js، أو من الاسم المكرر أدناه)
+        function mergeWith(item) {
+            if (item.type === 'servant' && !servant) return;
+            member.value = item.type === 'member' ? item.id : '';
+            if (servant) servant.value = item.type === 'servant' ? item.id : '';
+            setLinked(item.name);
+            form.querySelectorAll('.edu-dup').forEach(function (el) { el.remove(); });
+        }
+        form.addEventListener('owner-merge', function (event) { mergeWith(event.detail); });
+        // الاسم مكتوب كما هو لعضو (أو خادم) مسجل في البرنامج: تنبيه وزر «ضم» بدل تسجيله مرة ثانية
+        var nameInput = form.querySelector('[data-edu-manual] input[name=Name]'), nameTimer;
+        if (nameInput) {
+            var checkName = function () {
+                form.querySelectorAll('.edu-dup').forEach(function (el) { el.remove(); });
+                if (!window.arabicKey) return; // من site.js الذي يُحمَّل بعد هذا الملف
+                var text = nameInput.value.trim(), key = window.arabicKey(text);
+                if (key.split(' ').filter(Boolean).length < 2 || member.value || (servant && servant.value)) return;
+                fetch(box.dataset.url + '?kind=' + (box.dataset.kind || '') + '&q=' + encodeURIComponent(text), { credentials: 'same-origin' })
+                    .then(function (r) { return r.json(); })
+                    .then(function (items) {
+                        if (nameInput.value.trim() !== text) return;
+                        var same = items.filter(function (item) { return window.arabicKey(item.name) === key && (item.type !== 'servant' || servant); });
+                        if (!same.length) return;
+                        var note = document.createElement('small');
+                        note.className = 'id-check is-error edu-dup';
+                        same.slice(0, 3).forEach(function (item, index) {
+                            var line = document.createElement('span');
+                            line.className = 'edu-dup__line';
+                            line.textContent = (index ? '' : 'الاسم مسجل بالفعل في البرنامج: ') + (item.type === 'servant' ? 'الخادم ' : 'العضو ') + item.name
+                                + (item.age != null ? ' · ' + item.age + ' سنة' : '') + (item.phone ? ' · ' + item.phone : '') + ' ';
+                            var b = document.createElement('button');
+                            b.type = 'button';
+                            b.className = 'ui-btn fin-btn-small id-check__merge';
+                            b.textContent = 'ضم';
+                            b.title = 'اربط هذا السجل بملف ' + item.name + ' الموجود في البرنامج';
+                            b.addEventListener('click', function () { mergeWith(item); });
+                            line.appendChild(b);
+                            note.appendChild(line);
+                        });
+                        nameInput.insertAdjacentElement('afterend', note);
+                    })
+                    .catch(function () { });
+            };
+            nameInput.addEventListener('input', function () { clearTimeout(nameTimer); nameTimer = setTimeout(checkName, 500); });
+            if (nameInput.value.trim()) checkName();
+        }
     });
 })();
 
