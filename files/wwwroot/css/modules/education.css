@@ -520,3 +520,6 @@ header.edu-head:not(.ch-head) > .edu-head__period { order: 6; flex: 1 1 100%; di
 .edu-bulk__name { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; font-weight: 800; }
 .edu-print__list .edu-bulk__buttons { flex-basis: 100%; }
 .edu-bulk__entry { margin: 0 0 .8rem; }
+/* (2026-11-30) «كشف درجات كل مرحلة»: سطر لكل مرحلة بزريه، وتحته ما يدخل الملف وما لا يدخل */
+.edu-bulk__stage > .edu-bulk__in, .edu-bulk__stage > .edu-bulk__skipped { flex-basis: 100%; margin: 0; font-size: .85rem; }
+.edu-bulk__in { color: #0f766e; }
