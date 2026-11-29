@@ -44,6 +44,8 @@ body.sheet-body .cert-tools a { color: #0f766e; border-color: #7fcabf; }
 .sheet__table .sheet__n { width: 9mm; }
 .sheet__table .sheet__name { min-width: 42mm; text-align: start; font-weight: 700; }
 .sheet__table thead .sheet__name { text-align: start; }
+.sheet__table .sheet__note { width: 18%; min-width: 34mm; overflow-wrap: break-word; }
+.sheet__table td.sheet__note { text-align: start; font-size: .78rem; }
 .sheet__table td.sheet__fail { color: #9b1c1c; background: #fde0e0 !important; font-weight: 800; }
 .sheet__total { font-weight: 800; }
 .sheet__total small { display: block; font-weight: 400; font-size: .7rem; color: #64748b; }
