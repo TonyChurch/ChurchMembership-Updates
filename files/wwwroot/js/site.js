@@ -332,13 +332,105 @@ document.addEventListener("change", event => {
         });
         buttons.forEach(button => button.setAttribute("aria-label", unread ? `الإشعارات: ${unread} جديد` : "الإشعارات"));
     };
+    // تبويب «الجديد في البرنامج»: تعديلات البرنامج بتواريخها، الأحدث أولًا (تُطلب عند فتح القائمة لا مع كل صفحة)
+    const newsSeenKey = "activity-news-seen";
+    const readNewsSeen = () => { try { return localStorage.getItem(newsSeenKey) || ""; } catch { return ""; } };
+    const writeNewsSeen = value => { try { localStorage.setItem(newsSeenKey, value); } catch { /* يكفي هذه الجلسة */ } };
+    // newsMark: آخر ما رآه المستخدم قبل فتح التبويب، فيبقى الجديد ملوّنًا ما دامت القائمة مفتوحة
+    let tab = "users", news = null, newsFailed = false, newsMark = null;
+    // قبل أول زيارة للتبويب يُعد الإصدار الأخير وحده جديدًا، لا السجل كله
+    const isFresh = (release, index, seen) => seen ? release.version > seen : index === 0;
+    const loadNews = all => fetch(`/api/activity/whats-new${all ? "?all=1" : ""}`, { headers: { Accept: "application/json" } })
+        .then(response => response.ok ? response.json() : null)
+        .catch(() => null)
+        .then(answer => {
+            newsFailed = !answer;
+            if (answer) news = answer;
+            if (!panel.hidden) render();
+        });
+    const dayName = release => {
+        const [year, month, day] = String(release.date || "").slice(0, 10).split("-").map(Number);
+        return year ? new Date(year, month - 1, day).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "";
+    };
+    const message = text => {
+        const line = document.createElement("p");
+        line.textContent = text;
+        panel.append(line);
+    };
+    const renderTabs = () => {
+        const bar = document.createElement("div");
+        bar.className = "activity-panel__tabs";
+        bar.setAttribute("role", "tablist");
+        const seen = readNewsSeen();
+        const count = tab === "news" || !news ? 0
+            : news.releases.filter((release, index) => isFresh(release, index, seen)).reduce((sum, release) => sum + release.notes.length, 0);
+        [["users", "إضافات المستخدمين"], ["news", "الجديد في البرنامج"]].forEach(([key, label]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = tab === key ? "activity-panel__tab is-active" : "activity-panel__tab";
+            button.setAttribute("role", "tab");
+            button.setAttribute("aria-selected", tab === key ? "true" : "false");
+            button.textContent = label;
+            if (key === "news" && count) {
+                const badge = document.createElement("b");
+                badge.textContent = count > 99 ? "99+" : count;
+                button.append(badge);
+            }
+            button.addEventListener("click", () => {
+                tab = key;
+                render();
+                panel.scrollTop = 0;
+            });
+            bar.append(button);
+        });
+        panel.append(bar);
+    };
+    const renderNews = () => {
+        if (!news) {
+            message(newsFailed ? "تعذر تحميل الجديد في البرنامج. اقفل القائمة وافتحها مرة أخرى." : "جارٍ التحميل...");
+            return;
+        }
+        if (!news.releases.length) { message("لا توجد تعديلات مسجلة بعد."); return; }
+        if (newsMark === null) {
+            newsMark = readNewsSeen();
+            writeNewsSeen(news.releases[0].version);
+        }
+        let day = null, items = null;
+        news.releases.forEach((release, index) => {
+            const name = dayName(release);
+            if (name !== day) {
+                day = name;
+                const title = document.createElement("strong");
+                title.className = "activity-news__day";
+                title.textContent = name;
+                items = document.createElement("ul");
+                items.className = "activity-news__list";
+                panel.append(title, items);
+            }
+            release.notes.forEach(note => {
+                const item = document.createElement("li");
+                if (isFresh(release, index, newsMark)) item.className = "is-new";
+                // بعض الأسطر مكتوبة بشرطة في أولها، والقائمة تضع علامتها
+                item.textContent = note.replace(/^\s*-\s*/, "");
+                items.append(item);
+            });
+        });
+        if (news.more > 0) {
+            const more = document.createElement("button");
+            more.type = "button";
+            more.className = "activity-news__more";
+            more.textContent = "عرض كل التعديلات السابقة";
+            more.addEventListener("click", () => { more.disabled = true; more.textContent = "جارٍ التحميل..."; loadNews(true); });
+            panel.append(more);
+        }
+    };
+    // usersMark: آخر ما رآه قبل فتح القائمة، فيبقى الجديد ملوّنًا عند إعادة الرسم (تبديل التبويب أو وصول «الجديد»)
+    let usersMark = "";
     const render = () => {
-        const seen = readSeen();
+        const seen = usersMark;
         panel.replaceChildren();
-        const title = document.createElement("strong");
-        title.className = "activity-panel__title";
-        title.textContent = "الإضافات الجديدة من المستخدمين";
-        panel.append(title);
+        renderTabs();
+        if (tab === "news") { renderNews(); return; }
         if (list.length === 0) {
             const empty = document.createElement("p");
             empty.textContent = "لا توجد إضافات من المستخدمين الآخرين في آخر أسبوعين.";
@@ -365,6 +457,10 @@ document.addEventListener("change", event => {
     };
     const toggle = button => {
         if (!panel.hidden && opener === button) { close(); return; }
+        // تفتح دائمًا على إضافات المستخدمين كما كانت
+        tab = "users";
+        newsMark = null;
+        usersMark = readSeen();
         render();
         // القائمة تنفتح بجوار القائمة الجانبية من جهة الصفحة، وعلى الموبايل تحت الجرس
         const box = button.getBoundingClientRect();
@@ -381,8 +477,10 @@ document.addEventListener("change", event => {
         panel.hidden = false;
         opener = button;
         buttons.forEach(item => item.setAttribute("aria-expanded", item === button ? "true" : "false"));
+        panel.scrollTop = 0;
         if (list.length) writeSeen(list[0].at);
         refreshBadge();
+        if (!news) loadNews(false);
     };
     const build = () => {
         searches.forEach(search => {
@@ -393,7 +491,7 @@ document.addEventListener("change", event => {
             button.type = "button";
             button.className = "activity-bell activity-bell--side";
             button.setAttribute("aria-expanded", "false");
-            button.title = "الإشعارات: ما أضافه المستخدمون";
+            button.title = "الإشعارات: ما أضافه المستخدمون، والجديد في البرنامج";
             const icon = document.createElement("i");
             icon.className = "bi bi-bell-fill";
             icon.setAttribute("aria-hidden", "true");

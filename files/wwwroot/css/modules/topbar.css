@@ -307,10 +307,90 @@ body.sidebar-collapsed .right-sidebar--desktop .right-sidebar__user-toggle {
     box-shadow: 0 16px 40px rgba(15, 23, 42, .18);
 }
 
-.activity-panel__title {
-    display: block;
-    padding: 4px 6px 10px;
+/* تبويبا القائمة: يبقيان ظاهرين أعلاها أثناء السحب */
+.activity-panel__tabs {
+    position: sticky;
+    top: -10px;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: -10px -10px 8px;
+    padding: 10px;
+    border-bottom: 1px solid rgba(59, 91, 253, .18);
+    background: var(--ui-surface, #fff);
+}
+
+.activity-panel__tab {
+    min-height: 38px;
+    padding: 6px;
+    border: 1px solid rgba(59, 91, 253, .18);
+    border-radius: 10px;
+    background: transparent;
     color: var(--ui-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.activity-panel__tab.is-active {
+    border-color: var(--ui-primary);
+    background: var(--ui-primary);
+    color: #fff;
+}
+
+.activity-panel__tab b {
+    display: inline-block;
+    min-width: 18px;
+    margin-inline-start: 6px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    line-height: 18px;
+}
+
+.activity-news__day {
+    display: block;
+    padding: 8px 6px 4px;
+    color: var(--ui-primary);
+    font-size: 13px;
+}
+
+.activity-news__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.activity-news__list li {
+    margin-bottom: 4px;
+    padding: 6px 10px;
+    border-inline-start: 3px solid rgba(59, 91, 253, .25);
+    border-radius: 6px;
+    color: var(--ui-text);
+    font-size: 13.5px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.activity-news__list li.is-new {
+    border-inline-start-color: var(--ui-primary);
+    background: rgba(59, 91, 253, .1);
+}
+
+.activity-news__more {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px dashed rgba(59, 91, 253, .4);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ui-primary);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .activity-panel p {
