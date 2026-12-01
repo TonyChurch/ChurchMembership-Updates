@@ -895,3 +895,7 @@ a.roster-del__btn {
 /* (2026-11-25) الصفحة لا تتسع أكثر من الشاشة على الموبايل (كانت بطاقات الفصول تدفعها 431px على شاشة 375) */
 .roster-page { grid-template-columns: minmax(0, 1fr); }
 .roster-cards > li, .roster-card { min-width: 0; }
+.stage-card--dup { background: var(--ui-surface); color: #b45309; border: 1.5px solid #f59e0b; }
+.stage-card--dup:hover { color: #92400e; background: #fffbeb; filter: none; }
+.stage-card--dup-none { color: #15803d; border-color: #86efac; cursor: default; }
+.roster-find { margin: .25rem 0 .75rem; }

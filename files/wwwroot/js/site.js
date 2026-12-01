@@ -1510,7 +1510,8 @@ document.addEventListener("submit", event => {
 (() => {
     const setup = () => {
         const main = document.querySelector(".app-main");
-        if (!main || main.querySelector("input[type=search], input[name=search], input[name=q], input[data-servant-search]")) return;
+        // data-keep-auto-search: خانة بحث أسر خاصة بالصفحة (قائمة الفصل) لا تُلغي بحث الجدول التلقائي
+        if (!main || main.querySelector("input[type=search]:not([data-keep-auto-search]), input[name=search]:not([data-keep-auto-search]), input[name=q]:not([data-keep-auto-search]), input[data-servant-search]")) return;
         main.querySelectorAll("table").forEach((table) => {
             if (table.closest("[data-no-auto-search]") || table.parentElement.closest("td, th")) return;
             const rows = [...table.tBodies].flatMap((body) => [...body.rows]);
