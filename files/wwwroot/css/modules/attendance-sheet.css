@@ -103,3 +103,9 @@ td.as-name { text-align: right; font-weight: 600; white-space: nowrap; }
 .as-table.as-table--grades .as-notes { width: 30mm; }
 .as-table.as-table--subs th:not(.as-name):not(.as-notes):not(.as-n) { width: 26mm; }
 .as-table.as-table--subs .as-notes { width: 36mm; }
+
+/* عمود التليفون في الكشوف المطبوعة */
+.as-phone { width: 22mm; font-size: .72rem; white-space: nowrap; text-align: center; }
+td.as-phone { font-weight: 500; }
+.as-col-phone { width: 20mm; }
+.as-table--weeks td.as-phone { font-size: .68rem; }
