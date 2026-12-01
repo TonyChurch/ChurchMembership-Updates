@@ -2108,6 +2108,14 @@
 .bsv-summary__chip.is-active { border-color: #db2777; background: #fce7f3; }
 .bsv-title { display: flex; align-items: center; gap: .5rem; font-size: 1rem; font-weight: 800; padding: .8rem 1rem 0; }
 .bsv-title small { color: #64748b; font-weight: 600; }
+/* بحث سجل الخدمات المعروض بالاسم (Services.cshtml)؛ الإخفاء على الشاشة وحدها فالطباعة تبقى للسجل كله */
+.bsv-find { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: .6rem 1rem; }
+.bsv-find__box { display: flex; flex: 0 1 32rem; align-items: center; gap: .5rem; min-width: min(100%, 16rem); margin: 0; padding: .2rem .9rem; border: 2px solid #db2777; border-radius: 999px; background: #fdf2f8; color: #9d174d; }
+.bsv-find__box:focus-within { box-shadow: 0 0 0 4px rgba(219, 39, 119, .16); background: #fff; }
+.bsv-find__box .form-control { flex: 1; min-width: 0; min-height: 2.2rem; padding: .1rem .2rem; border: 0; background: transparent; box-shadow: none; }
+.bsv-find__count { color: #9d174d; font-size: .85rem; font-weight: 800; }
+.bsv-find__count.is-none { color: #b91c1c; }
+@media screen { .bsv-table tr.bsv-find-hidden { display: none !important; } }
 .bsv-actions { display: inline-flex; gap: .25rem; }
 .bsv-actions form { margin: 0; }
 @media print {

@@ -179,3 +179,28 @@
 .nursery-ledger tr.is-out td:nth-child(5) { color: #a32b2b; font-weight: 700; }
 .nursery-ledger tr.is-current td { background: #fff3dc; }
 .nursery-ledger tr.is-quiet td { color: #8a93a6; }
+/* ملاحظات ومواعيد الحضانة: التاريخ يمينًا، ثم العنوان والتفاصيل، ثم التعديل والحذف */
+.nursery-notes { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.nursery-note { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; align-items: start; gap: .5rem .9rem; padding: .65rem .8rem; border: 1px solid #f3e2c4; border-inline-start: 4px solid #e08a1e; border-radius: .8rem; background: #fff; }
+.nursery-note.is-today { border-color: #9fd8b6; border-inline-start-color: #136c3a; background: #f1fbf5; }
+.nursery-note.is-past { border-inline-start-color: #cbd5e1; background: #f8fafc; }
+.nursery-note__date { display: grid; }
+.nursery-note__date b { color: #8a5200; }
+.nursery-note__date span { color: #6b7690; font-size: .85rem; }
+.nursery-note__body { min-width: 0; overflow-wrap: anywhere; }
+.nursery-note__body strong { margin-inline-end: .4rem; font-size: 1.02rem; }
+.nursery-note__body p { margin: .3rem 0 0; color: #334155; white-space: pre-line; }
+.nursery-note__tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; gap: .35rem; }
+.nursery-note__tools form { margin: 0; }
+.nursery-note__edit summary { list-style: none; cursor: pointer; }
+.nursery-note__edit summary::-webkit-details-marker { display: none; }
+.nursery-note__edit[open] { flex: 1 1 0; min-width: 0; }
+.nursery-note__edit[open] form { margin-top: .5rem; }
+/* عند التعديل ينزل النموذج بعرض البطاقة كلها */
+.nursery-note:has(.nursery-note__edit[open]) .nursery-note__tools { grid-column: 1 / -1; }
+@media (max-width: 767.98px) {
+    .nursery-note { grid-template-columns: minmax(0, 1fr); }
+    .nursery-note__date { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+    .nursery-note__tools { justify-content: flex-start; }
+    .nursery-note__edit[open] { flex-basis: 100%; }
+}
