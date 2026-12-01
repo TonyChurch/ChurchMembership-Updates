@@ -349,7 +349,7 @@
         padding: .45rem .55rem;
     }
 
-    .topbar .topbar__cross { width: 56px; }
+    .topbar .topbar__cross { width: 46px; }
 
     .topbar .topbar__menu { order: 2; }
 
@@ -386,7 +386,7 @@
 
 @media (min-width: 1100px) and (max-width: 1499.98px) {
     .topbar .topbar__brand { flex-basis: 322px; padding: .6rem .45rem; gap: .35rem; }
-    .topbar .topbar__cross { width: 92px; }
+    .topbar .topbar__cross { width: 68px; }
     /* البطاقة هنا أطول، فتكبر الأشرطة لتملأ ارتفاعها */
     .topbar .topbar__brand-copy { row-gap: .6rem; }
     .topbar .topbar-church-clock { gap: .4rem; }
@@ -396,12 +396,12 @@
 /* عند أضيق العرض تضيق البطاقة قليلًا فلا تلتف أزرار اللوحة ولا يطول الرأس */
 @media (min-width: 1100px) and (max-width: 1249.98px) {
     .topbar .topbar__brand { flex-basis: 300px; padding-inline: .35rem; gap: .25rem; }
-    .topbar .topbar__cross { width: 80px; }
+    .topbar .topbar__cross { width: 60px; }
 }
 
 @media (min-width: 1500px) {
     .topbar .topbar__brand { flex-basis: 346px; padding: .6rem .45rem; gap: .4rem; }
-    .topbar .topbar__cross { width: 112px; }
+    .topbar .topbar__cross { width: 80px; }
     .topbar .topbar-church-clock { gap: .35rem; }
     .topbar .topbar-church-clock > span { padding-block: .24rem; }
 }
