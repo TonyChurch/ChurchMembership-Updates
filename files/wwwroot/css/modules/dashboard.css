@@ -490,3 +490,40 @@ a.fp-action { text-decoration: none; }
     .dashx-hero__top .dashx-hero__actions { order: 5; flex-basis: 100%; justify-content: flex-start; }
 }
 .dashx-hero__top .dashx-hero__actions { min-width: 0; flex-wrap: wrap; }
+
+/* ---------- صف الأرقام: سبع بطاقات في سطر واحد، آخرها «المناسبات» ---------- */
+.dashx-hero__kpis { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; }
+.dashx-hero__kpis a { column-gap: .4rem; padding: .4rem .55rem; border-radius: 14px; }
+.dashx-hero__kpis i { width: 1.9rem; height: 1.9rem; border-radius: 10px; font-size: .95rem; }
+.dashx-hero__kpis b { font-size: 1.1rem; }
+.dashx-hero__kpis span { overflow: hidden; font-size: .78rem; white-space: nowrap; text-overflow: ellipsis; }
+.dashx-hero__kpis a.dashx-hero__events { position: relative; color: #3a2400; background: linear-gradient(135deg, #ffe7a3, #ffc94d); box-shadow: 0 0 0 2px #fff3cf, 0 6px 16px rgba(255, 190, 40, .45); }
+.dashx-hero__kpis a.dashx-hero__events:hover { color: #3a2400; }
+.dashx-hero__kpis .dashx-hero__events i { color: #fff; background: #c2255c; }
+.dashx-hero__kpis .dashx-hero__events b { color: #8a1446; }
+.dashx-hero__events em { position: absolute; top: -.5rem; inset-inline-end: .4rem; padding: 0 .45rem; color: #fff; background: #c2255c; border-radius: 999px; font-size: .68rem; font-style: normal; font-weight: 800; }
+@media (max-width: 1199.98px) { .dashx-hero__kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .dashx-hero__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashx-hero__kpis a.dashx-hero__events { grid-column: 1 / -1; } }
+
+/* ---------- شريط الحالات: الحالات يمينًا و«بحث في كل البرنامج» في باقي السطر ---------- */
+.dash > .dashx-status { position: relative; z-index: 5; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .6rem 1.4rem; overflow: visible; }
+.dashx-status__items { grid-column: 1; grid-row: 1; }
+.dashx-find { position: relative; grid-column: 2; grid-row: 1; min-width: 0; }
+.dashx-status .dash-bar { grid-column: 1 / -1; }
+.dashx-find__box { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .1rem .9rem; background: #f6f3fd; border: 2px solid #7a3db8; border-radius: 999px; }
+.dashx-find__box:focus-within { background: #fff; box-shadow: 0 0 0 4px rgba(122, 61, 184, .16); }
+.dashx-find__box > i { color: #7a3db8; font-size: 1.15rem; }
+.dashx-find__input { flex: 1; min-width: 0; padding: .5rem 0; font: inherit; font-weight: 700; color: inherit; background: none; border: 0; outline: 0; }
+.dashx-find__input::placeholder { color: #7b7494; font-weight: 600; }
+.dashx-find__panel { position: absolute; top: calc(100% + .4rem); inset-inline: 0; z-index: 30; max-height: min(70vh, 34rem); overflow-y: auto; overscroll-behavior: contain; padding: .4rem; text-align: start; background: #fff; border: 1px solid #d9d0f0; border-radius: 16px; box-shadow: 0 18px 44px rgba(33, 20, 80, .22); }
+.dashx-find__head { display: flex; align-items: center; gap: .45rem; margin: .35rem 0 .15rem; padding: .25rem .6rem; color: #4b2fb0; background: #f3effd; border-radius: 8px; font-size: .82rem; font-weight: 800; }
+.dashx-find__head a { margin-inline-start: auto; font-size: .78rem; }
+.dashx-find__item { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; padding: .4rem .7rem; color: inherit; text-decoration: none; border-radius: 8px; }
+.dashx-find__item strong { font-size: .9rem; }
+.dashx-find__item small { color: #6b7488; font-size: .76rem; }
+.dashx-find__item:hover, .dashx-find__item.is-active { color: inherit; background: #ece5fc; }
+.dashx-find__note { margin: 0; padding: .7rem; color: #6b7488; text-align: center; font-size: .88rem; }
+@media (max-width: 991.98px) {
+    .dash > .dashx-status { grid-template-columns: minmax(0, 1fr); }
+    .dashx-find { grid-column: 1; grid-row: 2; }
+}

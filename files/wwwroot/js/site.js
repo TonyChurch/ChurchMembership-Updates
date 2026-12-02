@@ -1355,7 +1355,8 @@ document.addEventListener("change", event => {
     if (document.body.classList.contains("portal-body") || document.body.classList.contains("no-export") || location.pathname.toLowerCase().startsWith("/account")) return;
     const page = document.querySelector("main .ui-page, main .container-fluid, main");
     const header = page?.querySelector(".ui-page-header") || page?.querySelector("h1")?.parentElement;
-    if (!page || !header || header.querySelector(".page-export")) return;
+    // data-no-export على عنصر يحيط برأس الصفحة: بلا زر تصدير (لوحة التحكم)
+    if (!page || !header || header.closest("[data-no-export]") || header.querySelector(".page-export")) return;
 
     const visibleTables = () => [...page.querySelectorAll("table")].filter(table => table.offsetParent !== null && !table.closest(".no-print, .modal, [hidden]") && table.rows.length > 0);
     const hasOwnExcel = [...page.querySelectorAll("a, button")].some(item => /excel/i.test(item.textContent) && !item.closest(".page-export"));

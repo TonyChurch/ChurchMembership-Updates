@@ -63,6 +63,9 @@
             .sort(byCloseness);
     }
 
+    // بحث الصفحات نفسه لخانة «بحث في كل البرنامج» بلوحة التحكم (dashboard-search.js)
+    window.appSearchPages = async query => { await load(); return words(query).length ? search(query).map(result => result.item) : []; };
+
     // نتائج مباشرة من الأعضاء والأسر (بصلاحيات المستخدم نفسها لأنها صفحاته)، مرتبة بالأقرب
     let people = { query: '', items: [] };
     let peopleTimer = 0;
