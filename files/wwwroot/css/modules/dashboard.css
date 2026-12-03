@@ -527,3 +527,51 @@ a.fp-action { text-decoration: none; }
     .dash > .dashx-status { grid-template-columns: minmax(0, 1fr); }
     .dashx-find { grid-column: 1; grid-row: 2; }
 }
+
+/* ---------- ترتيب الترحيب (2026-12-03): الاسم وحال اليوم والأيقونات، ثم الأزرار بعرض كامل، ثم الأرقام ---------- */
+.dashx-hero__top { flex-wrap: wrap; }
+.dashx-hero__hello { flex: 1 1 auto; }
+.dashx-hero__top .dashx-hero__actions { order: 5; flex-basis: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .4rem; padding-top: .75rem; border-top: 1px solid rgba(255, 255, 255, .18); }
+.dashx-hero__top .dashx-hero__actions a { justify-content: center; min-width: 0; min-height: 2.3rem; white-space: nowrap; border-radius: 12px; }
+.dashx-hero__kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1199.98px) { .dashx-hero__kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) {
+    .dashx-hero__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashx-hero__top .dashx-hero__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashx-hero__season b, .dashx-hero__season span, .dashx-hero__hello h1 { white-space: normal; }
+}
+
+/* ---------- المناسبات تحت الترحيب: الفترة ثم النوع ثم قائمة بأعمدة ---------- */
+.dashx-events .fp-card-head { flex-wrap: wrap; gap: .6rem 1rem; }
+.dashx-events__periods { display: flex; flex-wrap: wrap; gap: .5rem; margin-inline-end: auto; }
+.dashx-events__periods .fp-alert { display: inline-flex; flex-direction: row; align-items: center; gap: .55rem; padding: .35rem .9rem; }
+.dashx-events__periods .fp-alert span { min-width: 1.7rem; padding: 0 .4rem; text-align: center; background: rgba(255, 255, 255, .75); border-radius: 999px; font-weight: 800; }
+.dashx-events__kinds { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .2rem .7rem; }
+.dashx-kind { --kind: #5b46dc; display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; font: inherit; font-size: .84rem; font-weight: 800; color: #26304f; background: #fff; border: 1px solid color-mix(in srgb, var(--kind) 30%, #fff); border-radius: 999px; cursor: pointer; }
+.dashx-kind i { color: var(--kind); }
+.dashx-kind b { min-width: 1.5rem; padding: 0 .35rem; text-align: center; color: var(--kind); background: color-mix(in srgb, var(--kind) 12%, #fff); border-radius: 999px; font-size: .76rem; }
+.dashx-kind.is-empty { opacity: .55; }
+.dashx-kind.is-selected { color: #fff; background: var(--kind); border-color: transparent; opacity: 1; }
+.dashx-kind.is-selected i { color: #fff; }
+.dashx-kind--birthday { --kind: #db2777; }
+.dashx-kind--wedding { --kind: #e11d48; }
+.dashx-kind--ordination { --kind: #7c3aed; }
+.dashx-kind--repose { --kind: #475569; }
+.dashx-kind--sacrament { --kind: #2563eb; }
+.dashx-kind--service { --kind: #0f9d77; }
+.dashx-kind--reminder { --kind: #b45309; }
+.dashx-kind--other { --kind: #a16207; }
+.dashx-events .fp-events__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.dashx-events .events-row { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: .6rem; margin: 0; }
+.dashx-events .events-row[hidden] { display: none; }
+.dashx-events__end { display: flex; align-items: center; gap: .3rem; }
+.dashx-events__more { display: block; margin: .7rem auto 0; }
+.dashx-events__more[hidden] { display: none; }
+@media (max-width: 575.98px) {
+    .dashx-events .events-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .dashx-events .events-row__icon { display: none; }
+    .dashx-events__end { flex-direction: column; align-items: flex-end; }
+    .dashx-events__periods .fp-alert { padding-inline: .6rem; }
+}
+@media (min-width: 992px) { .dashx-hero__top .dashx-hero__actions { display: flex; flex-wrap: nowrap; } .dashx-hero__top .dashx-hero__actions a { flex: 1 1 auto; padding-inline: .45rem; font-size: .8rem; } }
+@media (max-width: 575.98px) { .dashx-hero__top .dashx-hero__actions a:last-child:nth-child(odd) { grid-column: 1 / -1; } }

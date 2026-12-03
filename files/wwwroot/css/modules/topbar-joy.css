@@ -121,8 +121,8 @@
         grid-template-areas:
             "identity identity"
             "commands commands"
-            "shortcuts shortcuts"
-            "morning evening";
+            "morning evening"
+            "synaxar bible";
         gap: .4rem .7rem;
         padding: .7rem .9rem .6rem;
         background: linear-gradient(135deg, #e6ecff 0%, #f1e6ff 52%, #ffeedd 100%);
@@ -182,11 +182,17 @@
         font-size: .7rem;
     }
 
-    /* أزرار التنقل */
+    /* أزرار التنقل: صفّان متوازنان (أربعة ثم ثلاثة في الوسط) */
     .topbar .topbar-family-commands {
         grid-area: commands;
+        display: flex;
         flex-wrap: wrap;
-        gap: .3rem;
+        justify-content: center;
+        justify-self: center;
+        align-content: center;
+        width: 100%;
+        max-width: 30rem;
+        gap: .4rem;
         background: transparent;
     }
 
@@ -195,9 +201,12 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        flex: 0 0 calc(25% - .3rem);
+        min-width: 0;
         min-height: 32px;
         gap: .3rem;
-        padding: .2rem .55rem;
+        padding: .2rem .35rem;
+        white-space: nowrap;
         color: #26304f;
         background: #fff;
         border: 1px solid color-mix(in srgb, var(--chip) 28%, #fff);
@@ -245,17 +254,16 @@
         cursor: default;
     }
 
-    /* السنكسار والكتاب المقدس */
-    .topbar .topbar-spiritual-shortcuts {
-        grid-area: shortcuts;
-        flex-wrap: wrap;
-        width: auto;
-        margin: 0;
-        gap: .5rem;
-    }
+    /* السنكسار تحت خلوة الصباح، والكتاب المقدس تحت خلوة المساء */
+    .topbar .topbar-spiritual-shortcuts { display: contents; }
+    .topbar .topbar-spiritual-shortcut--synaxar { grid-area: synaxar; }
+    .topbar .topbar-spiritual-shortcut--bible { grid-area: bible; }
 
     .topbar .topbar-spiritual-shortcut {
-        flex: 0 1 auto;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
         min-height: 32px;
         padding: .2rem .9rem;
         border: 0;
@@ -329,7 +337,8 @@
         grid-template-areas:
             "morning identity evening"
             "morning commands evening"
-            "morning shortcuts evening";
+            "synaxar commands bible";
+        grid-template-rows: auto 1fr auto;
         align-items: center;
     }
 }
