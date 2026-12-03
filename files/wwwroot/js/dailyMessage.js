@@ -2,6 +2,8 @@
     const hosts = Array.from(document.querySelectorAll("[data-daily-message]"));
     if (!hosts.length) return;
 
+    // آية اليوم والقول الآبائي المعتمد من الخادم (/p/daily). القائمتان هنا احتياطيتان: الآيات عند تعذر الاتصال،
+    // والأقوال إلى أن يعتمد أبونا أقوالًا موثقة من صفحة «ملف الفترة».
     const verses = [
         "أحبوا بعضكم بعضًا كما أحببتكم أنا. يوحنا 15: 12",
         "أما أنا وبيتي فنعبد الرب. يشوع 24: 15",
@@ -32,6 +34,12 @@
         copticFormatter = null;
     }
 
+    let server = null;
+    const ready = fetch("/p/daily", { headers: { Accept: "application/json" } })
+        .then((response) => response.ok ? response.json() : null)
+        .then((data) => { server = data; })
+        .catch(() => { server = null; });
+
     hosts.forEach((host) => {
         const interval = Math.max(1, Number(host.dataset.changeInterval) || 60);
         const mode = host.dataset.contentMode || "تلقائي";
@@ -42,8 +50,8 @@
         const refresh = () => {
             const now = new Date();
             const slot = Math.floor(now.getTime() / (interval * 60000));
-            let verse = verses[slot % verses.length];
-            let father = fathers[slot % fathers.length];
+            let verse = server?.verse || verses[slot % verses.length];
+            let father = server?.father || fathers[slot % fathers.length];
             if (mode === "يدوي") {
                 verse = manualVerse || verse;
                 father = manualFather || father;
@@ -51,14 +59,26 @@
                 if (manualVerse && slot % 2 === 0) verse = manualVerse;
                 if (manualFather && slot % 2 === 0) father = manualFather;
             }
-            const isVirginFast = now.getMonth() === 7 && now.getDate() >= 7 && now.getDate() <= 21;
-            setText("[data-daily-message-occasion]", isVirginFast ? "صوم السيدة العذراء" : "زمن روحي في حياة الكنيسة");
+            const documented = Boolean(server?.father) && father === server.father;
+            host.querySelectorAll("[data-daily-message-fathers-source]").forEach((element) => {
+                element.textContent = documented ? server.fatherSource || "" : "";
+                if (documented && server.fatherUrl) {
+                    element.dataset.url = server.fatherUrl;
+                    if (element.tagName === "A") element.href = server.fatherUrl;
+                } else {
+                    delete element.dataset.url;
+                    element.removeAttribute("href");
+                }
+            });
+            setText("[data-daily-message-occasion]", server?.occasion || "زمن روحي في حياة الكنيسة");
             setText("[data-daily-message-synaxar]", "اضغط لقراءة تذكار اليوم");
             setText("[data-daily-message-verse]", verse);
             setText("[data-daily-message-fathers]", father);
             if (copticFormatter) setText("[data-daily-message-coptic]", copticFormatter.format(now).replace(/\s*AM\s*$/i, " ش"));
         };
-        refresh();
-        window.setInterval(refresh, Math.min(interval * 60000, 60000));
+        ready.then(() => {
+            refresh();
+            window.setInterval(refresh, Math.min(interval * 60000, 60000));
+        });
     });
 })();

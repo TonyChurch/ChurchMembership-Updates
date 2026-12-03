@@ -514,51 +514,49 @@ body.sidebar-collapsed .app-shell__sidebar {
     overflow: hidden;
 }
 
-.daily-spiritual-strip__viewport {
-    width: 100%;
-    overflow: hidden;
-}
-
-.daily-spiritual-strip__track {
+/* رسالة واحدة تظهر بهدوء ثم تتبدل (daily-strip.js)، والضغط يفتح التفاصيل */
+.daily-strip { display: flex; align-items: center; gap: .6rem; padding-inline: .75rem; }
+.daily-strip__stage { display: grid; flex: 1 1 auto; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.daily-spiritual-strip__message {
+    grid-area: 1 / 1;
     display: flex;
     align-items: center;
-    width: max-content;
-    min-width: 200%;
-    min-height: 36px;
-    animation: daily-spiritual-scroll var(--daily-strip-speed, 55s) linear infinite;
-    will-change: transform;
-}
-
-.daily-spiritual-strip:hover .daily-spiritual-strip__track { animation-play-state: paused; }
-
-.daily-spiritual-strip__message {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
+    justify-content: center;
     gap: .48rem;
-    padding-inline: 1.35rem;
-    color: #40536b;
+    min-width: 0;
+    min-height: 36px;
+    padding: .2rem .35rem;
+    border: 0;
+    background: none;
+    color: var(--daily-strip-text, #40536b);
     font-family: Tahoma, Arial, sans-serif;
-    font-size: .82rem;
+    font-size: .84rem;
     font-weight: 700;
-    line-height: 1.25;
-    white-space: nowrap;
+    line-height: 1.5;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .7s ease, visibility .7s ease;
 }
-
-.daily-spiritual-strip__message { color: var(--daily-strip-text, #40536b); }
-.daily-spiritual-strip__message strong { color: var(--daily-strip-heading, #9a6a12); font-weight: 900; }
-.daily-spiritual-strip__message i { color: #c28b22; font-size: .9rem; }
+.daily-spiritual-strip__message.is-active { opacity: 1; visibility: visible; }
+.daily-spiritual-strip__message strong { flex: 0 0 auto; color: var(--daily-strip-heading, #9a6a12); font-weight: 900; }
+.daily-spiritual-strip__message > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daily-spiritual-strip__message i { flex: 0 0 auto; color: #c28b22; font-size: .9rem; }
 .daily-spiritual-strip__message--fathers i { color: #7653a6; }
 .daily-spiritual-strip__message--notice i { color: #b44d3a; }
-.daily-spiritual-strip__divider { width: 1px; height: 19px; background: rgba(13, 35, 64, .18); }
-
-@keyframes daily-spiritual-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(50%); }
-}
+.daily-strip__dots { display: flex; flex: 0 0 auto; gap: .1rem; }
+.daily-strip__dots button { display: grid; place-items: center; width: 18px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.daily-strip__dots button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--daily-strip-text, #40536b); opacity: .28; }
+.daily-strip__dots button[aria-current="true"]::before { background: var(--daily-strip-heading, #9a6a12); opacity: 1; }
+.daily-strip__dialog { width: min(34rem, calc(100vw - 2rem)); max-height: 80vh; margin: auto; padding: 1.1rem 1.2rem; overflow: auto; color: #172033; background: #fff; border: 0; border-top: 4px solid #c89b3c; border-radius: 14px; box-shadow: 0 20px 50px rgba(13, 35, 64, .28); }
+.daily-strip__dialog::backdrop { background: rgba(13, 35, 64, .45); }
+.daily-strip__dialog h2 { margin: 0 0 .6rem; color: #9a6a12; font-size: 1.05rem; font-weight: 900; }
+.daily-strip__dialog p { margin: 0 0 .6rem; font-size: 1.05rem; line-height: 2; white-space: pre-line; overflow-wrap: anywhere; }
+.daily-strip__dialog small { display: block; margin-bottom: .6rem; color: #64748b; }
+.daily-strip__dialog-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 @media (prefers-reduced-motion: reduce) {
-    .daily-spiritual-strip__track { animation: none; min-width: max-content; }
+    .daily-spiritual-strip__message { transition: none; }
 }
 
 @media (max-width: 1400px) {
@@ -625,7 +623,10 @@ body.sidebar-collapsed .app-shell__sidebar {
     .topbar-family-actions__member { flex: 0 0 6.5rem; min-width: 6.5rem; font-size: .72rem; }
     .topbar-spiritual-shortcuts { flex: 0 0 21rem; margin-inline: .35rem; }
     .topbar-daily-retreat { flex: 0 0 26rem; }
-    .daily-spiritual-strip__message { padding-inline: .9rem; font-size: .74rem; }
+    .daily-strip { gap: .2rem; padding-inline: .4rem; }
+    .daily-spiritual-strip__message { justify-content: flex-start; gap: .35rem; min-height: 44px; font-size: .74rem; text-align: start; }
+    .daily-spiritual-strip__message > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+    .daily-strip__dots button { width: 12px; }
 }
 
 .app-main {

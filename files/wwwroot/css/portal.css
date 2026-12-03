@@ -555,3 +555,74 @@ body.bible-night { background: #0c1512; }
 .portal-library-item audio, .portal-library-item video { width: 100%; margin-top: .4rem; border-radius: .6rem; }
 .portal-library-video { position: relative; padding-top: 56.25%; margin-top: .5rem; }
 .portal-library-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: .6rem; }
+
+/* ---------- ملف الفترة الكنسية ---------- */
+
+.portal-period {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: 1.05rem 1.1rem;
+    color: #3d2800;
+    background: linear-gradient(135deg, #fbf1d8, #f0c468);
+    border: 1px solid #d9a441;
+    border-radius: 16px;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(183, 121, 31, .22);
+}
+.portal-period > i { flex: none; font-size: 2rem; color: var(--p-emerald); }
+.portal-period span { display: grid; min-width: 0; line-height: 1.6; }
+.portal-period small { font-size: .78rem; font-weight: 700; }
+.portal-period b { font-size: 1.15rem; font-weight: 800; }
+.portal-period em { font-size: .84rem; font-style: normal; font-weight: 700; color: var(--p-emerald); }
+
+.period-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: .4rem;
+    margin-inline: -1rem;
+    padding: .5rem 1rem;
+    overflow-x: auto;
+    background: var(--p-bg);
+    scrollbar-width: none;
+}
+.period-tabs button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.5rem;
+    padding: .3rem .85rem;
+    color: var(--p-emerald);
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 800;
+    background: var(--p-surface);
+    border: 1px solid var(--p-line);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.period-tabs button[aria-selected="true"] { color: #fff; background: var(--p-emerald); border-color: var(--p-emerald); }
+.period-panel { display: grid; gap: .9rem; min-width: 0; }
+.period-panel[hidden] { display: none; }
+.period-body { display: grid; gap: .5rem; overflow-wrap: anywhere; }
+.period-body ul { display: grid; gap: .35rem; padding-inline-start: 1.1rem; list-style: disc; }
+.period-source { color: var(--p-muted); font-size: .8rem; overflow-wrap: anywhere; }
+.period-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.period-share {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.4rem;
+    padding: .3rem .9rem;
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 800;
+    background: #128c4b;
+    border-radius: 999px;
+    text-decoration: none;
+}
+.period-draft { border: 2px dashed #b3261e; }
+.period-flag { justify-self: start; padding: .05rem .6rem; color: #fff; background: #b3261e; border-radius: 999px; font-size: .74rem; font-weight: 800; }

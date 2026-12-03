@@ -1,0 +1,17 @@
+/* صفحة «ملف الفترة»: نموذج الإدخال وبطاقات المواد */
+.season-file > * { min-width: 0; }
+.season-file__editor { padding: .9rem 1rem; scroll-margin-top: 12rem; }
+.season-file__editor > summary { font-weight: 800; cursor: pointer; }
+.season-file__editor[open] > summary { margin-bottom: .8rem; }
+.season-file__check { display: flex; align-items: center; gap: .45rem; }
+.season-file__group { display: grid; gap: .7rem; }
+.season-file__group > h2 { display: flex; align-items: center; gap: .45rem; margin: .4rem 0 0; font-size: 1.05rem; font-weight: 800; }
+.season-file__item { display: grid; gap: .5rem; padding: .85rem 1rem; scroll-margin-top: 12rem; }
+.season-file__item.is-draft { border-inline-start: 4px solid var(--ui-warning, #d97706); }
+.season-file__item.is-approved { border-inline-start: 4px solid var(--ui-success, #15803d); }
+.season-file__item header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.season-file__body { line-height: 1.9; overflow-wrap: anywhere; }
+.season-file__body p, .season-file__body ul { margin-bottom: .4rem; }
+.season-file__source { margin: 0; color: var(--ui-muted, #64748b); font-size: .84rem; overflow-wrap: anywhere; }
+.season-file__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.season-file__actions form { margin: 0; }
