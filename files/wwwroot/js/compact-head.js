@@ -69,6 +69,7 @@
             function (node) { return node.querySelector('h1') && !node.closest('[data-no-compact-head], .modal, dialog, .fin-head, [data-fin-head-done]'); })[0];
         if (!header || header.hasAttribute('data-ch-done')) return;
         header.setAttribute('data-ch-done', '');
+        var hero = document.body.hasAttribute('data-hero-head');
 
         var title = header.querySelector(':scope > .ui-page-header__title') || header.querySelector('.ui-page-header__title');
         if (!title || title.parentElement !== header) return; // رأس بشكل خاص: يُترك كما هو
@@ -100,7 +101,7 @@
             if (child.matches('script, template, style, link, input[type=hidden], form.d-none, [hidden], .ui-backbar')) return;
             if (child.matches('.page-export, form, a.ui-btn, button.ui-btn, details, .month-picker, select, [data-head-keep], [data-head-tool], [data-head-main]')) items.push(child);
         });
-        if (!items.length && !stats && !main.querySelector('form.bro-church')) { header.classList.add('ch-head', 'ch-head--plain'); return; }
+        if (!items.length && !stats && !main.querySelector('form.bro-church')) { header.classList.add('ch-head', 'ch-head--plain'); if (hero) markHero(header); return; }
 
         var isBack = function (node) { return node.matches('.ui-backbar, [data-back], .ui-back'); };
         var isKeep = function (node) {
@@ -148,7 +149,7 @@
         } else {
             keep = keep.concat(rest);
         }
-        if (mainBtn) row.appendChild(mainBtn);
+        if (mainBtn) { mainBtn.classList.add('ch-primary'); row.appendChild(mainBtn); }
         keep.forEach(function (node) { row.appendChild(node); });
         if (tools) row.appendChild(tools);
 
@@ -271,6 +272,7 @@
         if (tabs && !cornerTabs) tabs.classList.add('ch-tabs');
         if (cornerTabs) tabs = null; // بحث القائمة يبقى مكانه فوق الجدول
 
+        if (hero) markHero(header);
         linkStats(main, header, stats);
         addFab(main, mainBtn);
 
@@ -287,6 +289,14 @@
         }
         moveSearch();
         window.addEventListener('load', moveSearch);
+    }
+
+    // ---------- (2026-12-03) الرأس الملوّن (css/hero-head.css): رؤوس القوائم ذات الصورة (section.members-top) تأخذ شكل
+    // «إدارة الأعضاء» نفسه، وباقي الرؤوس تأخذ الصنف ch-hero. مفتاح الإطفاء: السمة data-hero-head على <body>.
+    function markHero(header) {
+        var box = header.closest('.members-top');
+        if (box) box.classList.add('members-top--hero');
+        else header.classList.add('ch-hero');
     }
 
     // ---------- (2026-11-25) سطر الوصف تحت العنوان يُخفى، وزر ⓘ بجوار العنوان يُظهره ----------

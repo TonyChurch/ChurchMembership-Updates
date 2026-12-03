@@ -1,0 +1,377 @@
+/* =========================================================
+   (2026-12-03، طلب المستخدم) رأس «إدارة الأعضاء» الملوّن على كل صفحات البرنامج، ولون لكل تبويب من القائمة الجانبية.
+   طبقة فوق الرأس المضغوط: لا تنقل زرًا ولا تغيّر عمله، شكل فقط. للرجوع للشكل السابق احذف السمة data-hero-head
+   من وسم body في Views/Shared/_Layout.cshtml. اللون من data-section (Helpers/HeroSection.cs).
+   الرأس العادي يأخذ ch-hero من js/compact-head.js، ورؤوس القوائم ذات الصورة تأخذ members-top--hero
+   (قواعدها في css/modules/members-index.css بنفس المتغيرات)، ورؤوس الحسابات header.fin-head تحت.
+   ========================================================= */
+
+/* ---------- ألوان التبويبات (كلها داكنة بما يكفي للنص الأبيض) ---------- */
+body[data-hero-head] { --hero-ink: #2c1b6e; --hero-mid: #4b2fb0; --hero-end: #7a3db8; --hero-soft: #f0e7fb; --hero-field: #f6f3fd; --hero-line: #d9d0f0; --hero-shadow: rgba(59, 31, 140, .25); --hero-focus: rgba(122, 61, 184, .16); }
+body[data-hero-head][data-section="families"] { --hero-ink: #0b3260; --hero-mid: #11559e; --hero-end: #1b72c4; --hero-soft: #e3f0fd; --hero-field: #f1f7fe; --hero-line: #c5dcf5; --hero-shadow: rgba(17, 85, 158, .25); --hero-focus: rgba(27, 114, 196, .18); }
+body[data-hero-head][data-section="care"] { --hero-ink: #66102f; --hero-mid: #9c1750; --hero-end: #c22f6c; --hero-soft: #fde6ef; --hero-field: #fef3f7; --hero-line: #f5c8da; --hero-shadow: rgba(156, 23, 80, .25); --hero-focus: rgba(194, 47, 108, .18); }
+body[data-hero-head][data-section="servants"] { --hero-ink: #063b42; --hero-mid: #0a626a; --hero-end: #0f7f80; --hero-soft: #dcf3f2; --hero-field: #eef9f9; --hero-line: #bfe3e2; --hero-shadow: rgba(10, 98, 106, .25); --hero-focus: rgba(15, 127, 128, .18); }
+body[data-hero-head][data-section="classes"] { --hero-ink: #0f4023; --hero-mid: #176836; --hero-end: #248348; --hero-soft: #e1f4e7; --hero-field: #f0faf3; --hero-line: #c4e6cf; --hero-shadow: rgba(23, 104, 54, .25); --hero-focus: rgba(36, 131, 72, .18); }
+body[data-hero-head][data-section="youth"] { --hero-ink: #6b2706; --hero-mid: #9a410a; --hero-end: #bd5b0e; --hero-soft: #fdeadb; --hero-field: #fef5ee; --hero-line: #f5d2b4; --hero-shadow: rgba(154, 65, 10, .25); --hero-focus: rgba(189, 91, 14, .18); }
+body[data-hero-head][data-section="deacons"] { --hero-ink: #520c11; --hero-mid: #84171e; --hero-end: #a92f27; --hero-soft: #fbe5e3; --hero-field: #fdf2f1; --hero-line: #f1c6c2; --hero-shadow: rgba(132, 23, 30, .25); --hero-focus: rgba(169, 47, 39, .18); }
+body[data-hero-head][data-section="trips"] { --hero-ink: #08425a; --hero-mid: #0b647e; --hero-end: #0e7f9c; --hero-soft: #dcf1f7; --hero-field: #eef9fc; --hero-line: #bde2ed; --hero-shadow: rgba(11, 100, 126, .25); --hero-focus: rgba(14, 127, 156, .18); }
+body[data-hero-head][data-section="brothers"] { --hero-ink: #4d0f48; --hero-mid: #7b1c71; --hero-end: #9f3188; --hero-soft: #f8e4f4; --hero-field: #fcf2fa; --hero-line: #eac4e3; --hero-shadow: rgba(123, 28, 113, .25); --hero-focus: rgba(159, 49, 136, .18); }
+body[data-hero-head][data-section="learning"] { --hero-ink: #181a5c; --hero-mid: #2c3190; --hero-end: #4650b8; --hero-soft: #e6e8fb; --hero-field: #f3f4fd; --hero-line: #cbcff3; --hero-shadow: rgba(44, 49, 144, .25); --hero-focus: rgba(70, 80, 184, .18); }
+body[data-hero-head][data-section="abraam"] { --hero-ink: #333c0a; --hero-mid: #515d10; --hero-end: #6c7a1c; --hero-soft: #eef2d8; --hero-field: #f8faec; --hero-line: #dce3b2; --hero-shadow: rgba(81, 93, 16, .25); --hero-focus: rgba(108, 122, 28, .18); }
+body[data-hero-head][data-section="projects"] { --hero-ink: #3f2412; --hero-mid: #6a3f20; --hero-end: #8b5a31; --hero-soft: #f4e9df; --hero-field: #faf5f0; --hero-line: #e6d1be; --hero-shadow: rgba(106, 63, 32, .25); --hero-focus: rgba(139, 90, 49, .18); }
+body[data-hero-head][data-section="finance"] { --hero-ink: #0f2b24; --hero-mid: #1a473b; --hero-end: #2e6656; --hero-soft: #e2efeb; --hero-field: #f1f7f5; --hero-line: #c5ddd5; --hero-shadow: rgba(26, 71, 59, .25); --hero-focus: rgba(46, 102, 86, .18); }
+body[data-hero-head][data-section="comms"] { --hero-ink: #4e3104; --hero-mid: #7a4f07; --hero-end: #98660b; --hero-soft: #faefd6; --hero-field: #fdf8ec; --hero-line: #eedbae; --hero-shadow: rgba(122, 79, 7, .25); --hero-focus: rgba(152, 102, 11, .2); }
+body[data-hero-head][data-section="reports"] { --hero-ink: #16233f; --hero-mid: #2a3f6d; --hero-end: #435a90; --hero-soft: #e6ebf6; --hero-field: #f3f5fb; --hero-line: #ccd6ea; --hero-shadow: rgba(42, 63, 109, .25); --hero-focus: rgba(67, 90, 144, .18); }
+body[data-hero-head][data-section="admin"] { --hero-ink: #1c2530; --hero-mid: #323e4f; --hero-end: #4d5d73; --hero-soft: #e8ecf1; --hero-field: #f4f6f9; --hero-line: #d0d8e2; --hero-shadow: rgba(50, 62, 79, .25); --hero-focus: rgba(77, 93, 115, .2); }
+
+@media screen {
+
+    /* ---------- البطاقة ---------- */
+    html body[data-hero-head] .app-main header.ch-head.ch-hero {
+        position: relative;
+        z-index: 6;
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        align-content: center;
+        justify-content: flex-start;
+        gap: .7rem 1rem;
+        margin: 0 0 .75rem;
+        padding: .95rem 1.15rem;
+        color: #fff;
+        background: radial-gradient(circle at 12% 0%, rgba(255, 214, 120, .35), transparent 38%),
+                    linear-gradient(120deg, var(--hero-ink) 0%, var(--hero-mid) 45%, var(--hero-end) 100%);
+        border: 0;
+        border-radius: 22px;
+        box-shadow: 0 16px 40px var(--hero-shadow);
+    }
+
+    /* العنوان يمينًا وسطر الأوامر بعده */
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head__main { display: flex; flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; min-width: 0; }
+    html body[data-hero-head] .app-main header.ch-hero .ui-page-header__title { flex: 0 1 auto; align-items: center; max-width: 100%; margin: 0; color: #fff; }
+    html body[data-hero-head] .app-main header.ch-hero .ui-page-header__icon { flex: none; color: #f6d27a; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); box-shadow: none; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-title-box { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; }
+    html body[data-hero-head] .app-main header.ch-hero h1 { margin: 0; color: #fff; font-size: clamp(1.25rem, 1.8vw, 1.55rem); font-weight: 800; }
+    html body[data-hero-head] .app-main header.ch-hero .ui-page-header__title p { color: rgba(255, 255, 255, .88); }
+    html body[data-hero-head] .app-main header.ch-hero .ui-page-header__title p a { color: #ffe7a3; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-title-box > p.ch-desc { order: 5; flex-basis: 100%; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-desc-toggle { color: #f6d27a; background: transparent; border-color: transparent; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-desc-toggle:hover,
+    html body[data-hero-head] .app-main header.ch-hero .ch-desc-toggle[aria-expanded="true"] { background: rgba(255, 255, 255, .16); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-title-box > .ui-backbar { flex: 0 0 auto; width: auto; margin: 0; }
+    html body[data-hero-head] .app-main header.ch-hero .page-export { margin: 0; }
+
+    /* «رجوع» و«تصدير» زجاجيان */
+    html body[data-hero-head] .app-main header.ch-hero .ui-backbar .ui-back,
+    html body[data-hero-head] .app-main header.ch-hero .page-export:not(.ch-tools__menu .page-export) > .page-export__toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        min-height: 2.1rem;
+        padding: .3rem .8rem;
+        color: #fff;
+        background: rgba(255, 255, 255, .12);
+        border: 1px solid rgba(255, 255, 255, .28);
+        border-radius: 999px;
+        box-shadow: none;
+        font-size: .82rem;
+        font-weight: 700;
+    }
+    html body[data-hero-head] .app-main header.ch-hero .ui-backbar .ui-back:hover { color: #fff; background: rgba(255, 255, 255, .24); }
+
+    /* ---------- سطر الأوامر: أزرار بيضاء، والرئيسي ذهبي ---------- */
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .ui-btn,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > div > .ui-btn,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .ch-tools > summary,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .cls-print > summary,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .page-export > .page-export__toggle {
+        min-height: 2.2rem;
+        padding: .35rem .9rem;
+        color: var(--hero-ink);
+        background: #fff;
+        border: 0;
+        border-radius: 999px;
+        box-shadow: 0 4px 12px rgba(20, 10, 60, .18);
+        font-size: .85rem;
+        font-weight: 700;
+    }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .ui-btn > i,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .ch-tools > summary > i { color: var(--hero-end); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .ui-btn.ui-btn--danger { color: #b91c1c; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .ui-btn.ui-btn--danger > i { color: #b91c1c; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .ui-btn.ui-btn--excel,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .ui-btn.ui-btn--excel > i { color: #15803d; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .ui-btn.ch-primary,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > div > .ui-btn.ch-primary { color: #3a2400; background: linear-gradient(135deg, #ffe7a3, #ffc94d); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .ui-btn.ch-primary > i { color: #8a1446; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .ui-btn.is-active,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .ui-btn[aria-current="page"] { color: #3a2400; background: linear-gradient(135deg, #ffe7a3, #ffc94d); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .ui-btn:hover,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .ch-tools > summary:hover { filter: brightness(.97); transform: translateY(-1px); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .ch-tools__menu .ui-btn:hover { transform: none; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .ch-tools[open] > summary { box-shadow: 0 0 0 3px rgba(255, 214, 120, .8); }
+
+    /* القوائم المنسدلة بيضاء بنص داكن */
+    html body[data-hero-head] .app-main header.ch-hero .ch-tools__menu,
+    html body[data-hero-head] .app-main header.ch-hero .page-export__menu,
+    html body[data-hero-head] .app-main header.ch-hero .dropdown-menu { color: var(--ui-text, #1f2937); }
+
+    /* الفلاتر داخل الرأس (نماذج وقوائم وشهر/سنة): بطاقة بيضاء */
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > form:not(.ch-bro-pick):not(.d-none):has(select, input:not([type=hidden]), label),
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > .month-picker,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > label,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > div:has(> select, > form, > label, > input),
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > form.ch-bro-pick,
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head__main > form:not(.d-none):has(select, input:not([type=hidden])),
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head-row {
+        padding: .4rem .6rem;
+        color: var(--ui-text, #1f2937);
+        background: #fff;
+        border: 0;
+        border-radius: 18px;
+        box-shadow: 0 6px 18px rgba(20, 10, 60, .22);
+    }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > select,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .form-select,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .form-control,
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head-row .form-select,
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head-row .form-control { color: var(--ui-text, #1f2937); background-color: var(--hero-field); border: 2px solid var(--hero-line); border-radius: 999px; font-weight: 700; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .form-control:focus,
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions .form-select:focus,
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head-row .form-control:focus,
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head-row .form-select:focus { background-color: #fff; border-color: var(--hero-end); box-shadow: 0 0 0 4px var(--hero-focus); }
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head-row .ui-btn:not(.ui-btn--ghost):not(.ui-btn--danger):not(.ui-btn--excel),
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > form .ui-btn:not(.ui-btn--ghost):not(.ui-btn--danger):not(.ui-btn--excel) { color: #fff; background: linear-gradient(135deg, var(--hero-mid), var(--hero-end)); border: 0; border-radius: 999px; }
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head-row .ui-btn--ghost { color: var(--hero-ink); background: var(--hero-soft); border: 0; border-radius: 999px; }
+    /* نص حر في سطر الأوامر خارج البطاقات البيضاء */
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions > :is(span, p, small, strong):not([class*="badge"]) { color: #fff; }
+
+    /* ---------- الأرقام: بطاقات بيضاء ملوّنة، والتبويبات شريط أبيض ---------- */
+    html body[data-hero-head] .app-main header.ch-hero:not(.edu-head) > .ch-corner { display: flex; flex: 1 1 100%; flex-direction: column; align-items: stretch; gap: .55rem; min-width: 0; max-width: 100%; margin: 0; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner__sep { display: none; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner__stack { display: flex; flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: .4rem; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner__stack > ul.ch-stats { flex: 1 1 18rem; }
+
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr)); gap: .4rem; width: 100%; max-width: none; margin: 0; padding: 0; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat {
+        --tint: var(--hero-end);
+        --tint-soft: var(--hero-soft);
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-content: center;
+        align-items: center;
+        column-gap: .5rem;
+        min-width: 0;
+        margin: 0;
+        padding: .4rem .6rem;
+        color: var(--hero-ink);
+        background: rgba(255, 255, 255, .96);
+        border: 0;
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(20, 10, 60, .18);
+        white-space: normal;
+    }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat--violet { --tint: #7a3db8; --tint-soft: #f0e7fb; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li:is(.ui-chip-stat--pink, .ui-chip-stat--red) { --tint: #c2255c; --tint-soft: #fde7ef; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat--green { --tint: #15803d; --tint-soft: #e2f5e9; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat--orange { --tint: #c2570c; --tint-soft: #fdeadb; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat--gold { --tint: #a8700a; --tint-soft: #fdf1d6; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat > i { display: grid; grid-row: 1 / 3; grid-column: 1; place-items: center; width: 1.95rem; height: 1.95rem; margin: 0; color: var(--tint); background: var(--tint-soft); border-radius: 10px; font-size: .95rem; opacity: 1; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat > strong { grid-row: 1; grid-column: 2; justify-self: start; max-width: 100%; margin: 0; color: var(--tint); font-size: 1.12rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat > span { grid-row: 2; grid-column: 2; justify-self: start; max-width: 100%; color: var(--hero-ink); font-size: .76rem; font-weight: 800; line-height: 1.3; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ch-stat-link:hover,
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ch-stat-link:focus-visible { background: #fff; box-shadow: 0 0 0 3px rgba(255, 214, 120, .85); }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ch-stat-link.is-active { box-shadow: 0 0 0 3px #ffc94d; }
+    /* عناصر أخرى بين الأرقام */
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li:not(.ui-chip-stat):not(.ch-live-total) { grid-column: 1 / -1; color: var(--ui-text, #1f2937); }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats .ui-birthdays { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; padding: .3rem .5rem; color: #8a1446; background: linear-gradient(135deg, #ffe7a3, #ffc94d); border: 0; border-radius: 14px; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats .ui-birthdays__title { color: #8a1446; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li:not(.ui-chip-stat):not(.ch-live-total):has(select, form) { padding: .35rem .6rem; background: #fff; border-radius: 14px; }
+    html body[data-hero-head] .app-main header.ch-hero li.ch-live-total .bsv-church-total { height: 100%; margin: 0; background: #fff; border: 0; border-radius: 14px; box-shadow: 0 4px 12px rgba(20, 10, 60, .18); }
+
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner > ul.ch-totals,
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner > .ch-corner__stack > ul.ch-totals { display: flex; flex-direction: row; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner ul.ch-totals .fin-total { background: #fff; border-radius: 999px; box-shadow: 0 4px 12px rgba(20, 10, 60, .18); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner .ch-bro-total { max-width: none; color: var(--ui-text, #1f2937); background: #fff; border: 0; border-radius: 14px; box-shadow: 0 4px 12px rgba(20, 10, 60, .18); }
+
+    html body[data-hero-head] .app-main header.ch-hero:not(.edu-head) .ch-corner nav:is(.ch-corner-tabs, .ch-corner-nav) { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; margin: 0; padding: .35rem; overflow: visible; background: #fff; border: 0; border-radius: 18px; box-shadow: 0 6px 18px rgba(20, 10, 60, .22); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner nav:is(.ch-corner-tabs, .ch-corner-nav) > a { flex: 0 0 auto; padding: .28rem .75rem; color: var(--hero-ink); border: 1px solid transparent; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner nav:is(.ch-corner-tabs, .ch-corner-nav) > a > i { color: var(--hero-end); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner nav:is(.ch-corner-tabs, .ch-corner-nav) > a:hover { background: var(--hero-soft); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner nav:is(.ch-corner-tabs, .ch-corner-nav) > a:is(.is-active, [aria-current="page"]) { color: #fff; background: linear-gradient(135deg, var(--hero-mid), var(--hero-end)); }
+    html body[data-hero-head] .app-main header.ch-hero .ch-corner nav:is(.ch-corner-tabs, .ch-corner-nav) > a:is(.is-active, [aria-current="page"]) > i { color: #ffe7a3; }
+    html body[data-hero-head] .app-main header.ch-hero > .ch-head-row { flex: 1 1 100%; order: 9; }
+
+    /* ---------- شريط تبويبات الوحدة إن بقي تحت الرأس ---------- */
+    html body[data-hero-head] .app-main nav.ch-tabs .ui-tabs__item.is-active { color: #fff; background: linear-gradient(135deg, var(--hero-mid), var(--hero-end)); }
+    html body[data-hero-head] .app-main nav.ch-tabs .ui-tabs__item.is-active b { color: var(--hero-ink); background: #fff; }
+
+    html body[data-hero-head] .app-main header.ch-hero .servants-title :is(h2, small, b) { margin: 0; color: #fff; }
+
+    /* الأرقام الكثيرة (أكثر من 8): شرائح قصيرة بلا أيقونات حتى لا يطول الرأس */
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats.ch-stats--lots { display: flex; flex-wrap: wrap; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats.ch-stats--lots > li.ui-chip-stat { display: flex; flex: 1 1 auto; flex-direction: row-reverse; justify-content: space-between; gap: .5rem; padding: .22rem .7rem; border-radius: 999px; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats.ch-stats--lots > li.ui-chip-stat > i { display: none; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats.ch-stats--lots > li.ui-chip-stat > strong { font-size: .95rem; }
+
+    /* ---------- نظام التعليم (له شعاره وترتيبه من edu-head.js): ألوان فقط ---------- */
+    html body[data-hero-head] .app-main header.ch-hero.edu-head { flex-wrap: wrap; }
+    html body[data-hero-head] .app-main header.ch-hero.edu-head > .ch-head__main { flex: 1 1 22rem; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+    html body[data-hero-head] .app-main header.ch-hero.edu-head .edu-coordinator { color: #ffe7a3; }
+    html body[data-hero-head] .app-main header.ch-hero.edu-head .edu-coordinator a { color: #fff; }
+    html body[data-hero-head] .app-main header.ch-hero.edu-head .edu-head-stats > ul.ch-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.6rem, 1fr)); width: 100%; }
+    html body[data-hero-head] .app-main header.ch-hero.edu-head .ch-corner__sep { display: none; }
+    html body[data-hero-head] .app-main header.ch-hero.edu-head .ch-corner nav.ch-corner-tabs { padding: .45rem; background: #fff; border: 0; border-radius: 18px; box-shadow: 0 6px 18px rgba(20, 10, 60, .22); }
+
+    /* ---------- رؤوس القوائم ذات الصورة (الأسر، الخدام، الاجتماعات) بنفس رأس الأعضاء ---------- */
+    html body[data-hero-head] .app-main .members-top--hero .members-top__art img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top center; border-radius: 50%; }
+    html body[data-hero-head] .app-main .members-top--hero header.ch-head ul.ch-stats:not(.ch-stats--many) { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+    html body[data-hero-head] .app-main .members-top--hero .stages-verse { color: #ffe7a3; }
+    html body[data-hero-head] .app-main .members-top--hero .stages-actions .ui-btn { color: var(--hero-ink); background: #fff; border: 0; border-radius: 999px; }
+    html body[data-hero-head] .app-main .members-top--hero .stages-actions .ui-btn:not(.ui-btn--ghost) { color: #3a2400; background: linear-gradient(135deg, #ffe7a3, #ffc94d); }
+    html body[data-hero-head] .app-main .members-top--hero .ch-actions > .ui-btn.ch-primary { color: #3a2400; background: linear-gradient(135deg, #ffe7a3, #ffc94d); }
+    html body[data-hero-head] .app-main .members-top--hero .ch-actions > .ui-btn.ch-primary > i { color: #8a1446; }
+    html body[data-hero-head] .app-main .members-top--hero .servants-title :is(h2, small, b) { margin: 0; color: #fff; }
+
+    /* ---------- رؤوس النماذج، «أسرة جديدة»، «رسالة اليوم»، ورؤوس الحسابات ---------- */
+    html body[data-hero-head] .app-main :is(.ui-form-header, header.fb-top, header.spiritual-page__header, header.ui-page-header.fin-head) {
+        color: #fff;
+        background: radial-gradient(circle at 12% 0%, rgba(255, 214, 120, .35), transparent 38%),
+                    linear-gradient(120deg, var(--hero-ink) 0%, var(--hero-mid) 45%, var(--hero-end) 100%);
+        border: 0;
+        border-radius: 22px;
+        box-shadow: 0 16px 40px var(--hero-shadow);
+    }
+    html body[data-hero-head] .app-main :is(.ui-form-header, header.spiritual-page__header, header.ui-page-header.fin-head) { padding: .95rem 1.15rem; }
+    html body[data-hero-head] .app-main :is(.ui-form-header, header.fb-top, header.spiritual-page__header, header.ui-page-header.fin-head) h1 { color: #fff; }
+    html body[data-hero-head] .app-main .ui-form-header p,
+    html body[data-hero-head] .app-main header.fb-top .fb-top__title small,
+    html body[data-hero-head] .app-main header.spiritual-page__header > :is(p, span),
+    html body[data-hero-head] .app-main header.fin-head .ui-page-header__title p { color: rgba(255, 255, 255, .88); }
+    html body[data-hero-head] .app-main :is(.ui-form-header, header.fin-head) .ui-page-header__icon,
+    html body[data-hero-head] .app-main header.fb-top .fb-top__icon { color: #f6d27a; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); box-shadow: none; }
+    html body[data-hero-head] .app-main :is(.ui-form-header, header.fb-top, header.fin-head) .ui-back { color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; box-shadow: none; }
+    html body[data-hero-head] .app-main header.fb-top .fb-progress b { color: #fff; }
+    html body[data-hero-head] .app-main header.fb-top .fb-progress__bar { background: rgba(255, 255, 255, .25); }
+    html body[data-hero-head] .app-main header.fb-top .fb-progress__bar > span { background: linear-gradient(90deg, #ffe7a3, #ffc94d); }
+    html body[data-hero-head] .app-main header.fb-top .fb-save { color: #3a2400; background: linear-gradient(135deg, #ffe7a3, #ffc94d); border: 0; border-radius: 999px; }
+    html body[data-hero-head] .app-main header.fb-top .fb-top__doc,
+    html body[data-hero-head] .app-main header.spiritual-page__header .ui-btn { color: var(--hero-ink); background: #fff; border: 0; border-radius: 999px; }
+
+    html body[data-hero-head] .app-main header.fin-head { position: relative; z-index: 6; margin-bottom: .75rem; }
+    html body[data-hero-head] .app-main header.fin-head .fin-books-actions > :is(.ui-btn, .fin-nav__item),
+    html body[data-hero-head] .app-main header.fin-head .fin-books-actions > .fin-tools > summary,
+    html body[data-hero-head] .app-main header.fin-head .fin-head__main > .page-export > .page-export__toggle { color: var(--hero-ink); background: #fff; border: 0; border-radius: 999px; box-shadow: 0 4px 12px rgba(20, 10, 60, .18); }
+    html body[data-hero-head] .app-main header.fin-head .fin-books-actions > :is(.fin-nav__item.is-active, .ui-btn:not(.ui-btn--ghost)) { color: #3a2400; background: linear-gradient(135deg, #ffe7a3, #ffc94d); }
+    html body[data-hero-head] .app-main header.fin-head .fin-books-actions > :is(.fin-filter, .fin-year, .month-picker, .fin-period, form:not(.d-none)) { padding: .3rem .5rem; color: var(--ui-text, #1f2937); background: #fff; border: 0; border-radius: 18px; box-shadow: 0 4px 12px rgba(20, 10, 60, .18); }
+    html body[data-hero-head] .app-main header.fin-head .fin-filter a.is-active { background: linear-gradient(135deg, var(--hero-mid), var(--hero-end)); }
+    html body[data-hero-head] .app-main header.fin-head .fin-tools__menu,
+    html body[data-hero-head] .app-main header.fin-head .page-export__menu { color: var(--ui-text, #1f2937); }
+    html body[data-hero-head] .app-main header.fin-head .fin-corner__sep { display: none; }
+    html body[data-hero-head] .app-main header.fin-head .fin-corner > nav.fin-nav { padding: .35rem; background: #fff; border-radius: 18px; box-shadow: 0 6px 18px rgba(20, 10, 60, .22); }
+    html body[data-hero-head] .app-main header.fin-head .fin-corner > nav.fin-nav .fin-nav__item.is-active { color: #fff; background: linear-gradient(135deg, var(--hero-mid), var(--hero-end)); }
+    html body[data-hero-head] .app-main header.fin-head .fin-corner > :is(ul.fin-totals, ul.page-stats) > li { background: #fff; box-shadow: 0 4px 12px rgba(20, 10, 60, .18); }
+    html body[data-hero-head] .app-main header.fin-head .fin-corner > ul.page-stats > li { color: var(--hero-ink); border: 0; border-radius: 999px; }
+    html body[data-hero-head] .app-main header.fin-head .fin-corner > ul.page-stats > li :is(strong, span) { color: var(--hero-ink); }
+
+    /* ---------- ملف العضو وملف الخادم: بطاقة الاسم بلون التبويب ---------- */
+    html body[data-hero-head] .app-main section.profile-hero { position: relative; z-index: 6; color: #fff; background: radial-gradient(circle at 12% 0%, rgba(255, 214, 120, .35), transparent 38%), linear-gradient(120deg, var(--hero-ink) 0%, var(--hero-mid) 45%, var(--hero-end) 100%); border: 0; border-radius: 22px; box-shadow: 0 16px 40px var(--hero-shadow); }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__name h1 { color: #fff; }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__avatar { box-shadow: 0 0 0 3px #f0cd78; }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__chips > li:not([class]) { color: var(--hero-ink); background: #fff; }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__name .ui-back,
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__name .page-export__toggle { color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; box-shadow: none; }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__actions > .ui-btn,
+    html body[data-hero-head] .app-main section.profile-hero .ch-tools--profile > summary { color: var(--hero-ink); background: #fff; border: 0; border-radius: 999px; box-shadow: 0 4px 12px rgba(20, 10, 60, .18); }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__actions > .ui-btn:not(.ui-btn--ghost):not(.ui-btn--danger) { color: #3a2400; background: linear-gradient(135deg, #ffe7a3, #ffc94d); }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__actions > .ui-btn--danger { color: #b91c1c; }
+    html body[data-hero-head] .app-main section.profile-hero .ch-tools__menu,
+    html body[data-hero-head] .app-main section.profile-hero .page-export__menu { color: var(--ui-text, #1f2937); }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__brothers .ui-btn { background: #fff; border-radius: 999px; }
+
+    html body[data-hero-head] .app-main header.fin-head .fin-corner > nav.fin-nav { align-self: center; }
+    html body[data-hero-head] .app-main header.ch-hero.edu-head .edu-head-stats > ul.ch-stats { grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__brothers .ui-btn { color: #8a1446; background: #fff; border: 0; opacity: 1; }
+    html body[data-hero-head] .app-main section.profile-hero .profile-hero__brothers .ui-btn :is(i, span) { color: #8a1446; }
+    html body[data-hero-head] .app-main header.fb-top .page-export__toggle { color: var(--hero-ink); background: #fff; border: 0; border-radius: 999px; }
+
+    html body[data-hero-head] .app-main section.profile-hero .person-brothers { color: #8a1446; background: #fff; border: 0; opacity: 1; }
+    html body[data-hero-head] .app-main :is(section.profile-hero, section.fp-head) .ui-icon-btn { color: var(--hero-ink); background: #fff; border: 0; box-shadow: 0 4px 12px rgba(20, 10, 60, .18); opacity: 1; }
+    html body[data-hero-head] .app-main :is(section.profile-hero, section.fp-head) .ui-icon-btn.family-hero__whatsapp { color: #15803d; }
+
+    /* ---------- ملف الأسرة ---------- */
+    html body[data-hero-head] .app-main section.fp-head { position: relative; z-index: 6; color: #fff; background: radial-gradient(circle at 12% 0%, rgba(255, 214, 120, .35), transparent 38%), linear-gradient(120deg, var(--hero-ink) 0%, var(--hero-mid) 45%, var(--hero-end) 100%); border: 0; border-radius: 22px; box-shadow: 0 16px 40px var(--hero-shadow); }
+    html body[data-hero-head] .app-main section.fp-head .fp-head__family :is(h1, p) { color: #fff; }
+    html body[data-hero-head] .app-main section.fp-head .fp-head__icon { color: #f6d27a; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); box-shadow: none; }
+    html body[data-hero-head] .app-main section.fp-head .fp-action { background: #fff; border: 0; box-shadow: 0 4px 12px rgba(20, 10, 60, .18); }
+    html body[data-hero-head] .app-main section.fp-head .fp-head__actions > :not(.fp-action) { color: var(--ui-text, #1f2937); }
+    html body[data-hero-head] .app-main section.fp-head :is(.fp-head__back, .page-export__toggle) { color: #fff; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; box-shadow: none; }
+    html body[data-hero-head] .app-main section.fp-head .ch-tools--profile > summary { color: var(--hero-ink); background: #fff; border: 0; border-radius: 999px; }
+    html body[data-hero-head] .app-main section.fp-head :is(.ch-tools__menu, .page-export__menu) { color: var(--ui-text, #1f2937); }
+    html body[data-hero-head] .app-main section.fp-head .ch-tools__menu .ui-btn { color: var(--ui-text, #1f2937); }
+}
+
+
+
+
+/* ---------- الصورة الدائرية بإطار ذهبي في الطرف الأيسر (صورة رأس الأعضاء نفسها) ---------- */
+@media screen and (min-width: 1200px) {
+    html body[data-hero-head] .app-main header.ch-hero:not(.edu-head):not(.ch-head--plain) { min-height: 10.4rem; padding-inline-end: 11.4rem; }
+    html body[data-hero-head] .app-main header.ch-hero:not(.edu-head):not(.ch-head--plain)::after {
+        content: "";
+        display: block;
+        position: absolute;
+        inset-inline-end: 1.1rem;
+        inset-block-start: 50%;
+        width: 9rem;
+        height: 9rem;
+        translate: 0 -50%;
+        background: url("../images/church/christ-embrace-people.png") center / cover no-repeat;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px #f0cd78, 0 0 24px 8px rgba(255, 214, 120, .45), 0 10px 18px rgba(15, 8, 50, .45);
+        opacity: 1;
+        pointer-events: none;
+    }
+}
+
+@media screen and (max-width: 767.98px) {
+    html body[data-hero-head] .app-main header.ch-head.ch-hero { padding: .85rem .75rem; border-radius: 18px; }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-actions { position: relative; width: 100%; }
+    html body[data-hero-head] .app-main header.ch-hero:not(.edu-head) .ch-corner nav:is(.ch-corner-tabs, .ch-corner-nav) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+}
+
+@media screen and (max-width: 767.98px) {
+    /* عنوان طويل: يلتف داخل البطاقة و«رجوع» لا يخرج منها */
+    html body[data-hero-head] .app-main header.ch-hero .ui-page-header__title { display: flex; flex: 1 1 100%; min-width: 0; width: 100%; }
+    html body[data-hero-head] .app-main header.ch-hero .ui-page-header__title > .ch-title-box { flex: 1 1 0; min-width: 0; }
+    html body[data-hero-head] .app-main header.ch-hero .ch-title-box > h1 { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 2.2rem); }
+}
+
+@media screen {
+    /* تباين القوائم المنسدلة داخل الرأس */
+    html body[data-hero-head] .app-main :is(header.ch-hero, .members-top--hero) .ch-tools__menu .ui-btn--excel { color: #fff; }
+    html body[data-hero-head] .app-main header.ch-hero .cls-print__menu { color: var(--ui-text, #1f2937); }
+    html body[data-hero-head] .app-main header.ch-hero .cls-print__hint { color: var(--ui-text-muted, #64748b); }
+    html body[data-hero-head] .app-main header.ch-hero .cls-print__group { color: var(--hero-mid); }
+    html body[data-hero-head] .app-main section.profile-hero .ch-tools__menu .ui-btn--danger { color: #fff; background: #b91c1c; }
+}
+
+@media print {
+    html body[data-hero-head] .app-main .members-top--hero { color: #000; background: none; box-shadow: none; }
+    html body[data-hero-head] .app-main .members-top--hero header.ch-head :is(h1, p, small, h2) { color: #000; }
+    html body[data-hero-head] .app-main .members-top--hero .members-top__art { display: none; }
+}
+
+@media screen {
+    /* أسماء الأرقام الطويلة (رتب الشمامسة مثلًا) تلتف بدل أن تُقص */
+    html body[data-hero-head] .app-main header.ch-hero ul.ch-stats > li.ui-chip-stat > span { white-space: normal; overflow: visible; }
+}
+@media screen and (min-width: 1400px) {
+    /* «سجل الأسر»: أربعة أرقام وبطاقتا «المناسبات» و«الرعاية» */
+    html body[data-hero-head] .app-main .members-top--hero header.ch-head .ch-corner ul.ch-stats:has(> li:not(.ui-chip-stat) + li:not(.ui-chip-stat)) { grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(2, minmax(0, 2fr)); }
+    html body[data-hero-head] .app-main .members-top--hero header.ch-head .ch-corner ul.ch-stats:has(> li:not(.ui-chip-stat) + li:not(.ui-chip-stat)) > li:not(.ui-chip-stat) { grid-column: auto; }
+}
