@@ -215,3 +215,7 @@ html:not(.edu-ready) .ui-page > .edu-tools ~ .edu-bar { visibility: hidden; anim
     .edu-classes--stage td[data-label="المدرسون"] { min-width: 10rem; }
     .edu-classes--stage .edu-row-actions { min-width: 15rem; }
 }
+
+/* (2026-12-03) صفحة «القوائم» في الاجتماعات والخدمات */
+.edu-lists { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .8rem; }
+.edu-lists__links { display: flex; flex-wrap: wrap; gap: .4rem; }
