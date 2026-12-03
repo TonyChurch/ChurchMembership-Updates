@@ -575,3 +575,29 @@ a.fp-action { text-decoration: none; }
 }
 @media (min-width: 992px) { .dashx-hero__top .dashx-hero__actions { display: flex; flex-wrap: nowrap; } .dashx-hero__top .dashx-hero__actions a { flex: 1 1 auto; padding-inline: .45rem; font-size: .8rem; } }
 @media (max-width: 575.98px) { .dashx-hero__top .dashx-hero__actions a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* ---------- تقويم المناسبات: السنة ثم الشهر ثم أيامه ---------- */
+.dashx-events__calbtn { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .9rem; font: inherit; color: #0e4433; background: #eef8f3; border: 1px solid #bfe3d2; border-radius: 12px; cursor: pointer; }
+.dashx-events__calbtn.is-selected { color: #fff; background: #0e4433; border-color: transparent; }
+.dashx-cal { display: grid; grid-template-columns: minmax(0, 1fr); gap: .55rem; margin-block: .2rem .7rem; padding: .7rem; background: #f8f7ff; border: 1px solid #e4e0fb; border-radius: 14px; }
+.dashx-cal[hidden] { display: none; }
+.dashx-cal__year { display: flex; align-items: center; justify-content: center; gap: .8rem; font-size: 1.05rem; }
+.dashx-cal__months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .35rem; }
+.dashx-cal__months button { padding: .3rem .2rem; font: inherit; font-size: .84rem; font-weight: 800; color: #26304f; background: #fff; border: 1px solid #ddd8f7; border-radius: 999px; cursor: pointer; }
+.dashx-cal__months button.is-now { border: 2px solid #0f9d77; }
+.dashx-cal__months button.is-selected { color: #fff; background: #5b46dc; border-color: transparent; }
+.dashx-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
+.dashx-cal__week { text-align: center; font-size: .74rem; font-weight: 800; color: #6b7194; }
+.dashx-cal__day { display: flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.1rem; padding: .15rem; font: inherit; font-size: .86rem; color: #6b7194; background: #fff; border: 1px solid #e9e7f6; border-radius: 9px; cursor: pointer; }
+.dashx-cal__day.has-events { color: #26304f; font-weight: 800; background: #fde7f1; border-color: #f6c3da; }
+.dashx-cal__day b { min-width: 1.25rem; padding: 0 .25rem; text-align: center; color: #fff; background: #d6457f; border-radius: 999px; font-size: .72rem; }
+.dashx-cal__day.is-today { box-shadow: inset 0 0 0 2px #0f9d77; }
+.dashx-cal__day.is-selected { color: #fff; background: #a3215b; border-color: transparent; }
+.dashx-cal__title { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; margin: 0; }
+.dashx-events__past { color: #5b607d; background: #eef0f6; }
+@media (max-width: 767.98px) {
+    .dashx-cal { padding: .45rem; }
+    .dashx-cal__months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .dashx-cal__week { font-size: .66rem; }
+    .dashx-cal__day { flex-direction: column; gap: 0; }
+}
