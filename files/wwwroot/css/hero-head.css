@@ -375,3 +375,22 @@ body[data-hero-head][data-section="admin"] { --hero-ink: #1c2530; --hero-mid: #3
     html body[data-hero-head] .app-main .members-top--hero header.ch-head .ch-corner ul.ch-stats:has(> li:not(.ui-chip-stat) + li:not(.ui-chip-stat)) { grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(2, minmax(0, 2fr)); }
     html body[data-hero-head] .app-main .members-top--hero header.ch-head .ch-corner ul.ch-stats:has(> li:not(.ui-chip-stat) + li:not(.ui-chip-stat)) > li:not(.ui-chip-stat) { grid-column: auto; }
 }
+
+/* (2026-12-04، طلب المستخدم) صفحات «إخوة الرب»: لا صورة دائرية داخل الشريط، والشريط يمتد ليشمل شعار الخدمة
+   (Partials/_BrothersLogo) نفسه في طرفه الأيسر، وعلى الموبايل أعلاه. يعمل فقط حين يكون الشعار مرفوعًا. */
+@media screen {
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> .edu-top__art):has(> header.ch-hero) { --bro-art: 110px; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    /* بلا z-index على الرأس: فتبقى قوائمه المنسدلة فوق الشعار */
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> .edu-top__art) > header.ch-head.ch-hero { grid-area: 1 / 1; z-index: auto; margin: 0 0 .75rem; padding-block-start: calc(var(--bro-art) + 1.5rem); }
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> .edu-top__art) > header.ch-head.ch-hero::after { content: none; }
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> header.ch-hero) > .edu-top__art { grid-area: 1 / 1; order: 0; z-index: 1; align-self: start; justify-self: center; width: var(--bro-art); margin: .8rem 0 0; pointer-events: none; }
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> header.ch-hero) > .edu-top__art::before { inset: -8%; }
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> header.ch-hero) > .edu-top__art img { background: #fff; mix-blend-mode: normal; box-shadow: 0 0 0 2px #f0cd78, 0 0 24px 8px rgba(255, 214, 120, .45), 0 10px 18px rgba(15, 8, 50, .45); }
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top > header.ch-hero :is(.ch-tools__menu, .page-export__menu) { z-index: 40; }
+}
+
+@media screen and (min-width: 992px) {
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> .edu-top__art):has(> header.ch-hero) { --bro-art: clamp(124px, 11vw, 168px); }
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> .edu-top__art) > header.ch-head.ch-hero { min-height: calc(var(--bro-art) + 1.8rem); padding-block-start: .95rem; padding-inline-end: calc(var(--bro-art) + 2.2rem); }
+    html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> header.ch-hero) > .edu-top__art { align-self: center; justify-self: end; margin: 0 0 .75rem; margin-inline-end: 1.1rem; }
+}

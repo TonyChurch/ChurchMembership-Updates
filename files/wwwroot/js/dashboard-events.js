@@ -1,6 +1,7 @@
 // «المناسبات» في لوحة التحكم: الفترة ثم النوع، وأول عدد محدود مع «عرض الكل»،
 // و«التقويم»: أي شهر في أي سنة، والضغط على يوم يعرض مناسباته وحده.
-document.querySelectorAll("[data-events]").forEach((section) => {
+// ويُستعمل القسم نفسه في «إدارة الأعضاء» (يُجلب عند الضغط ثم يُهيَّأ بـ window.initChurchEvents).
+window.initChurchEvents = (section) => {
     const list = section.querySelector(".fp-events__list");
     const upcoming = [...list.querySelectorAll("[data-event-days]")];
     const periods = [...section.querySelectorAll("[data-events-period]")];
@@ -180,4 +181,5 @@ document.querySelectorAll("[data-events]").forEach((section) => {
     }));
     kinds.forEach((button) => button.addEventListener("click", () => { kind = button.dataset.eventsKind; expanded = false; mark(kinds, button); render(); }));
     more.addEventListener("click", () => { expanded = !expanded; render(); });
-});
+};
+document.querySelectorAll("[data-events]").forEach(window.initChurchEvents);
