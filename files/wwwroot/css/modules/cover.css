@@ -103,3 +103,8 @@
 }
 /* ملف المطرانية على الشاشة: الجدول العريض يتمرر داخل قسمه بدل أن يوسّع الصفحة (الطباعة لا تتأثر) */
 @media screen { .pack-page .pack-section { max-width: 100%; overflow-x: auto; } }
+.cover-month { max-width: 820px; margin: 0 auto .8rem; display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; background: var(--ui-surface, #fff); border: 1px solid var(--ui-border, #ddd); border-radius: 12px; padding: .5rem 1rem; }
+.cover-month label { display: flex; align-items: center; gap: .4rem; font-weight: 700; margin: 0; }
+.cover-month .form-control, .cover-month .form-select { width: auto; max-width: 100%; }
+.cover-month .form-select { min-width: 12rem; }
+@media print { .cover-month { display: none !important; } }
