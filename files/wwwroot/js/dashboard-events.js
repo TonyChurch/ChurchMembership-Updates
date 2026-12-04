@@ -124,7 +124,10 @@ window.initChurchEvents = (section) => {
         show([]);
         render();
         try {
-            const response = await fetch(`${cal.dataset.url}?year=${year}&month=${month}`, { headers: { "X-Requested-With": "XMLHttpRequest" } });
+            const url = new URL(cal.dataset.url, location.href);
+            url.searchParams.set("year", year);
+            url.searchParams.set("month", month);
+            const response = await fetch(url, { headers: { "X-Requested-With": "XMLHttpRequest" } });
             // انتهاء الجلسة يحوّل لصفحة الدخول
             if (!response.ok || response.redirected) throw new Error(response.status);
             const box = document.createElement("ul");

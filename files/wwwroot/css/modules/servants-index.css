@@ -582,3 +582,9 @@
 .servant-dups__actions .ui-status { margin-inline-end: auto; }
 @media (max-width: 767.98px) { .servant-dups__people { grid-template-columns: 1fr; } }
 .servant-dups__note { flex-basis: 100%; color: #8a5a08; font-size: .85rem; font-weight: 700; }
+
+/* (2026-12-04) بطاقة «مناسبات الخدام»: العنوان سطر، ثم اليوم/الأسبوع/الشهر، ثم «التقويم» */
+.app-main .servants-index .members-header__birthdays .ui-birthdays { flex-wrap: wrap; align-content: center; }
+.app-main .servants-index .members-header__birthdays .ui-birthdays__title { flex: 1 1 100%; text-align: center; }
+.app-main .servants-index .members-header__birthdays .ui-birthdays__item { flex: 1 1 0; }
+.app-main .servants-index .members-header__birthdays .ui-birthdays__item.members-calbtn { flex: 1 1 100%; }

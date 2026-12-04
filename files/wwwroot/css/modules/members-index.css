@@ -1046,3 +1046,5 @@
 .members-events { min-width: 0; }
 .members-events[hidden] { display: none; }
 .members-events > .ui-card { margin: 0 0 .75rem; padding: 1rem; }
+.app-main .members-top--hero .members-header__birthdays .ui-birthdays button.ui-birthdays__item { font: inherit; cursor: pointer; }
+.app-main .members-top--hero .members-header__birthdays .ui-birthdays button.ui-birthdays__item:not(.members-calbtn) b { font-size: .95rem; }

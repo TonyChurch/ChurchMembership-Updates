@@ -1,10 +1,10 @@
-// «إدارة الأعضاء»: زر «التقويم» يفتح قسم المناسبات نفسه الذي في لوحة التحكم (يُجلب أول مرة فقط)
-// ويبدأ على تقويم الشهر الحالي. الضغطة الثانية تخفيه.
+// «إدارة الأعضاء» و«سجل الخدام»: زر «التقويم» يفتح قسم المناسبات نفسه الذي في لوحة التحكم (يُجلب أول مرة فقط)
+// ويبدأ على تقويم الشهر الحالي، والضغطة الثانية تخفيه. وأزرار الأعداد (data-events-jump) تفتحه على فترتها.
 (() => {
     const button = document.querySelector("[data-members-calendar]");
     const box = document.getElementById("membersEvents");
     if (!button || !box) return;
-    let loaded = false;
+    let section = null;
     let loading = false;
 
     const mark = (open) => {
@@ -21,28 +21,39 @@
         box.replaceChildren(line);
     };
 
-    button.addEventListener("click", async () => {
+    const show = async (period) => {
         if (loading) return;
-        if (!box.hidden) { mark(false); return; }
         mark(true);
-        if (!loaded) {
+        if (!section) {
             loading = true;
-            note("جارٍ تحميل التقويم…");
+            note("جارٍ تحميل المناسبات…");
             try {
                 const response = await fetch(box.dataset.url, { headers: { "X-Requested-With": "XMLHttpRequest" } });
                 // انتهاء الجلسة يحوّل لصفحة الدخول
                 if (!response.ok || response.redirected) throw new Error(response.status);
                 box.innerHTML = await response.text();
-                const section = box.querySelector("[data-events]");
+                section = box.querySelector("[data-events]");
                 window.initChurchEvents(section);
-                section.querySelector("[data-events-calendar]").click();
-                loaded = true;
             } catch {
-                note("تعذّر تحميل التقويم. اضغط «التقويم» مرتين للمحاولة مرة أخرى.");
+                section = null;
+                mark(false);
+                box.hidden = false;
+                note("تعذّر تحميل المناسبات. اضغط الزر مرة أخرى للمحاولة.");
+                return;
             } finally {
                 loading = false;
             }
         }
+        const calendar = section.querySelector("[data-events-calendar]");
+        if (period) section.querySelector(`[data-events-period="${period}"]`).click();
+        else if (section.querySelector("[data-cal]").hidden) calendar.click();
         box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    button.addEventListener("click", () => {
+        // مفتوح على التقويم: الضغطة تخفيه
+        if (!box.hidden && section && !section.querySelector("[data-cal]").hidden) mark(false);
+        else show(null);
     });
+    document.querySelectorAll("[data-events-jump]").forEach((jump) => jump.addEventListener("click", () => show(jump.dataset.eventsJump)));
 })();
