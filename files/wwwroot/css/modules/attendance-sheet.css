@@ -115,3 +115,4 @@ body:has(.as-table--month3) .as-page, body:has(.as-table--month3) .as-tools { ma
 .as-table.as-table--month3 thead tr:nth-child(2) th { width: 12mm; }
 .as-table.as-table--month3 .as-notes { width: 26mm; }
 .as-detail { display: block; font-size: .68rem; font-weight: 400; color: #5a6f66; line-height: 1.2; }
+.as-birth { text-align: center; font-size: .78rem; white-space: nowrap; }
