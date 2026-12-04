@@ -40,7 +40,8 @@ window.initChurchEvents = (section) => {
     // صفوف العرض الحالي قبل تصفية النوع
     const scope = () => open
         ? rows.filter((row) => day === 0 || Number(row.dataset.eventDay) === day)
-        : rows.filter((row) => Number(row.dataset.eventDays) <= Number(period.dataset.days));
+        : rows.filter((row) => Number(row.dataset.eventDays) >= Number(period.dataset.from)
+            && Number(row.dataset.eventDays) <= Number(period.dataset.days));
 
     const ofKind = (items) => items.filter((row) => kind === "all" || row.dataset.eventKind === kind);
 
