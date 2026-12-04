@@ -215,3 +215,8 @@
     .nursery-note__tools { justify-content: flex-start; }
     .nursery-note__edit[open] { flex-basis: 100%; }
 }
+/* دفاتر إيصالات الحضانة */
+.clinic-form label[hidden] { display: none; }
+.nursery-bookpick { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .6rem; }
+.nursery-bookpick label { margin: 0; font-weight: 700; color: #8a5200; }
+.nursery-bookpick select { width: auto; max-width: 100%; }
