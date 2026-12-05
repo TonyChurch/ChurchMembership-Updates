@@ -566,6 +566,11 @@ a.fp-action { text-decoration: none; }
 .dashx-events .events-row[hidden] { display: none; }
 .dashx-events__end { display: flex; align-items: center; gap: .3rem; }
 .dashx-events__more { display: block; margin: .7rem auto 0; }
+.dashx-phone { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.dashx-phone__num { font-weight: 700; color: var(--ui-text, inherit); text-decoration: none; letter-spacing: .02em; }
+.dashx-phone__num:hover { text-decoration: underline; }
+.dashx-phone__btn { width: 1.9rem; height: 1.9rem; min-width: 1.9rem; font-size: .9rem; }
+.dashx-phone__wa { color: #16a34a; }
 .dashx-events__more[hidden] { display: none; }
 @media (max-width: 575.98px) {
     .dashx-events .events-row { grid-template-columns: auto minmax(0, 1fr) auto; }
