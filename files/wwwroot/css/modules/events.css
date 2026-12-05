@@ -286,3 +286,10 @@
     background: var(--day-bg);
     box-shadow: inset 0 0 0 2px var(--day-strong);
 }
+
+/* تليفون صاحب المناسبة: اتصال ونسخ وواتساب (Partials/_EventPhone) */
+.dashx-phone { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.dashx-phone__num { font-weight: 700; color: var(--ui-text, inherit); text-decoration: none; letter-spacing: .02em; }
+.dashx-phone__num:hover { text-decoration: underline; }
+.dashx-phone__btn { width: 1.9rem; height: 1.9rem; min-width: 1.9rem; font-size: .9rem; }
+.dashx-phone__wa { color: #16a34a; }

@@ -187,27 +187,3 @@ window.initChurchEvents = (section) => {
     more.addEventListener("click", () => { expanded = !expanded; render(); });
 };
 document.querySelectorAll("[data-events]").forEach(window.initChurchEvents);
-
-// نسخ رقم صاحب المناسبة (يعمل أيضًا مع صفوف التقويم المجلوبة لاحقًا)
-document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-copy-phone]");
-    if (!button) return;
-    const number = button.dataset.copyPhone;
-    const done = () => {
-        const icon = button.querySelector("i");
-        icon.className = "bi bi-check2";
-        button.title = "تم النسخ";
-        setTimeout(() => { icon.className = "bi bi-copy"; button.title = "نسخ الرقم"; }, 1500);
-    };
-    const fallback = () => {
-        const area = document.createElement("textarea");
-        area.value = number;
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        try { document.execCommand("copy"); done(); } finally { area.remove(); }
-    };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(number).then(done, fallback);
-    else fallback();
-});
