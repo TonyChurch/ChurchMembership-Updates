@@ -225,7 +225,18 @@
     }
     renderFloat();
 
+    function onScreen(node) {
+        var rect = node.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < window.innerHeight;
+    }
     function updateVisibility() {
+        // صفحة معلَّمة data-float-scroll (السيارة): اللوحة تظهر فقط حين تغيب أرقام الرأس والأرقام المذكورة في السمة، حتى لا تغطي المحتوى
+        if (page.hasAttribute('data-float-scroll')) {
+            var selector = page.getAttribute('data-float-scroll');
+            var other = selector ? page.querySelector(selector) : null;
+            float.hidden = onScreen(anchor) || !!(other && onScreen(other));
+            return;
+        }
         // صفحة مجموعة التسوية: الأرصدة ظاهرة دائمًا على الشاشة العريضة؛ وعلى الموبايل تظهر عند النزول فقط حتى لا تغطي أزرار الرأس وتبويباته
         if (page.hasAttribute('data-float-always') && window.innerWidth >= 992) { float.hidden = false; return; }
         // على الكمبيوتر: الأرصدة في ركن الأزرار العائمة أسفل اليسار، فتظهر دائمًا
