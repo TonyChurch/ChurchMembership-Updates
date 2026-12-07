@@ -399,11 +399,9 @@ body[data-hero-head][data-section="admin"] { --hero-ink: #1c2530; --hero-mid: #3
 html body[data-hero-head] .app-main .nursery header.ch-hero:has(.nursery-brand-art)::after { content: none; }
 html body[data-hero-head] .app-main .nursery header.ch-hero .nursery-brand-art img { mix-blend-mode: normal; }
 
-/* «الخدمات والاجتماعات»: شعارها المرفوع يأخذ مكان الصورة الدائرية فلا يتداخلان */
-.stages-brand-art { flex: none; width: clamp(84px, 9vw, 130px); margin: 0; margin-inline-start: auto; }
-.stages-brand-art img { width: 100%; height: auto; max-height: 130px; object-fit: contain; }
-html body[data-hero-head] .app-main .stages-page header:has(.stages-brand-art)::after { content: none; }
+/* «الخدمات والاجتماعات»: شعارها المرفوع في مكان الصورة اليسرى وبمقاسها */
+.members-top__art img.stages-brand-art { aspect-ratio: 1; object-fit: contain; }
 .stages-brand summary { cursor: pointer; font-weight: 700; }
 .stages-brand form { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .7rem; }
 .stages-brand input[type=file] { flex: 1 1 16rem; width: auto; }
-@media print { .stages-brand, .stages-brand-art { display: none; } }
+@media print { .stages-brand { display: none; } }
