@@ -112,6 +112,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const mobileFields = /(^|\.)(Phone|Phone2|PrimaryPhone|SecondaryPhone|WhatsAppNumber|PhoneNumber|ExternalConfessionFatherPhone)$/i;
     const nationalIdFields = /(^|\.)NationalId$/;
 
+    const personFields = ["name", "Name", "FullName", "guardianName", "patientName", "customerName", "DriverName", "FamilyName"]
+        .map(name => `input[name="${name}"]:not([type="hidden"])`).join(", ");
+    // تغيّر الاسم أو الرقم القومي أو العضو المربوط: يُعاد فحص ما رُفض
+    document.addEventListener("change", event => {
+        const field = event.target;
+        if (!field.form || !(field.matches(personFields) || /nationalid$|memberid$/i.test(field.name || ""))) return;
+        field.form.querySelectorAll("input.is-invalid[data-identity-setup]").forEach(other => {
+            if (other === field) return;
+            if (nationalIdFields.test(other.name) && other.value.length === 14) check(other, "NationalId");
+            else if (mobileFields.test(other.name) && other.value.length === 11) check(other, "Mobile");
+        });
+    });
+
     // سياق النموذج: هل هو عضو أو أسرة أو خادم؟ حتى لا يُعتبر رقمه الحالي تكرارًا
     const contextOf = (form, input) => {
         const params = new URLSearchParams();
@@ -125,6 +138,18 @@ document.addEventListener("DOMContentLoaded", () => {
         const action = (form?.getAttribute("action") || location.pathname).toLowerCase();
         const id = form?.querySelector('input[name="Id"]')?.value || "";
         const familyId = form?.querySelector('input[name="FamilyId"]')?.value || "";
+        // سجلات الأقسام (غير ملفات العضو والأسرة والخادم): بيانات الشخص المسجل تُنقل إليها دون أن تُعد تكرارًا لنفسه
+        if (!/\/(members|families|servants)\//.test(action) || action.includes("/servants/visiting")) {
+            params.set("module", "true");
+            form?.querySelectorAll(personFields).forEach(field => { if (field.value.trim()) params.append("person", field.value.trim()); });
+            const nid = [...(form?.querySelectorAll('input[name$="nationalid" i]') || [])].find(field => field !== input && field.value.length === 14);
+            if (nid) params.set("nid", nid.value);
+            const linked = form?.querySelector('input[name="MemberId" i], input[name="linkMemberId"]')?.value || form?.dataset.pickedMember;
+            if (linked) params.set("memberId", linked);
+            if (familyId) params.set("familyId", familyId);
+            return params;
+        }
+        if (action.includes("/servants/") && form?.querySelector('[name="MemberId"]')?.value) params.set("memberId", form.querySelector('[name="MemberId"]').value);
         if (action.includes("/members/")) params.set("memberId", id);
         else if (action.includes("/families/") && !action.includes("memberwizard")) { params.set("familyId", id); params.set("family", "true"); }
         else if (action.includes("/servants/")) params.set("servantId", id);
@@ -1909,6 +1934,7 @@ document.addEventListener("click", (event) => {
             picking = true;
             input.value = person.name;
             picked = person.name;
+            if (input.form) input.form.dataset.pickedMember = person.id;
             notify(input);
             map.forEach(([key, name]) => {
                 const field = scope.querySelector(`[name="${name}"]`);
@@ -1964,7 +1990,7 @@ document.addEventListener("click", (event) => {
         box.addEventListener("mousedown", (event) => event.preventDefault());
         input.addEventListener("input", () => {
             if (picking) return;
-            if (picked && input.value !== picked) { picked = ""; clearFilled(); }
+            if (picked && input.value !== picked) { picked = ""; delete input.form?.dataset.pickedMember; clearFilled(); }
             clearTimeout(timer);
             const text = input.value.trim(), mine = ++seq;
             if (text.length < 2) { hide(); return; }
