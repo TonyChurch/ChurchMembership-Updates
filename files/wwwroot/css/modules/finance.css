@@ -2306,7 +2306,7 @@
 .bsv-toolbar > .fin-expense-form { margin: 0; flex: 0 1 auto; }
 .bsv-toolbar > .bsv-summary { margin: 0; flex: 1 1 320px; }
 /* الموبايل: صفحة «الخدمات المقدمة» تبدأ مباشرة بتسجيل الخدمة (طلب 2026-11-18) */
-@media (max-width: 767.98px) {
+@media screen and (max-width: 767.98px) {
     .bsv:not(.brp) .edu-top { display: none; }
     .bsv:not(.brp) .fin-nav { margin-bottom: .5rem; }
     .bsv:not(.brp) .fin-nav .fin-nav__item:not(.is-active) { display: none; }
@@ -2847,4 +2847,18 @@ form.bro-filter-line .ui-btn { min-height: 2rem; padding: .2rem .7rem; font-size
 }
 @media screen and (min-width: 1200px) {
     .veh-page header.ui-page-header.fin-head .fin-head__main > .fin-books-actions { flex-wrap: nowrap; }
+}
+
+/* طباعة «الخدمات المقدمة» وحفظها PDF: كل الأعمدة داخل الورقة (كان عرض الجدول الأدنى يقصّ بعضها) */
+@media print {
+    /* الموبايل يخفي السجل خلف «عرض سجل الخدمات»: الطباعة تشمله دائمًا */
+    .bsv.bsv-wiz.bsv-wiz > section.ui-table-card { display: block !important; }
+    .bsv.bsv-wiz .bsv-log-link { display: none; }
+    .bsv .ui-table-card, .bsv .table-responsive { overflow: visible !important; box-shadow: none; }
+    .bsv .bsv-table { width: 100% !important; min-width: 0 !important; font-size: 8.5pt; }
+    .bsv .bsv-table th, .bsv .bsv-table td { padding: 2pt 3pt; min-width: 0 !important; max-width: none !important; white-space: normal !important; border: 1px solid #cbd5e1; }
+    .bsv .bsv-table .fin-num, .bsv .bsv-table .bsv-date { white-space: nowrap !important; font-size: 8pt; }
+    .bsv .bsv-table thead { display: table-header-group; }
+    .bsv .bsv-table tr { break-inside: avoid; }
+    .bsv .bsv-table a { color: inherit; text-decoration: none; }
 }
