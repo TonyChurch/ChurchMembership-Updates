@@ -394,3 +394,7 @@ body[data-hero-head][data-section="admin"] { --hero-ink: #1c2530; --hero-mid: #3
     html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> .edu-top__art) > header.ch-head.ch-hero { min-height: calc(var(--bro-art) + 1.8rem); padding-block-start: .95rem; padding-inline-end: calc(var(--bro-art) + 2.2rem); }
     html body[data-hero-head][data-section="brothers"] .app-main .edu-top:has(> header.ch-hero) > .edu-top__art { align-self: center; justify-self: end; margin: 0 0 .75rem; margin-inline-end: 1.1rem; }
 }
+
+/* صفحات الحضانة: شعارها يأخذ مكان الصورة الدائرية فلا يتداخلان، وبلا مزج لأن الرأس غامق */
+html body[data-hero-head] .app-main .nursery header.ch-hero:has(.nursery-brand-art)::after { content: none; }
+html body[data-hero-head] .app-main .nursery header.ch-hero .nursery-brand-art img { mix-blend-mode: normal; }

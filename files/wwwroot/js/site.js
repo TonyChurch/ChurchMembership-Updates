@@ -897,6 +897,13 @@ document.addEventListener("change", event => {
     if (location.pathname.toLowerCase().replace(/\/$/, "") !== "/nursery") return;
     const form = document.querySelector("form.nursery-child-form");
     if (!form) return;
+    // النموذج مطوي أعلى الجدول: يُفتح من رابط #new-child، أو إن كانت فيه بيانات مستعادة من المسودة
+    const panel = form.closest("details#new-child");
+    const reveal = () => setTimeout(() => {
+        const typed = ["name", "childNationalId", "guardianName", "phone"].some(field => form.querySelector(`[name="${field}"]`)?.value.trim());
+        if (panel && (typed || location.hash === "#new-child")) panel.open = true;
+    }, 100);
+    if (document.readyState === "complete") reveal(); else window.addEventListener("load", reveal);
     const key = "nursery-child-saved";
     const button = form.querySelector('button[type="submit"]');
     if (button) {
@@ -928,6 +935,7 @@ document.addEventListener("change", event => {
     form.addEventListener("input", () => inline.remove(), { once: true });
     // بعد اكتمال رسم الصفحة والجدول، وإلا يرجع المتصفح لموضعه السابق
     const jump = () => setTimeout(() => {
+        if (panel) panel.open = true;
         form.closest("#new-child")?.scrollIntoView({ block: "start" });
         form.querySelector('[name="name"]')?.focus({ preventScroll: true });
     }, 250);
