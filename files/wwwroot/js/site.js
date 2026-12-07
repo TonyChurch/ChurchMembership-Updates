@@ -1858,3 +1858,143 @@ document.addEventListener("click", (event) => {
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(number).then(done, fallback);
     else fallback();
 });
+
+// «مسجلون في ملفات الأسر» تحت خانة اسم شخص: ضع على الخانة data-person-pick="nid:الخانة phone:الخانة …"
+// (nid, birth, age, gender, phone, phone2, address, qualification, job, member). اختيار الفرد يكتب اسمه ويملأ الخانات الفارغة فقط،
+// وما مُلئ يحمل data-draft-auto ويُفرَّغ إن تغيّر الاسم. الكتابة اليدوية تبقى كما هي. الأدوار التي لا تفتح الأسر لا يظهر لها شيء.
+(() => {
+    const setup = () => document.querySelectorAll("input[data-person-pick]").forEach((input, index) => {
+        const scope = input.form || input.closest("tr") || document;
+        const map = input.dataset.personPick.split(/\s+/).filter(Boolean).map((pair) => pair.split(":"));
+        const box = document.createElement("div");
+        box.className = "ui-person-hits no-print";
+        box.id = "personHits" + index;
+        box.hidden = true;
+        document.body.append(box);
+        input.autocomplete = "off";
+        let timer = 0, seq = 0, active = -1, picking = false, picked = "", filled = [];
+
+        const hide = () => { box.hidden = true; box.replaceChildren(); active = -1; };
+        const place = () => {
+            const rect = input.getBoundingClientRect();
+            const width = Math.min(Math.max(rect.width, 300), document.documentElement.clientWidth - 16);
+            const left = Math.max(8, Math.min(rect.right - width, document.documentElement.clientWidth - width - 8));
+            box.style.width = width + "px";
+            box.style.left = (window.scrollX + left) + "px";
+            box.style.top = (window.scrollY + rect.bottom + 2) + "px";
+        };
+        const notify = (field) => {
+            field.dispatchEvent(new Event("input", { bubbles: true }));
+            field.dispatchEvent(new Event("change", { bubbles: true }));
+        };
+        const release = (field) => {
+            field.removeAttribute("data-draft-auto");
+            filled = filled.filter((item) => item.field !== field);
+        };
+        // ما ملأناه ولم يغيّره المستخدم يُرفع عند تغيير الاسم أو اختيار شخص آخر
+        const clearFilled = () => {
+            const old = filled;
+            filled = [];
+            picking = true;
+            old.forEach(({ field, value, before }) => {
+                field.removeAttribute("data-draft-auto");
+                if (field.value !== value) return;
+                field.value = before;
+                notify(field);
+            });
+            picking = false;
+        };
+        const fill = (person) => {
+            clearFilled();
+            picking = true;
+            input.value = person.name;
+            picked = person.name;
+            notify(input);
+            map.forEach(([key, name]) => {
+                const field = scope.querySelector(`[name="${name}"]`);
+                const value = String((key === "member" ? person.id : person[key]) ?? "");
+                if (!field || !value || field.value.trim()) return;
+                const before = field.value;
+                field.value = value;
+                if (field.value !== value) { field.value = before; return; }
+                field.setAttribute("data-draft-auto", "");
+                filled.push({ field, value, before });
+                notify(field);
+            });
+            picking = false;
+            hide();
+        };
+        map.forEach(([, name]) => {
+            const field = scope.querySelector(`[name="${name}"]`);
+            if (field) ["input", "change"].forEach((type) => field.addEventListener(type, (event) => { if (!picking && event.isTrusted) release(field); }));
+        });
+        const show = (people) => {
+            hide();
+            if (!people.length) return;
+            const title = document.createElement("div");
+            title.className = "ui-person-hits__title";
+            title.textContent = `مسجلون في ملفات الأسر (${people.length}${people.length === 12 ? "+" : ""}) — اختر لملء البيانات`;
+            box.append(title);
+            people.forEach((person) => {
+                const row = document.createElement("div");
+                row.className = "ui-person-hits__row";
+                const button = document.createElement("button");
+                button.type = "button";
+                const name = document.createElement("b");
+                name.textContent = person.name;
+                const info = document.createElement("small");
+                info.textContent = [person.family ? "أسرة " + person.family : "", person.age != null ? person.age + " سنة" : "", person.phone].filter(Boolean).join(" · ");
+                button.append(name, info);
+                button.addEventListener("click", () => fill(person));
+                row.append(button);
+                if (person.familyId) {
+                    const link = document.createElement("a");
+                    link.href = "/Families/Profile/" + person.familyId;
+                    link.target = "_blank";
+                    link.rel = "noopener";
+                    link.textContent = "ملف الأسرة";
+                    row.append(link);
+                }
+                box.append(row);
+            });
+            place();
+            box.hidden = false;
+        };
+        // الضغط داخل القائمة لا يُخرج المؤشر من الخانة
+        box.addEventListener("mousedown", (event) => event.preventDefault());
+        input.addEventListener("input", () => {
+            if (picking) return;
+            if (picked && input.value !== picked) { picked = ""; clearFilled(); }
+            clearTimeout(timer);
+            const text = input.value.trim(), mine = ++seq;
+            if (text.length < 2) { hide(); return; }
+            timer = setTimeout(async () => {
+                try {
+                    const response = await fetch("/Families/FindPeople?q=" + encodeURIComponent(text), { headers: { Accept: "application/json" } });
+                    if (!response.ok || !(response.headers.get("content-type") || "").includes("json")) return;
+                    const people = await response.json();
+                    if (mine === seq && document.activeElement === input) show(people);
+                } catch { /* البحث إضافي */ }
+            }, 300);
+        });
+        input.addEventListener("keydown", (event) => {
+            if (box.hidden) return;
+            const buttons = [...box.querySelectorAll("button")];
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                active = (active + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
+                buttons.forEach((button, i) => button.classList.toggle("is-active", i === active));
+                buttons[active].scrollIntoView({ block: "nearest" });
+            } else if (event.key === "Enter" && active >= 0) {
+                event.preventDefault();
+                buttons[active].click();
+            } else if (event.key === "Escape") {
+                event.preventDefault();
+                hide();
+            }
+        });
+        input.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== input) hide(); }, 150));
+        window.addEventListener("resize", hide);
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();

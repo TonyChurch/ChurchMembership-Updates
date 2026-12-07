@@ -1776,3 +1776,13 @@ tr.is-search-hidden {
 /* «ضم» تحت رسالة تكرار الرقم القومي/التليفون أو الاسم: ربط السجل بملف موجود في البرنامج */
 .id-check__merge { padding: .1rem .7rem; font-size: .78rem; margin-inline-start: .35rem; vertical-align: middle; }
 .edu-dup__line { display: block; margin-top: .2rem; }
+
+/* «مسجلون في ملفات الأسر» تحت خانات الأسماء (data-person-pick) */
+.ui-person-hits { position: absolute; z-index: 1080; direction: rtl; text-align: start; max-height: 20rem; overflow-y: auto; background: var(--ui-surface, #fff); border: 1px solid var(--ui-border, #e2e8f0); border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 23, 42, .18); }
+.ui-person-hits[hidden] { display: none; }
+.ui-person-hits__title { padding: .4rem .75rem; font-size: .75rem; font-weight: 700; opacity: .7; }
+.ui-person-hits__row { display: flex; align-items: center; gap: .5rem; border-top: 1px solid var(--ui-border, #e2e8f0); }
+.ui-person-hits__row button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; border: 0; background: none; color: inherit; padding: .4rem .75rem; text-align: start; }
+.ui-person-hits__row button:hover, .ui-person-hits__row button.is-active { background: rgba(37, 99, 166, .1); }
+.ui-person-hits__row small { opacity: .75; }
+.ui-person-hits__row a { padding-inline-end: .75rem; font-size: .75rem; white-space: nowrap; }
