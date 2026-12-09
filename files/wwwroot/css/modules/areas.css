@@ -523,3 +523,8 @@ button.classes-stages__item {
 .classes-group__head .roster-transfer { display: inline-flex; }
 .classes-group__head .roster-transfer button.classes-group__btn { cursor: pointer; }
 .classes-group__head .roster-transfer .dropdown-item { display: flex; align-items: center; gap: .45rem; font-size: .85rem; }
+
+/* إجراءات بطاقة الخدمة: نماذج صغيرة بشكل الروابط (2026-12-09) */
+.stages-act { display: inline-flex; margin: 0; }
+.stages-act button.area-card__link { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.stages-act__danger, .stages-act__danger:hover { color: #dc2626 !important; }
