@@ -1702,6 +1702,7 @@ document.addEventListener("submit", event => {
                     const people = await reply.json();
                     members.dataset.loaded = "1";
                     if (!people.length) members.textContent = "لا يوجد أفراد مسجلون في هذه الأسرة.";
+                    const bulk = pickPost && !!pickHost?.dataset.familyPickBulk;
                     people.forEach((person) => {
                         const link = document.createElement("a");
                         link.href = pickUrl ? pickUrl.replace("{id}", person.id) : "/Members/Details/" + person.id;
@@ -1715,8 +1716,50 @@ document.addEventListener("submit", event => {
                         const personName = document.createElement("span");
                         personName.textContent = person.name;
                         link.append(personName, label);
-                        members.append(link);
+                        if (bulk && people.length > 1) {
+                            // (2026-12-09، طلب المستخدم) تحديد أكثر من اسم من الأسرة وإضافتهم دفعة واحدة
+                            const row = document.createElement("div");
+                            row.className = "ui-family-hits__row";
+                            const box = document.createElement("input");
+                            box.type = "checkbox";
+                            box.value = person.id;
+                            box.className = "ui-family-hits__check";
+                            box.setAttribute("aria-label", "تحديد " + person.name);
+                            row.append(box, link);
+                            members.append(row);
+                        } else members.append(link);
                     });
+                    if (bulk && people.length > 1) {
+                        const bar = document.createElement("div");
+                        bar.className = "ui-family-hits__bulk";
+                        const allLabel = document.createElement("label");
+                        const all = document.createElement("input");
+                        all.type = "checkbox";
+                        allLabel.append(all, " تحديد الكل");
+                        const go = document.createElement("button");
+                        go.type = "button";
+                        go.className = "ui-family-hits__show";
+                        const boxes = () => [...members.querySelectorAll(".ui-family-hits__check")];
+                        const refreshBulk = () => {
+                            const chosen = boxes().filter((box) => box.checked).length;
+                            go.textContent = `إضافة المحددين (${chosen})`;
+                            go.disabled = chosen === 0;
+                            all.checked = chosen > 0 && chosen === boxes().length;
+                        };
+                        all.addEventListener("change", () => { boxes().forEach((box) => { box.checked = all.checked; }); refreshBulk(); });
+                        members.addEventListener("change", (event) => { if (event.target.classList?.contains("ui-family-hits__check")) refreshBulk(); });
+                        go.addEventListener("click", () => {
+                            const chosen = boxes().filter((box) => box.checked).map((box) => box.value);
+                            if (!chosen.length) return;
+                            let url = pickUrl.replace("{id}", chosen[0]);
+                            chosen.slice(1).forEach((id) => { url += (url.includes("?") ? "&" : "?") + pickHost.dataset.familyPickBulk + "=" + id; });
+                            go.disabled = true;
+                            postPick(url);
+                        });
+                        bar.append(allLabel, go);
+                        members.prepend(bar);
+                        refreshBulk();
+                    }
                     members.hidden = false;
                     sync();
                 } catch { /* إضافي */ } finally { show.disabled = false; }

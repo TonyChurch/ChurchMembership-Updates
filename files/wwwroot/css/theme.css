@@ -1799,3 +1799,11 @@ tr.is-search-hidden {
 .ui-person-hits__row button:hover, .ui-person-hits__row button.is-active { background: rgba(37, 99, 166, .1); }
 .ui-person-hits__row small { opacity: .75; }
 .ui-person-hits__row a { padding-inline-end: .75rem; font-size: .75rem; white-space: nowrap; }
+
+/* (2026-12-09، طلب المستخدم) تحديد عدة أسماء من الأسرة لإضافتهم دفعة واحدة */
+.ui-family-hits__bulk { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding-bottom: .2rem; font-size: .85rem; font-weight: 700; }
+.ui-family-hits__bulk label { display: inline-flex; align-items: center; gap: .35rem; margin: 0; cursor: pointer; }
+.ui-family-hits__bulk button:disabled { opacity: .5; cursor: not-allowed; }
+.ui-family-hits__row { display: flex; align-items: stretch; gap: .4rem; min-width: 0; }
+.ui-family-hits__row > a { flex: 1 1 auto; }
+.ui-family-hits__check { flex: 0 0 auto; align-self: center; width: 1.1rem; height: 1.1rem; cursor: pointer; }
