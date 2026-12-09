@@ -1590,9 +1590,15 @@ document.addEventListener("submit", event => {
         const newTab = !!input.closest("form[method=post]");
         // الصفحة تحدد ما يفعله اختيار فرد: data-family-pick-url="…?memberId={id}" و data-family-pick-label؛ وإلا يُفتح ملف الفرد
         const pickHost = input.closest("[data-family-pick-url]");
-        const pickUrl = pickHost?.dataset.familyPickUrl || "", pickLabel = pickHost?.dataset.familyPickLabel || "فتح ملفه";
+        // تُقرأ لحظة عرض الأسرة (لا مرة واحدة) لأن بعض الصفحات (التسجيل السريع) تغيّرها حسب الخدمة المختارة
+        let pickUrl = "", pickLabel = "فتح ملفه", pickPost = false;
+        const readPick = () => {
+            pickUrl = pickHost?.dataset.familyPickUrl || "";
+            pickLabel = pickHost?.dataset.familyPickLabel || "فتح ملفه";
+            pickPost = !!pickUrl && (pickHost.dataset.familyPickMethod || "").toLowerCase() === "post";
+        };
+        readPick();
         // data-family-pick-method="post": الاختيار ينفَّذ مباشرة (حفظ) بدل فتح صفحة، فيُرسل برمز الحماية الموجود في الصفحة
-        const pickPost = !!pickUrl && (pickHost.dataset.familyPickMethod || "").toLowerCase() === "post";
         const postPick = (url) => {
             const token = document.querySelector("input[name=__RequestVerificationToken]");
             if (!token) return;
@@ -1687,6 +1693,7 @@ document.addEventListener("submit", event => {
         const wire = (show, members, family, row) => {
             const sync = () => { if (row) row.hidden = members.hidden; };
             show.addEventListener("click", async () => {
+                readPick();
                 if (members.dataset.loaded) { members.hidden = !members.hidden; sync(); return; }
                 show.disabled = true;
                 try {
@@ -1705,7 +1712,9 @@ document.addEventListener("submit", event => {
                         });
                         const label = document.createElement("small");
                         label.textContent = pickLabel;
-                        link.append(person.name, label);
+                        const personName = document.createElement("span");
+                        personName.textContent = person.name;
+                        link.append(personName, label);
                         members.append(link);
                     });
                     members.hidden = false;

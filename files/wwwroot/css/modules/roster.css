@@ -899,3 +899,14 @@ a.roster-del__btn {
 .stage-card--dup:hover { color: #92400e; background: #fffbeb; filter: none; }
 .stage-card--dup-none { color: #15803d; border-color: #86efac; cursor: default; }
 .roster-find { margin: .25rem 0 .75rem; }
+
+/* (2026-12-09، طلب المستخدم) نقل المخدومين بين الخدمات والفصول: شريط فوق الجدول وعمود تحديد وزر «نقل» أمام كل عضو */
+.roster-move { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .4rem 0 .6rem; padding: .5rem .7rem; background: var(--ui-bg); border: 1px dashed var(--ui-border); border-radius: 12px; }
+.roster-move__label { font-weight: 700; margin: 0; }
+.roster-move__target { flex: 1 1 14rem; max-width: 24rem; }
+.roster-pick { white-space: nowrap; width: 1%; }
+.roster-pick input[type=checkbox] { margin-inline-end: .35rem; vertical-align: middle; }
+.roster-pick__move { padding: .1rem .55rem; font: inherit; font-size: .78rem; font-weight: 700; color: var(--ui-primary-strong); background: var(--ui-primary-soft); border: 0; border-radius: 999px; cursor: pointer; }
+.roster-pick__move:hover { filter: brightness(.95); }
+.roster-status { display: inline-block; margin: 0 .35rem 0 0; }
+.roster-status__select { padding: .1rem .35rem; font: inherit; font-size: .78rem; border: 1px solid var(--ui-border); border-radius: 8px; background: #fff; }

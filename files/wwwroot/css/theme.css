@@ -1752,6 +1752,19 @@ tr.is-search-hidden {
     }
 }
 
+/* (2026-12-09، طلب المستخدم) عرض نتائج البحث: عند «عرض الأسرة» تتمدد البطاقة بعرض الصف وتصير أسماء الأفراد شرائح متجاورة
+   (كانت أسماؤهم تُضغط في عمود ضيق حرفًا تحت حرف)، ولا تُقصّ القائمة بشريط تمرير ضيق */
+.ui-family-hits__list { max-height: 24rem; }
+.ui-family-hits__item:has(> .ui-family-hits__members:not([hidden])) { grid-column: 1 / -1; }
+.ui-family-hits__members:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: .35rem;
+}
+.ui-family-hits__members a { flex-wrap: wrap; align-items: baseline; min-width: 0; overflow-wrap: anywhere; }
+.ui-family-hits__members a > span { flex: 1 1 8rem; min-width: 0; font-weight: 600; }
+.ui-family-hits__members a small { white-space: normal; flex: 0 1 auto; font-size: .72rem; }
+
 /* اسم يوم الميلاد تحت خانة تاريخ الميلاد (site.js) */
 .birth-day-hint { display: block; margin-top: .2rem; font-size: .78rem; font-weight: 700; color: #0f766e; }
 
