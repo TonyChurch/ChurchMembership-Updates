@@ -910,3 +910,7 @@ a.roster-del__btn {
 .roster-pick__move:hover { filter: brightness(.95); }
 .roster-status { display: inline-block; margin: 0 .35rem 0 0; }
 .roster-status__select { padding: .1rem .35rem; font: inherit; font-size: .78rem; border: 1px solid var(--ui-border); border-radius: 8px; background: #fff; }
+
+/* (2026-12-09، طلب المستخدم) تنبيه «مسجل بالفعل / مكرر»: برتقالي واضح ويُمرَّر إليه، لا بشكل رسالة النجاح */
+.roster-warn { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; padding: .8rem 1rem; font-weight: 700; color: #92400e; background: #fffbeb; border: 2px solid #f59e0b; border-radius: 12px; }
+.roster-warn i { font-size: 1.3rem; color: #d97706; }

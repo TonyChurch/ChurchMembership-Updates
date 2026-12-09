@@ -45,3 +45,6 @@
         }
     });
 })();
+
+// تنبيه «مسجل بالفعل» يُمرَّر إليه ليراه المستخدم مباشرة (2026-12-09)
+document.querySelector("[data-roster-warn]")?.scrollIntoView({ block: "center" });

@@ -1589,10 +1589,11 @@ document.addEventListener("submit", event => {
         host.after(panel);
         const newTab = !!input.closest("form[method=post]");
         // الصفحة تحدد ما يفعله اختيار فرد: data-family-pick-url="…?memberId={id}" و data-family-pick-label؛ وإلا يُفتح ملف الفرد
-        const pickHost = input.closest("[data-family-pick-url]");
+        let pickHost = null;
         // تُقرأ لحظة عرض الأسرة (لا مرة واحدة) لأن بعض الصفحات (التسجيل السريع) تغيّرها حسب الخدمة المختارة
         let pickUrl = "", pickLabel = "فتح ملفه", pickPost = false;
         const readPick = () => {
+            pickHost = input.closest("[data-family-pick-url]");
             pickUrl = pickHost?.dataset.familyPickUrl || "";
             pickLabel = pickHost?.dataset.familyPickLabel || "فتح ملفه";
             pickPost = !!pickUrl && (pickHost.dataset.familyPickMethod || "").toLowerCase() === "post";
@@ -1748,15 +1749,40 @@ document.addEventListener("submit", event => {
                         };
                         all.addEventListener("change", () => { boxes().forEach((box) => { box.checked = all.checked; }); refreshBulk(); });
                         members.addEventListener("change", (event) => { if (event.target.classList?.contains("ui-family-hits__check")) refreshBulk(); });
-                        go.addEventListener("click", () => {
+                        go.addEventListener("click", async () => {
                             const chosen = boxes().filter((box) => box.checked).map((box) => box.value);
                             if (!chosen.length) return;
+                            // bulk="each": الصفحة لا تقبل عدة أسماء في طلب واحد، فيُرسل كل اسم بطلبه ثم تُعرض النتيجة
+                            if (pickHost.dataset.familyPickBulk === "each") {
+                                const token = document.querySelector("input[name=__RequestVerificationToken]");
+                                if (!token) return;
+                                go.disabled = true;
+                                go.textContent = "جارٍ الإضافة…";
+                                let done = 0, asked = 0;
+                                for (const id of chosen) {
+                                    try {
+                                        const reply = await fetch(pickUrl.replace("{id}", id), { method: "POST", body: new URLSearchParams({ __RequestVerificationToken: token.value }) });
+                                        if (reply.ok && reply.redirected) done++; else asked++;
+                                    } catch { asked++; }
+                                }
+                                alert(`تمت إضافة ${done} من ${chosen.length}.` + (asked ? ` ${asked} يحتاجون اختيارًا أو تأكيدًا؛ أضفهم من اسمهم مباشرة.` : ""));
+                                if (pickHost.dataset.familyPickAfter) location.href = pickHost.dataset.familyPickAfter; else location.reload();
+                                return;
+                            }
                             let url = pickUrl.replace("{id}", chosen[0]);
                             chosen.slice(1).forEach((id) => { url += (url.includes("?") ? "&" : "?") + pickHost.dataset.familyPickBulk + "=" + id; });
                             go.disabled = true;
                             postPick(url);
                         });
                         bar.append(allLabel, go);
+                        // (2026-12-09، طلب المستخدم) Enter يضيف المحددين: من خانة البحث أو من أي مربع تحديد
+                        const enterAdds = (event) => {
+                            if (event.key !== "Enter" || go.disabled || !boxes().some((box) => box.checked)) return;
+                            event.preventDefault();
+                            go.click();
+                        };
+                        input.addEventListener("keydown", enterAdds);
+                        members.addEventListener("keydown", enterAdds);
                         members.prepend(bar);
                         refreshBulk();
                     }
