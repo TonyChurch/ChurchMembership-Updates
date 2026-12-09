@@ -540,3 +540,22 @@ button.classes-stages__item {
 .stage-class__menu > div a:hover, .stage-class__menu > div button:hover { background: #f1f5f9; }
 .stage-class__menu > div form { margin: 0; }
 .stage-class__menu > div .is-danger { color: #dc2626; }
+
+/* تهدئة صفحة الخدمات (2026-12-09): إجراءات البطاقة في شريط سفلي بلون مختلف، والتربية الكنسية والشباب في بطاقة مطوية */
+.stages-foot { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: .5rem -1.1rem -1rem; padding: .45rem 1.1rem; background: #eef2f7; border-top: 1px solid #e2e8f0; border-radius: 0 0 inherit inherit; }
+.stages-foot a, .stages-foot button { display: inline-flex; align-items: center; gap: .3rem; padding: 0; border: 0; background: none; color: #475569; font: inherit; font-size: .8rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.stages-foot a:hover, .stages-foot button:hover { color: #1d4ed8; text-decoration: underline; }
+.stages-foot .stages-act { margin: 0; }
+.stages-foot .stages-act__danger, .stages-foot .stages-act__danger:hover { color: #dc2626 !important; }
+.stages-group > summary { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; cursor: pointer; list-style: none; font-weight: 800; }
+.stages-group > summary::-webkit-details-marker { display: none; }
+.stages-group > summary small { margin-inline-start: auto; color: #64748b; font-weight: 600; }
+.stages-group__chev { transition: transform .15s; }
+.stages-group[open] .stages-group__chev { transform: rotate(180deg); }
+.stages-group > ul { list-style: none; margin: 0; padding: 0 1rem .6rem; }
+.stages-group > ul > li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; padding: .5rem 0; border-top: 1px solid #e2e8f0; }
+.stages-group > ul > li.is-inactive { opacity: .6; }
+.stages-group__nums, .stages-group__links { display: inline-flex; gap: .9rem; font-size: .82rem; }
+.stages-group__nums a { color: #475569; text-decoration: none; }
+.stages-group__links { margin-inline-start: auto; }
+.stages-group__links a { color: #2563a6; text-decoration: none; font-weight: 600; }
