@@ -144,6 +144,10 @@
 
 .servants-actions__whatsapp { color: #1a9e55; }
 .servants-actions__whatsapp:hover { color: #fff; background: #25d366; }
+.servants-actions form { margin: 0; }
+.servants-actions__remove { color: var(--ui-danger, #dc2626); }
+.servants-actions__remove:hover { color: #fff; background: var(--ui-danger, #dc2626); }
+.servants-remove-menu .dropdown-item { white-space: normal; }
 
 @media (max-width: 767.98px) {
     .servants-bar-actions {
