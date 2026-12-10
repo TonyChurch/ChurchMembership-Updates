@@ -273,6 +273,14 @@
 
         // فحص الرقم القومي والموبايل الفوري يستثني الملف المضموم نفسه
         const setOwner = id => pane.querySelectorAll("[data-member-id]").forEach(input => input.dataset.memberId = id || "0");
+        // بعد الضم أو إلغائه يُعاد فحص ما كُتب، فلا تبقى رسالة «مسجل بالفعل» التي كانت قبل الضم
+        const recheck = () => pane.querySelectorAll("[data-member-id]").forEach(input => {
+            input.classList.remove("is-invalid");
+            input.setCustomValidity("");
+            const error = input.closest("label")?.querySelector(".fb-err");
+            if (error) error.textContent = "";
+            if (input.value) input.dispatchEvent(new Event("blur"));
+        });
         const line = (title, detail, buttonText, onClick) => {
             const item = document.createElement("div");
             item.className = "fb-match__item";
@@ -299,6 +307,7 @@
                     idInput.value = "";
                     nameHidden.value = "";
                     setOwner("");
+                    recheck();
                     lookup();
                 }));
             box.hidden = false;
@@ -323,8 +332,8 @@
                 const taken = panes().map(other => other.querySelector("[data-existing-id]")?.value).filter(Boolean);
                 const list = (await response.json()).filter(item => !taken.includes(String(item.id)));
                 if (list.length === 0) { box.hidden = true; return; }
-                box.replaceChildren(heading("مسجل من قبل بلا أسرة — هل هو نفس الشخص؟"), ...list.map(item =>
-                    line(item.name, [item.place, item.servant ? "خادم" : null, item.phone, item.birthDate, item.code].filter(Boolean).join(" · "), "ضمّه لهذه الأسرة", () => {
+                box.replaceChildren(heading("مسجل من قبل — هل هو نفس الشخص؟"), ...list.map(item =>
+                    line(item.name, [item.hidden ? `ملف مخفي${item.family ? ` من أسرة ${item.family}` : ""} (يعود للظهور)` : "بلا أسرة", item.place, item.servant ? "خادم" : null, item.phone, item.birthDate, item.code].filter(Boolean).join(" · "), "ضمّه لهذه الأسرة", () => {
                         idInput.value = item.id;
                         nameHidden.value = item.name;
                         setOwner(String(item.id));
@@ -347,6 +356,7 @@
                                 servant.value = item.servantName;
                         }
                         showAttached();
+                        recheck();
                         dirty = true;
                         update();
                     })));
