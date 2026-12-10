@@ -1074,3 +1074,83 @@
 /* الأفراد المخفيون داخل «إخفاء وأرشفة» */
 .fp-hidden-title { margin: .75rem 0 .25rem; font-size: .85rem; font-weight: 700; color: var(--ui-text-muted, #64748b); }
 .fp-hidden-title b { font-weight: 800; }
+
+/* ---------- الإجراءات السريعة داخل بطاقة الفرد ---------- */
+
+.profile-people__list > li:has(> .member-acts) {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-people__list > li:has(> .member-acts) > .person-tile {
+    flex: 1 0 auto;
+    height: auto;
+    border-bottom: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.profile-people__list > li:has(> .member-acts) > .person-tile:hover {
+    transform: none;
+}
+
+.person-tile__chip.is-muted {
+    color: var(--ui-text-muted);
+    border-color: var(--ui-border);
+}
+
+.member-acts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .25rem;
+    padding: .3rem;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 0 0 var(--ui-radius) var(--ui-radius);
+}
+
+.member-acts > form,
+.member-acts > .dropdown {
+    display: grid;
+    margin: 0;
+}
+
+.member-act {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: .1rem;
+    width: 100%;
+    min-width: 0;
+    padding: .3rem .1rem;
+    color: var(--ui-text);
+    background: transparent;
+    border: 1px solid var(--ui-border);
+    border-radius: .5rem;
+    font-size: .68rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+}
+
+.member-act > i {
+    color: var(--ui-primary);
+    font-size: .95rem;
+}
+
+.member-act:hover,
+.member-act:focus-visible {
+    color: var(--ui-text);
+    background: var(--ui-primary-soft);
+    border-color: var(--ui-primary);
+}
+
+.member-act--danger > i { color: var(--ui-danger, #dc2626); }
+.member-act--warn > i { color: var(--ui-warning); }
+
+/* القائمة الطويلة تتمرر داخلها فلا تخرج عن الشاشة */
+.member-acts .dropdown-menu {
+    max-height: min(55vh, 22rem);
+    overflow-y: auto;
+}
