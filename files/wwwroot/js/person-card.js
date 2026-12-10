@@ -68,6 +68,12 @@
             const place = form.elements.target.selectedOptions[0].text;
             if (!confirm('إضافة «' + form.dataset.person + '» إلى «' + place + '» بدور «' + role + '»؟')) { event.preventDefault(); return; }
             if (role !== 'مخدوم') form.action = form.dataset.serveUrl;
+        } else if (form.matches('[data-pcard-join]')) {
+            const relation = form.closest('.pcard').querySelector('[data-pcard-relation]');
+            let message = 'إضافة «' + form.dataset.person + '» إلى أسرة «' + form.dataset.family + '» بصفة «' + relation.selectedOptions[0].text + '»؟';
+            if (form.dataset.same) message += '\n\nتنبيه: في هذه الأسرة «' + form.dataset.same + '». إن كان هو الشخص نفسه فاضغط «إلغاء» حتى لا يتكرر.';
+            if (!confirm(message)) { event.preventDefault(); return; }
+            form.elements.role.value = relation.value;
         } else if (form.matches('[data-pcard-edu]')) {
             const id = form.querySelector('[data-pcard-class]').value;
             form.action = '/hubs/education/pns/classes/' + id + '/add-member';

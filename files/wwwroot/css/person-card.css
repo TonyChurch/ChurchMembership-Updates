@@ -14,4 +14,11 @@
 .pcard__btns { margin-top: .6rem; }
 .pcard__role { margin-top: .35rem; }
 .pcard__add { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .4rem; }
+.pcard__registered { margin: .65rem 0 .25rem; padding: .65rem .8rem; border: 1px solid #86efac; border-radius: .75rem; background: #f0fdf4; color: #14532d; }
+.pcard__registered i { color: #15803d; margin-inline-end: .35rem; }
+.pcard__similar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .15rem 0; }
+.pcard__similar form { margin: 0; flex: 0 0 auto; }
+.pcard__join { padding: .15rem .8rem; min-height: 0; font-size: .85rem; }
+.pcard__relation { display: flex; align-items: center; gap: .4rem; margin-bottom: .4rem; font-size: .9rem; }
+.pcard__relation .form-select { width: auto; }
 .pcard__add .form-select { flex: 1 1 9rem; min-width: 0; width: auto; }
