@@ -254,19 +254,10 @@
 }
 
 .stages-classes {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
     gap: .3rem;
 }
 
-.stages-classes span {
-    padding: .1rem .55rem;
-    color: var(--area-color);
-    background: var(--area-soft);
-    border-radius: 999px;
-    font-size: .74rem;
-    font-weight: 700;
-}
 .stages-links {
     display: flex;
     flex-wrap: wrap;
@@ -528,12 +519,20 @@ button.classes-stages__item {
 .stages-act { display: inline-flex; margin: 0; }
 .stages-act button.area-card__link { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
 .stages-act__danger, .stages-act__danger:hover { color: #dc2626 !important; }
-.stage-class { display: inline-flex; align-items: center; gap: .15rem; position: relative; }
-.stage-class > a { color: inherit; text-decoration: none; }
-.stage-class > a:hover { text-decoration: underline; }
-.stage-class.is-inactive { opacity: .6; }
+/* سطر لكل فصل: الاسم وعدده وإجراءاته؛ وزر ⋯ في طرف السطر فتُفتح قائمته داخل البطاقة (2026-12-10) */
+.stage-class { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .45rem; padding: .2rem .6rem; color: var(--area-color); background: var(--area-soft); border-radius: .7rem; font-size: .78rem; font-weight: 700; }
+.stage-class a { color: inherit; text-decoration: none; }
+.stage-class__name { flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere; }
+.stage-class__name:hover, .stage-class__count:hover { text-decoration: underline !important; }
+.stage-class__count { white-space: nowrap; }
+.stage-class__count b { color: var(--ui-text); }
+.stage-class__quick { display: inline-flex; gap: .1rem; margin-inline-start: auto; }
+.stage-class__quick a, .stage-class__menu > summary { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: .45rem; font-size: .92rem; }
+.stage-class__quick a:hover, .stage-class__menu > summary:hover { background: #fff; }
+.stage-class.is-inactive > a { opacity: .6; }
+.area-card:has(.stage-class__menu[open]) { position: relative; z-index: 30; }
 .stage-class__menu { position: relative; }
-.stage-class__menu > summary { list-style: none; cursor: pointer; line-height: 1; padding: 0 .15rem; }
+.stage-class__menu > summary { list-style: none; cursor: pointer; line-height: 1; }
 .stage-class__menu > summary::-webkit-details-marker { display: none; }
 .stage-class__menu > div { position: absolute; inset-inline-end: 0; top: 100%; z-index: 20; min-width: 8.5rem; display: grid; gap: .1rem; padding: .3rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .6rem; box-shadow: 0 6px 18px rgba(15, 23, 42, .15); }
 .stage-class__menu > div a, .stage-class__menu > div button { display: flex; align-items: center; gap: .4rem; width: 100%; padding: .3rem .5rem; border: 0; background: none; color: #172033; font: inherit; font-size: .82rem; text-align: start; text-decoration: none; border-radius: .4rem; cursor: pointer; }
