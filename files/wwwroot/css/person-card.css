@@ -16,9 +16,22 @@
 .pcard__add { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .4rem; }
 .pcard__registered { margin: .65rem 0 .25rem; padding: .65rem .8rem; border: 1px solid #86efac; border-radius: .75rem; background: #f0fdf4; color: #14532d; }
 .pcard__registered i { color: #15803d; margin-inline-end: .35rem; }
+/* إجراءات بطاقة الفرد داخل النافذة: «المزيد» تنفتح داخلها لا فوقها */
+.pcard .member-acts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; align-items: stretch; }
+.pcard .member-acts > form, .pcard .member-acts > a { margin: 0; flex: 1 1 4rem; display: flex; }
+.pcard .member-acts > form > button, .pcard .member-acts > a { width: 100%; }
+.pcard .member-acts > .dropdown { display: contents; }
+.pcard .member-acts > .dropdown > button { flex: 1 1 4rem; }
+.pcard .member-acts .dropdown-menu.show { position: static !important; transform: none !important; inset: auto !important; width: 100%; max-height: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); float: none; }
+.pcard .member-acts .dropdown-menu li:has(.dropdown-divider) { display: none; }
+.pcard .person-brothers { width: 100%; margin-top: .4rem; }
 .pcard__similar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .15rem 0; }
 .pcard__similar form { margin: 0; flex: 0 0 auto; }
 .pcard__join { padding: .15rem .8rem; min-height: 0; font-size: .85rem; }
 .pcard__relation { display: flex; align-items: center; gap: .4rem; margin-bottom: .4rem; font-size: .9rem; }
 .pcard__relation .form-select { width: auto; }
 .pcard__add .form-select { flex: 1 1 9rem; min-width: 0; width: auto; }
+.pcard .member-act { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; padding: .4rem .3rem; border: 1px solid #e2e8f0; border-radius: .6rem; background: #fff; color: #334155; font-size: .8rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.pcard .member-act:hover, .pcard .member-act:focus-visible { background: #f1f5f9; }
+.pcard .member-act--danger i { color: #dc2626; }
+.pcard .profile-hero__brothers { margin-top: .4rem; }
