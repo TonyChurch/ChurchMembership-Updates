@@ -1371,7 +1371,7 @@ document.addEventListener("change", event => {
     const forget = () => { try { sessionStorage.removeItem(key); } catch { /* لا شيء */ } };
     if (!saved || Date.now() - saved.at > 60000 || document.querySelector(".nursery-saved")) { forget(); return; }
     // رجوع الصفحة بأخطاء يعني أن الحفظ لم يتم
-    if (document.querySelector(".validation-summary-errors, .field-validation-error, .input-validation-error, .fb-errors, .ui-flash--danger")) { forget(); return; }
+    if (document.querySelector(".validation-summary-errors, .field-validation-error, .input-validation-error, .fb-errors, .ui-flash--danger, [data-save-failed]")) { forget(); return; }
     // بعض الصفحات تعيد تحميل نفسها بعد الحفظ: تبقى العلامة حتى تستقر الصفحة
     setTimeout(forget, 1500);
     const notice = document.createElement("div");
