@@ -1,0 +1,17 @@
+/* (2026-12-10) أيقونة البحث بجوار الأسماء وبطاقة الشخص (person-card.js) */
+.pcard-btn { border: 0; background: transparent; color: var(--ui-muted, #64748b); padding: .1rem .35rem; margin-inline-start: .25rem; border-radius: .4rem; line-height: 1; vertical-align: middle; cursor: pointer; }
+.pcard-btn:hover, .pcard-btn:focus-visible { background: rgba(100, 116, 139, .14); color: inherit; }
+.pcard-dialog { width: min(34rem, calc(100vw - 1.5rem)); max-height: 88vh; border: 0; border-radius: 1rem; padding: 0; box-shadow: 0 20px 60px rgba(15, 23, 42, .3); text-align: start; }
+.pcard-dialog::backdrop { background: rgba(15, 23, 42, .45); }
+.pcard__head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .9rem 1rem; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; background: #fff; }
+.pcard__head h5 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.pcard__body { padding: .25rem 1rem 1rem; }
+.pcard__sec { padding: .65rem 0; border-bottom: 1px solid #f1f5f9; }
+.pcard__sec:last-child { border-bottom: 0; }
+.pcard__sec h6 { font-weight: 700; margin-bottom: .4rem; }
+.pcard__muted { color: #64748b; }
+.pcard__facts, .pcard__btns, .pcard__role { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; }
+.pcard__btns { margin-top: .6rem; }
+.pcard__role { margin-top: .35rem; }
+.pcard__add { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .4rem; }
+.pcard__add .form-select { flex: 1 1 9rem; min-width: 0; width: auto; }
