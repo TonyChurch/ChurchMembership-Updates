@@ -1,0 +1,15 @@
+.edit-lists { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: .75rem; align-items: start; }
+.edit-list { border: 1px solid var(--ui-border, #e2e8f0); border-radius: .75rem; padding: .6rem .8rem; min-width: 0; scroll-margin-top: 8rem; }
+.edit-list summary { cursor: pointer; font-weight: 700; }
+.edit-list summary b { font-weight: 600; font-size: .8rem; opacity: .65; margin-inline-start: .35rem; }
+.edit-list__where { margin: .4rem 0; font-size: .85rem; opacity: .75; }
+.edit-list ul { list-style: none; padding: 0; margin: 0 0 .6rem; }
+.edit-list li { display: flex; align-items: center; gap: .35rem; padding: .25rem 0; border-bottom: 1px dashed var(--ui-border, #e2e8f0); }
+.edit-list li > span:first-child { flex: 1; min-width: 0; }
+.edit-list li form { margin: 0; }
+.edit-list__btn, .edit-list__locked { border: 0; background: none; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: .4rem; }
+.edit-list__btn:hover { background: rgba(100, 116, 139, .15); }
+.edit-list__btn--del { color: #dc2626; }
+.edit-list__locked { opacity: .45; }
+.edit-list__add { display: flex; gap: .4rem; margin-bottom: .4rem; }
+.edit-list__add input { min-width: 0; }

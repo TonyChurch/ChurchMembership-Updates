@@ -2102,3 +2102,43 @@ document.addEventListener("click", (event) => {
     });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
 })();
+
+// (2026-12-10) «تعديل القائمة» على كل قائمة تحمل data-list (للكاهن: <body data-lists-url>) ← صفحة «تعديل القوائم»
+(function () {
+    const url = document.body.dataset.listsUrl;
+    if (!url) return;
+    const EDIT = '__edit-list__';
+    const target = (key) => url + '?key=' + encodeURIComponent(key) + '&returnUrl=' + encodeURIComponent(location.pathname + location.search) + '#list-' + key;
+
+    document.querySelectorAll('.app-main [data-list], .modal [data-list]').forEach((box) => {
+        if (box.tagName === 'SELECT') {
+            const option = new Option('✎ تعديل القائمة…', EDIT);
+            option.defaultSelected = false;
+            box.add(option);
+            return;
+        }
+        const link = document.createElement('a');
+        link.className = 'list-edit-link';
+        link.href = target(box.dataset.list);
+        link.innerHTML = '<i class="bi bi-pencil" aria-hidden="true"></i> تعديل القائمة';
+        if (box.tagName === 'INPUT') box.insertAdjacentElement('afterend', link);
+        else box.appendChild(link);
+    });
+
+    // قبل أي معالج على القائمة نفسها (حفظ فوري عند التغيير)، فلا يُحفظ اختيار «تعديل القائمة»
+    const previous = new WeakMap();
+    document.addEventListener('focusin', (event) => {
+        if (event.target.matches?.('select[data-list]')) previous.set(event.target, event.target.value);
+    });
+    ['input', 'change'].forEach((type) => window.addEventListener(type, (event) => {
+        const select = event.target;
+        if (!select.matches?.('select[data-list]') || select.value !== EDIT) return;
+        event.stopImmediatePropagation();
+        // القيمة تُرد عند change لا قبله: ردّها عند input يجعل change يمر لمعالج القائمة
+        if (type !== 'change') return;
+        const before = previous.get(select);
+        if (before !== undefined && before !== EDIT) select.value = before;
+        else select.selectedIndex = Math.max(0, [...select.options].findIndex((option) => option.defaultSelected));
+        location.href = target(select.dataset.list);
+    }, true));
+})();
