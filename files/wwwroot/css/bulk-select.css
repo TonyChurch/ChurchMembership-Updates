@@ -1,0 +1,34 @@
+/* شريط وخانات التحديد الجماعي (bulk-select.js) */
+.bulk-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    padding: .6rem 1.25rem;
+    background: #fff4d6;
+    border-block: 1px solid #f3cf7c;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1045;
+    justify-content: center;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, .15);
+}
+.bulk-bar[hidden] { display: none; }
+.bulk-bar__count { font-weight: 700; color: #8a5a00; }
+.bulk-bar .ui-btn { min-height: 2.3rem; padding: .35rem .9rem; }
+.bulk-acts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; max-width: 100%; }
+.bulk-acts > .form-select, .bulk-acts > .form-control { width: auto; max-width: 100%; min-height: 2.3rem; }
+.bulk-acts > [hidden] { display: none; }
+input.bulk-check { margin: 0 0 0 .4rem; margin-inline-end: .4rem; vertical-align: middle; flex: none; float: none; }
+.bulk-all-line { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; cursor: pointer; }
+@media print { .bulk-bar, input.bulk-check, .bulk-all-line { display: none !important; } }
+/* الخانة داخل أول خلية بجوار الاسم، وفوق بطاقة الفرد في ملف الأسرة */
+td:has(> input.bulk-check) > .ui-person { display: inline-flex; vertical-align: middle; }
+li[data-bulk-id] > input.bulk-check { align-self: flex-start; width: 1.15rem; height: 1.15rem; margin-bottom: .3rem; }
+li[data-bulk-id].is-selected > .person-tile { outline: 3px solid #d9a427; outline-offset: -1px; }
+.roster-move__bulk { display: flex; flex-wrap: wrap; gap: .5rem; flex-basis: 100%; align-items: center; }
+.roster-move__bulk .form-select { width: auto; max-width: 100%; }
+/* مساحة أسفل الصفحة حتى لا يغطي الشريط الثابت آخر الصفوف */
+body:has(.bulk-bar:not([hidden])) .app-main { padding-bottom: 8rem; }
