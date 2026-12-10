@@ -1,0 +1,22 @@
+/* المسجلون بلا أسرة */
+.no-family > * { min-width: 0; }
+.no-family__search { display: flex; gap: .4rem; flex: 1 1 14rem; max-width: 24rem; }
+.no-family__search input { min-width: 0; }
+.no-family__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.no-family__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .75rem; padding: .75rem 1rem; align-items: start; }
+.no-family__person > a { font-weight: 700; }
+.no-family__person small, .no-family__why small { display: block; color: var(--ui-text-muted, #64748b); }
+.no-family__choices { display: grid; gap: .5rem; }
+.no-family__choice { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; border: 1px solid var(--ui-border, #e2e8f0); border-radius: .6rem; padding: .5rem .75rem; }
+.no-family__choice--same { border-color: #d97706; background: rgba(217, 119, 6, .08); }
+.no-family__why { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
+.no-family__why .no-family__warn { color: #b45309; font-weight: 600; }
+.no-family__act { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+.no-family__act form { margin: 0; }
+.no-family__act select { width: auto; }
+.no-family__none { color: var(--ui-text-muted, #64748b); }
+.no-family__pages { display: flex; gap: .75rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+
+@media (max-width: 767.98px) {
+    .no-family__row { grid-template-columns: minmax(0, 1fr); }
+}
