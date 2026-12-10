@@ -32,3 +32,7 @@ li[data-bulk-id].is-selected > .person-tile { outline: 3px solid #d9a427; outlin
 .roster-move__bulk .form-select { width: auto; max-width: 100%; }
 /* مساحة أسفل الصفحة حتى لا يغطي الشريط الثابت آخر الصفوف */
 body:has(.bulk-bar:not([hidden])) .app-main { padding-bottom: 8rem; }
+
+/* (2026-12-10) قائمة «الدور» داخل القوائم */
+.role-save { margin: 0; }
+.role-save__select { width: auto; min-width: 8.5rem; max-width: 100%; }

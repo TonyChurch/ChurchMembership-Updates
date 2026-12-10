@@ -382,7 +382,8 @@ document.addEventListener('submit', function (event) {
         var count = Object.keys(ids).length;
         var select = form.querySelector('select[name=classId]');
         var label = select.options[select.selectedIndex].text;
-        var question = teacherKind ? 'ربط ' + count + ' من المحددين بفصل: ' + label + '؟ (تبقى فصولهم الأخرى كما هي)' : 'نقل ' + count + ' دارس إلى: ' + label + '؟';
+        var removing = event.submitter && event.submitter.getAttribute('data-edu-remove');
+        var question = removing ? removing.replace('{n}', count) : teacherKind ? 'ربط ' + count + ' من المحددين بفصل: ' + label + '؟ (تبقى فصولهم الأخرى كما هي)' : 'نقل ' + count + ' دارس إلى: ' + label + '؟';
         if (!count || !confirm(question)) {
             event.preventDefault();
             form.querySelectorAll('input[data-edu-bulk-extra]').forEach(function (input) { input.remove(); });

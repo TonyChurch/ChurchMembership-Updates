@@ -2103,6 +2103,18 @@ document.addEventListener("click", (event) => {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
 })();
 
+// (2026-12-10) تغيير «الدور» من داخل القوائم (_RoleSelect): تأكيد ثم حفظ فوري
+document.addEventListener('change', (event) => {
+    const select = event.target.closest?.('select[data-role-save]');
+    if (!select) return;
+    const { person, place, was } = select.dataset;
+    const message = select.value === 'مخدوم'
+        ? `تسجيل «${person}» مخدومًا في «${place}»؟\nيُرفع تكليفه كخادم من هذا المكان، وتبقى عضويته ومكانه الأساسي كما هما.`
+        : `تغيير دور «${person}» في «${place}» من «${was}» إلى «${select.value}»؟`;
+    if (!confirm(message)) { select.value = was; return; }
+    select.form.requestSubmit();
+});
+
 // (2026-12-10) «تعديل القائمة» على كل قائمة تحمل data-list (للكاهن: <body data-lists-url>) ← صفحة «تعديل القوائم»
 (function () {
     const url = document.body.dataset.listsUrl;
