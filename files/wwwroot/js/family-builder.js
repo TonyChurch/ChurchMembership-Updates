@@ -551,7 +551,66 @@
         if (event.key === "Enter" && event.target.tagName === "INPUT") event.preventDefault();
     });
 
-    form.addEventListener("submit", () => {
+    // قبل الإرسال: يتأكد أن الموقع يرد وأن الصفحة ما زالت صالحة (برمز حماية جديد). وإلا لا يُرسَل النموذج،
+    // فيبقى المكتوب كما هو ويظهر سبب عدم الحفظ (بدل إعادة تحميل الصفحة فارغة أو صفحة خطأ).
+    const saveButton = form.querySelector(".fb-save");
+    const saveLabel = saveButton.innerHTML;
+    let checked = false, checking = false;
+
+    const notSaved = message => {
+        let box = form.querySelector("[data-not-saved]");
+        if (!box) {
+            box = document.createElement("div");
+            box.className = "ui-flash ui-flash--danger";
+            box.setAttribute("role", "alert");
+            box.setAttribute("data-not-saved", "");
+            form.querySelector(".fb-body").before(box);
+        }
+        box.textContent = `لم يتم الحفظ: ${message} ما كتبته باقٍ في الصفحة.`;
+        box.scrollIntoView({ block: "center" });
+    };
+
+    const checkThenSave = async () => {
+        checking = true;
+        saveButton.disabled = true;
+        saveButton.textContent = "جارٍ الحفظ…";
+        const abort = new AbortController();
+        const timer = setTimeout(() => abort.abort(), 30000);
+        let problem = "تعذر الاتصال بالموقع (انقطاع الإنترنت أو إعادة تشغيل بعد تحديث). انتظر دقيقة ثم اضغط «حفظ» مرة أخرى.";
+        try {
+            const response = await fetch(location.href, { cache: "no-store", credentials: "same-origin", signal: abort.signal });
+            if (new URL(response.url).pathname.toLowerCase().startsWith("/account/"))
+                problem = "انتهت جلسة الدخول. سجّل الدخول من تبويب جديد، ثم ارجع إلى هنا واضغط «حفظ».";
+            else if (response.ok) {
+                const page = new DOMParser().parseFromString(await response.text(), "text/html");
+                const fresh = page.querySelector('#familyBuilder [name="__RequestVerificationToken"]');
+                const token = form.querySelector('[name="__RequestVerificationToken"]');
+                if (fresh && token) {
+                    token.value = fresh.value;
+                    problem = null;
+                }
+            }
+        } catch { /* لا اتصال: تبقى الرسالة */ }
+        clearTimeout(timer);
+        checking = false;
+        saveButton.disabled = false;
+        saveButton.innerHTML = saveLabel;
+        if (problem) return notSaved(problem);
+        checked = true;
+        form.requestSubmit(saveButton);
+        checked = false;
+    };
+
+    // رجوع الصفحة بملاحظات من الخادم: تُعرض أمام المستخدم فلا يظن أنها حُفظت
+    form.querySelector(".fb-errors")?.scrollIntoView({ block: "center" });
+
+    form.addEventListener("submit", event => {
+        if (!checked) {
+            event.preventDefault();
+            if (!checking) checkThenSave();
+            return;
+        }
+        form.querySelector("[data-not-saved]")?.remove();
         // ترقيم الأفراد تسلسليًا كما يتوقعه الخادم
         panes().forEach((pane, index) => {
             pane.querySelectorAll("[name^='People[']").forEach(input => {
