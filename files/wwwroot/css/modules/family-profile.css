@@ -1155,3 +1155,24 @@
     max-height: min(55vh, 22rem);
     overflow-y: auto;
 }
+
+/* رأس ملف الأسرة على الشاشة العريضة: بيانات الأسرة تلتف، فلا تضيق بالأزرار وتتداخل مع «رجوع» */
+@media (min-width: 1200px) {
+    .family-profile .fp-head {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+}
+
+/* بين 1200 و1360 لا يتسع السطر الواحد: الأزرار في سطر مستقل كالشاشات الأصغر */
+@media (min-width: 1200px) and (max-width: 1359.98px) {
+    .family-profile .fp-head {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .family-profile .fp-head__actions {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        justify-content: stretch;
+    }
+}
