@@ -116,3 +116,16 @@ body:has(.as-table--month3) .as-page, body:has(.as-table--month3) .as-tools { ma
 .as-table.as-table--month3 .as-notes { width: 26mm; }
 .as-detail { display: block; font-size: .68rem; font-weight: 400; color: #5a6f66; line-height: 1.2; }
 .as-birth { text-align: center; font-size: .78rem; white-space: nowrap; }
+
+/* (2026-12-11) كشف 4 أسابيع بالعرض: كان عمود الاسم ينضغط فيتداخل مع التليفون (خاصة مع خانة التسبحة) */
+body:has(.as-table--weeks) .as-page, body:has(.as-table--weeks) .as-tools { max-width: 279mm; }
+.as-table--weeks .as-col-n { width: 8mm; }
+.as-table--weeks .as-col-phone { width: 24mm; }
+.as-table--weeks .as-col-mark { width: 11mm; }
+.as-table--weeks[data-marks="4"] .as-col-mark { width: 9.5mm; }
+.as-table--weeks .as-col-notes { width: 21mm; }
+.as-table--weeks td.as-name { padding: .5mm 1.5mm; overflow-wrap: anywhere; }
+.as-table--weeks td.as-phone { font-size: .74rem; overflow: hidden; }
+.as-table--weeks .as-birth { font-size: .74rem; }
+.as-table--weeks tfoot .as-topic td { height: 8mm; }
+@media screen and (max-width: 1000px) { .as-page:has(.as-table--weeks) { overflow-x: auto; } .as-table--weeks { min-width: 263mm; } }
