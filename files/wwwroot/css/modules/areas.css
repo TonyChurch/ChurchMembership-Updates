@@ -558,3 +558,31 @@ button.classes-stages__item {
 .stages-group__nums a { color: #475569; text-decoration: none; }
 .stages-group__links { margin-inline-start: auto; }
 .stages-group__links a { color: #2563a6; text-decoration: none; font-weight: 600; }
+
+/* (2026-12-12) الخدمات والاجتماعات: الجدول المختصر وزر التبديل */
+.stages-view { display: inline-flex; gap: .3rem; margin-inline-start: auto; }
+.stages-view button { border: 1px solid #c7d2fe; background: #fff; color: #3730a3; border-radius: 999px; padding: .2rem .8rem; font: inherit; font-weight: 700; cursor: pointer; }
+.stages-view button.is-active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+.stages-page[data-view="table"] .stages-grid { display: none; }
+.stages-page:not([data-view="table"]) .stages-list { display: none; }
+.stages-page > * { min-width: 0; }
+.stages-table { margin: 0; }
+.stages-table td { vertical-align: middle; padding-block: .4rem; }
+.stages-table tr[hidden] { display: none; }
+.stages-table tr.is-inactive { opacity: .6; }
+.stages-table__name { font-weight: 800; min-width: 9rem; }
+.stages-table td.stages-table__name { white-space: normal; overflow: visible; text-overflow: clip; max-width: none; }
+.stages-table a { text-decoration: none; }
+.stages-table__none { color: #94a3b8; }
+.stages-table summary { cursor: pointer; list-style: none; white-space: nowrap; }
+.stages-table summary::-webkit-details-marker { display: none; }
+.stages-table__classes > summary { color: #3730a3; font-weight: 700; }
+.stages-table__classes > summary::after { content: " ▾"; }
+.stages-table__classes ul { list-style: none; margin: .3rem 0 0; padding: 0; }
+.stages-table__classes li { display: flex; align-items: center; gap: .5rem; white-space: nowrap; padding: .15rem 0; }
+.stages-table__classes small { color: #64748b; margin-inline-end: auto; }
+.stages-table__acts { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.stages-table__acts > a, .stages-table__acts > details > summary, .stages-table__acts button { display: inline-block; border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; border-radius: 999px; padding: .1rem .6rem; font: inherit; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.stages-table__acts > details > div { display: flex; gap: .3rem; margin-top: .3rem; }
+.stages-table__acts button.is-danger { color: #dc2626; }
+@media (max-width: 767px) { .stages-table th:nth-child(2), .stages-table td:nth-child(2) { display: none; } .stages-table td, .stages-table th { padding-inline: .4rem; } }
