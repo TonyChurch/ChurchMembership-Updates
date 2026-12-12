@@ -1293,6 +1293,18 @@ document.addEventListener("change", event => {
                 });
                 const cells = [entry.date, `${entry.family}${entry.code ? ` · ${entry.code}` : ""}`, entry.patient, entry.pharmacy || "—", entry.invoice || "—", entry.items || "—", money(entry.amount)];
                 cells.forEach(text => row.append(make("td", "", text)));
+                // (2026-12-12) لمن يملك فتح الملفات (الإدارة): الأسرة والمريض روابط، و🔍 بطاقة المستفيد بكل إجراءاته
+                if (document.body.dataset.personCard) {
+                    const link = (cell, text, href) => {
+                        const anchorLink = make("a", "fin-link", text);
+                        anchorLink.href = href;
+                        cell.replaceChildren(anchorLink);
+                    };
+                    if (entry.familyId && entry.family !== "—") link(row.children[1], cells[1], `/Families/Profile/${entry.familyId}`);
+                    if (entry.memberId) link(row.children[2], entry.patient, `/Members/Details/${entry.memberId}`);
+                    // «الأسرة كلها» ليست شخصًا فلا بطاقة لها
+                    if ((entry.memberId || entry.patientName) && window.personCardButton) row.children[2].append(window.personCardButton(entry.memberId, entry.patient));
+                }
                 if (entry.review) row.children[2].append(make("span", "pha__review-tag", " ⚑ للمراجعة"));
                 const paidCell = make("td"), removeCell = make("td", "no-print");
                 paidCell.append(paidBox);

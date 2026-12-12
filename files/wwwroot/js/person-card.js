@@ -37,6 +37,9 @@
         return item;
     }
 
+    // للجداول التي تُرسم بعد تحميل الصفحة (حسابات الصيدلية في site.js): الزر نفسه عند الطلب
+    window.personCardButton = button;
+
     function setup() {
         const main = document.querySelector('.app-main');
         if (!main) return;
