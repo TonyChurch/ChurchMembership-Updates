@@ -268,6 +268,8 @@
         const nameInput = field(pane, "FullName");
         const idInput = pane.querySelector("[data-existing-id]");
         const nameHidden = pane.querySelector("[data-existing-name]");
+        const moveId = pane.querySelector("[data-existing-id-from]");
+        const moveName = pane.querySelector("[data-existing-name-from]");
         if (!box || !nameInput || !idInput) return;
         let timer;
 
@@ -303,15 +305,80 @@
             box.classList.add("fb-match--attached");
             box.replaceChildren(
                 heading("سيُضم الملف الموجود بدل إنشاء فرد جديد"),
-                line(nameHidden.value, "يبقى حضوره وخدمته وكوده كما هي، وتُستكمل بياناته من هذه الصفحة.", "إلغاء الضم", () => {
+                line(nameHidden.value, moveId.value
+                    ? `يُنقل من أسرة ${moveName.value} عند الحفظ، ويبقى باقي أفرادها فيها. حضوره وخدمته وكوده كما هي.`
+                    : "يبقى حضوره وخدمته وكوده كما هي، وتُستكمل بياناته من هذه الصفحة.", "إلغاء الضم", () => {
                     idInput.value = "";
                     nameHidden.value = "";
+                    moveId.value = "";
+                    moveName.value = "";
                     setOwner("");
                     recheck();
                     lookup();
                 }));
             box.hidden = false;
         };
+
+        // ضم ملف (من صندوق الاقتراحات أو من زر «ضم للأسرة» بجوار رسالة التكرار)
+        const attach = item => {
+            idInput.value = item.id;
+            nameHidden.value = item.name;
+            setOwner(String(item.id));
+            const phone = field(pane, "Phone");
+            if (phone && !phone.value && item.phone) phone.value = item.phone;
+            // يبقى في فصله الحالي: المرحلة والفصل يُملآن من ملفه، ولا يغيّرهما الرقم القومي تلقائيًا
+            const stage = field(pane, "ServiceStageId"), classSelect = field(pane, "ServiceClassId");
+            if (stage && item.stageId) {
+                stage.value = String(item.stageId);
+                delete stage.dataset.auto;
+                stage.dataset.manual = "1";
+                stage.dispatchEvent(new Event("change", { bubbles: true }));
+                if (classSelect) {
+                    classSelect.value = item.classId ? String(item.classId) : "";
+                    classSelect.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+                // وخادم متابعته كما هو
+                const servant = field(pane, "ServantName");
+                if (servant && item.servantName && [...servant.options].some(option => option.value === item.servantName && !option.disabled))
+                    servant.value = item.servantName;
+            }
+            showAttached();
+            recheck();
+            dirty = true;
+            update();
+        };
+
+        // «ضم للأسرة» بجوار رسالة تكرار الرقم القومي أو الموبايل: من في أسرة أخرى لا يُنقل إلا بتأكيد صريح
+        pane.addEventListener("owner-merge", async event => {
+            event.preventDefault();
+            let item;
+            try {
+                const response = await fetch(`/Validation/Unattached?memberId=${event.detail.id}`, { headers: { Accept: "application/json" } });
+                if (response.ok) item = (await response.json())[0];
+            } catch { /* تبقى الرسالة */ }
+            if (!item) { alert("تعذر ضم هذا الملف (لا صلاحية لنقله، أو لا يوجد اتصال)."); return; }
+            if (panes().some(other => other !== pane && other.querySelector("[data-existing-id]")?.value === String(item.id))) {
+                alert(`«${item.name}» مضموم لفرد آخر في هذه الصفحة.`);
+                return;
+            }
+            const inFamily = item.familyId && !item.hidden;
+            if (inFamily && String(item.familyId) === form.querySelector('[name="FamilyId"]')?.value) {
+                alert(`«${item.name}» مسجل بالفعل في هذه الأسرة.`);
+                return;
+            }
+            const nationalId = field(pane, "NationalId");
+            if (nationalId?.value && item.nationalId && nationalId.value !== item.nationalId) {
+                alert(`الرقم القومي المكتوب يخالف المسجل لـ «${item.name}»، فالأرجح أنه شخص آخر. راجع الرقم.`);
+                return;
+            }
+            if (inFamily && !confirm(`«${item.name}» مسجل في أسرة «${item.family}» (${item.familyCode}) وبها ${item.familyCount} من الأفراد.\n\nالضم ينقله وحده من تلك الأسرة إلى هذه، ويبقى الباقون فيها.\nإن كانت هي نفس الأسرة فاضغط «إلغاء» وافتح ملفها بدل تسجيلها من جديد.\n\nهل تنقله؟`)) return;
+            moveId.value = inFamily ? item.familyId : "";
+            moveName.value = inFamily ? item.family : "";
+            // المنقول يُكتب باسمه المسجل حتى لا يُستبدل بخطأ كتابة (ويمكن تعديله بعدها)
+            if (inFamily || !nameInput.value.trim()) nameInput.value = item.name;
+            if (nationalId && !nationalId.value && item.nationalId) nationalId.value = item.nationalId;
+            attach(item);
+        });
 
         const lookup = async () => {
             if (idInput.value) return;
@@ -333,33 +400,7 @@
                 const list = (await response.json()).filter(item => !taken.includes(String(item.id)));
                 if (list.length === 0) { box.hidden = true; return; }
                 box.replaceChildren(heading("مسجل من قبل — هل هو نفس الشخص؟"), ...list.map(item =>
-                    line(item.name, [item.hidden ? `ملف مخفي${item.family ? ` من أسرة ${item.family}` : ""} (يعود للظهور)` : "بلا أسرة", item.place, item.servant ? "خادم" : null, item.phone, item.birthDate, item.code].filter(Boolean).join(" · "), "ضمّه لهذه الأسرة", () => {
-                        idInput.value = item.id;
-                        nameHidden.value = item.name;
-                        setOwner(String(item.id));
-                        const phone = field(pane, "Phone");
-                        if (phone && !phone.value && item.phone) phone.value = item.phone;
-                        // يبقى في فصله الحالي: المرحلة والفصل يُملآن من ملفه، ولا يغيّرهما الرقم القومي تلقائيًا
-                        const stage = field(pane, "ServiceStageId"), classSelect = field(pane, "ServiceClassId");
-                        if (stage && item.stageId) {
-                            stage.value = String(item.stageId);
-                            delete stage.dataset.auto;
-                            stage.dataset.manual = "1";
-                            stage.dispatchEvent(new Event("change", { bubbles: true }));
-                            if (classSelect) {
-                                classSelect.value = item.classId ? String(item.classId) : "";
-                                classSelect.dispatchEvent(new Event("change", { bubbles: true }));
-                            }
-                            // وخادم متابعته كما هو
-                            const servant = field(pane, "ServantName");
-                            if (servant && item.servantName && [...servant.options].some(option => option.value === item.servantName && !option.disabled))
-                                servant.value = item.servantName;
-                        }
-                        showAttached();
-                        recheck();
-                        dirty = true;
-                        update();
-                    })));
+                    line(item.name, [item.hidden ? `ملف مخفي${item.family ? ` من أسرة ${item.family}` : ""} (يعود للظهور)` : "بلا أسرة", item.place, item.servant ? "خادم" : null, item.phone, item.birthDate, item.code].filter(Boolean).join(" · "), "ضمّه لهذه الأسرة", () => attach(item))));
                 box.hidden = false;
             } catch { /* الاقتراح اختياري */ }
         };
@@ -517,7 +558,7 @@
                 input.setCustomValidity?.("");
             });
             pane.querySelectorAll(".id-check").forEach(note => note.textContent = "");
-            pane.querySelectorAll("[data-existing-id], [data-existing-name]").forEach(input => input.value = "");
+            pane.querySelectorAll("[data-existing-id], [data-existing-name], [data-existing-id-from], [data-existing-name-from]").forEach(input => input.value = "");
             pane.querySelectorAll("[data-member-id]").forEach(input => input.dataset.memberId = "0");
             const match = pane.querySelector("[data-match]");
             if (match) match.hidden = true;
@@ -624,6 +665,9 @@
     // لا تنبيه «Leave site?» عند المغادرة (أُزيل بطلب المستخدم 2026-11-14)
 
     panes().forEach(setupPane);
+    // بعد رجوع الحفظ بملاحظات يُعاد الفحص الفوري لخانتي الرقم القومي والموبايل، فيظهر زر «ضم للأسرة» بجوار الرسالة
+    document.addEventListener("DOMContentLoaded", () => setTimeout(() =>
+        form.querySelectorAll("[data-pane] [data-member-id].is-invalid").forEach(input => input.dispatchEvent(new Event("blur")))));
     renderCards();
     select(panes().find(pane => pane.classList.contains("has-error")) || panes()[0]);
     update();

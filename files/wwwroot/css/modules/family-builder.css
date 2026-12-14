@@ -363,6 +363,8 @@
 }
 
 .fb-err:empty { display: none; }
+/* مع زر «ضم للأسرة» تكفي رسالة الفحص الفوري */
+.fb-field:has(.id-check__merge) .fb-err { display: none; }
 
 .fb-field .id-check { font-size: .72rem; }
 

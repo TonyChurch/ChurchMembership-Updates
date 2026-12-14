@@ -175,11 +175,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "ui-btn fin-btn-small id-check__merge";
-            button.textContent = "ضم";
+            button.textContent = merge.dataset.ownerMergeLabel || "ضم";
             button.title = `اربط هذا السجل بملف ${owner.name} الموجود في البرنامج`;
             button.addEventListener("click", () => {
-                input.dispatchEvent(new CustomEvent("owner-merge", { bubbles: true, detail: owner }));
-                showMessage(input, true, "");
+                // معالج يطلب تأكيدًا يلغي الحدث (preventDefault) فتبقى الرسالة حتى يقرر
+                if (input.dispatchEvent(new CustomEvent("owner-merge", { bubbles: true, cancelable: true, detail: owner })))
+                    showMessage(input, true, "");
             });
             note.append(" ", button);
         }
