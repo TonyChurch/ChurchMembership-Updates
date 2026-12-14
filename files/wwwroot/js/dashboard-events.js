@@ -78,7 +78,27 @@ window.initChurchEvents = (section) => {
         grid.replaceChildren(...cells);
     };
 
+    // روابط «طباعة» و«Excel»: الفترة (أو شهر التقويم ويومه) والنوع المعروضان الآن
+    const sheet = section.querySelector("[data-events-sheet]");
+    const iso = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    const syncSheet = () => {
+        if (!sheet) return;
+        const [y, m, d] = sheet.dataset.today.split("-").map(Number);
+        const offset = (days) => new Date(y, m - 1, d + Number(days));
+        const from = open ? new Date(year, month - 1, day || 1) : offset(period.dataset.from);
+        const to = open ? new Date(year, month - 1, day || new Date(year, month, 0).getDate()) : offset(period.dataset.days);
+        sheet.querySelectorAll("a").forEach((link) => {
+            const url = new URL(sheet.dataset.eventsSheet, location.href);
+            url.searchParams.set("from", iso(from));
+            url.searchParams.set("to", iso(to));
+            if (kind !== "all") url.searchParams.set("kind", kind);
+            if (link.hasAttribute("data-events-excel")) url.searchParams.set("excel", "true");
+            link.href = url.pathname + url.search;
+        });
+    };
+
     const render = () => {
+        syncSheet();
         const inScope = scope();
         kinds.forEach((button) => {
             const key = button.dataset.eventsKind;
@@ -185,5 +205,6 @@ window.initChurchEvents = (section) => {
     }));
     kinds.forEach((button) => button.addEventListener("click", () => { kind = button.dataset.eventsKind; expanded = false; mark(kinds, button); render(); }));
     more.addEventListener("click", () => { expanded = !expanded; render(); });
+    syncSheet();
 };
 document.querySelectorAll("[data-events]").forEach(window.initChurchEvents);
