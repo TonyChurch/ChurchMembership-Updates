@@ -1,0 +1,25 @@
+/* صفحة «تبويبات القائمة» */
+.tabs-page { min-width: 0; }
+.tabs-page h2 { font-size: 1.05rem; margin-bottom: .5rem; }
+.tabs-page__note { color: var(--ui-muted, #64748b); margin-bottom: .75rem; }
+.tabs-page__add, .tabs-page__actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.tabs-page__add input[type="text"] { max-width: 22rem; flex: 1 1 14rem; }
+.tabs-page__check { display: flex; gap: .4rem; align-items: center; margin: 0; }
+.tabs-page__added { list-style: none; padding: 0; margin: .9rem 0 0; }
+.tabs-page__added li { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; padding: .4rem 0; border-top: 1px solid var(--ui-border, #e2e8f0); }
+.tabs-page__added form { margin: 0; }
+.tabs-list { list-style: none; padding: 0; margin: 0 0 1rem; max-width: 46rem; }
+.tabs-list > li { border: 1px solid var(--ui-border, #e2e8f0); border-radius: .6rem; padding: .4rem .5rem; margin-bottom: .4rem; }
+.tabs-list--sub { margin: .5rem 0 0; padding-inline-start: 1rem; }
+.tabs-row { display: flex; gap: .35rem; align-items: center; }
+.tabs-row input { flex: 1 1 8rem; min-width: 0; }
+.tabs-icon { display: flex; gap: .35rem; align-items: center; }
+.tabs-icon > i { font-size: 1.15rem; width: 1.5rem; text-align: center; }
+.tabs-icon select { width: auto; max-width: 8.5rem; }
+.tabs-list li.is-off > .tabs-row input, .tabs-list li.is-off > .tabs-row .tabs-icon { opacity: .45; }
+.tabs-list summary { cursor: pointer; margin-top: .3rem; font-size: .9rem; }
+.tabs-page__actions form { margin: 0; }
+@media (max-width: 576px) {
+    .tabs-row { flex-wrap: wrap; }
+    .tabs-row input { order: 5; flex-basis: 100%; }
+}
