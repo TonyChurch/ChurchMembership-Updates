@@ -1176,3 +1176,75 @@
         justify-content: stretch;
     }
 }
+
+/* ---------- إطار صورة الفرد ---------- */
+
+.member-photo {
+    --tint: var(--ui-primary);
+    --tint-soft: var(--ui-primary-soft);
+    display: grid;
+    justify-items: center;
+    gap: .35rem;
+    margin-bottom: .4rem;
+}
+
+.member-photo--pink { --tint: #ec4899; --tint-soft: #fdebf4; }
+.member-photo--green { --tint: #12b981; --tint-soft: #e6f8f1; }
+.member-photo--violet { --tint: #8b5cf6; --tint-soft: #f2edff; }
+
+.member-photo__frame {
+    width: 6rem;
+    height: 7rem;
+    overflow: hidden;
+    background: var(--tint-soft);
+    border: 3px solid var(--tint);
+    border-radius: 14px;
+}
+
+.member-photo__frame > a,
+.member-photo__frame > label,
+.member-photo__frame > i {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: var(--tint);
+    font-size: 3.6rem;
+    font-style: normal;
+}
+
+.member-photo__frame > label { cursor: pointer; }
+
+.member-photo__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-photo__acts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .35rem;
+}
+
+.member-photo__acts form { margin: 0; }
+
+.member-photo__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .15rem .6rem;
+    color: var(--ui-text);
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    font-size: .74rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.member-photo__btn.is-danger { color: var(--ui-danger); }
+
+.member-photo__btn:focus-within,
+.member-photo__btn:hover { border-color: var(--tint); }

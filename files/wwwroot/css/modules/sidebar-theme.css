@@ -618,3 +618,33 @@ body.sidebar-collapsed .right-sidebar--desktop .right-sidebar__photo {
     object-position: 50% 50%;
     filter: drop-shadow(0 8px 16px rgba(4, 24, 18, .45));
 }
+
+/* ---------- شعار المطرانية أعلى القائمة (ثابت) ---------- */
+
+.right-sidebar__diocese {
+    flex: 0 0 auto;
+    margin: .6rem .8rem 0;
+    padding: .45rem .6rem;
+    text-align: center;
+    background: #fffdf7;
+    border: 1px solid rgba(245, 197, 99, .75);
+    border-radius: 14px;
+}
+
+.right-sidebar__diocese img {
+    display: block;
+    width: 100%;
+    max-height: 104px;
+    object-fit: contain;
+    margin-inline: auto;
+}
+
+body.sidebar-collapsed .right-sidebar--desktop .right-sidebar__diocese {
+    margin-inline: .35rem;
+    padding: .25rem;
+    border-radius: 10px;
+}
+
+@media (max-height: 700px) {
+    .right-sidebar__diocese img { max-height: 74px; }
+}
