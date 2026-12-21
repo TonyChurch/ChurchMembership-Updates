@@ -70,3 +70,5 @@
 .sheet-add { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .6rem; align-items: end; }
 .sheet-table tr.is-done td { opacity: .65; }
 .sheet-table tfoot td { font-weight: 800; }
+.sheet-name { position: relative; }
+.sheet-name .agenda-people__results { position: absolute; inset-inline: 0; top: 100%; z-index: 5; background: var(--ui-surface); }
