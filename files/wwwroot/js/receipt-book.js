@@ -450,3 +450,28 @@
     form.addEventListener('change', mark);
     setTimeout(mark, 0);
 })();
+
+// «تسوية وقفل» عائم في صفحة الدفتر المفتوح (بجوار «دفتر جديد»): يُرسل نموذج التسوية نفسه (برسالة التأكيد نفسها)،
+// وإن كان هناك فرق يحتاج ملاحظة ولم تُكتب ينتقل إلى النموذج بدل أن يرفضه الخادم.
+(function () {
+    var settle = document.getElementById('finSettleForm');
+    var fabs = document.querySelector('.fin-fabs');
+    if (!settle || !fabs) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'fin-fab fin-fab--settle';
+    button.title = 'تسوية الدفتر مع المطرانية وقفله';
+    button.innerHTML = '<i class="bi bi-lock-fill" aria-hidden="true"></i><span>تسوية وقفل</span>';
+    var fresh = fabs.querySelector('a.fin-fab');
+    if (fresh) fabs.insertBefore(button, fresh); else fabs.appendChild(button);
+    button.addEventListener('click', function () {
+        var notes = settle.elements.notes;
+        var badge = document.getElementById('finDifference');
+        if (badge && badge.classList.contains('ui-status--danger') && notes && !notes.value.trim()) {
+            settle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            notes.focus({ preventScroll: true });
+            return;
+        }
+        settle.requestSubmit();
+    });
+})();

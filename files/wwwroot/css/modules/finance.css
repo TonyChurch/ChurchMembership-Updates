@@ -2874,3 +2874,5 @@ form.bro-filter-line .ui-btn { min-height: 2rem; padding: .2rem .7rem; font-size
     .brp-service summary { padding: 0 0 .3rem; list-style: none; }
     .brp-service { margin-bottom: .6rem; }
 }
+/* «تسوية وقفل» العائم في صفحة الدفتر المفتوح: بلون ثانوي ليتميز عن «دفتر جديد» */
+.fin-fab--settle { border: 0; cursor: pointer; background: #b7791f; font-family: inherit; font-size: inherit; }
