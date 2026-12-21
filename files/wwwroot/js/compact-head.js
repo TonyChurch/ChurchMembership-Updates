@@ -58,7 +58,8 @@
             return true;
         } catch (error) { return false; }
     }
-    if (handleMemory()) return;
+    // (2026-12-21، طلب المستخدم) تذكّر آخر فلتر موقوف في كل الصفحات؛ لإعادته أزل false && من السطر التالي
+    if (false && handleMemory()) return;
 
     function run() {
         var main = document.querySelector('.app-main');
