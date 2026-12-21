@@ -211,6 +211,22 @@
         var unsaved = Math.abs(collected - savedCollected) > 0.004 || pending > 0;
         document.getElementById('finStripNote').hidden = !unsaved;
         mirror(collected, spent, net);
+        settleLive(collected, spent, net);
+    }
+
+    // غلاف التسوية (نموذج «تسوية وقفل»): الوارد والمنصرف والصافي والمبلغ المورَّد تتبع كل إيراد أو منصرف يُكتب فورًا
+    var handedBox = document.getElementById('handedAmount');
+    if (handedBox) handedBox.addEventListener('input', function (e) { if (e.isTrusted) handedBox.dataset.touched = '1'; });
+    function settleLive(collected, spent, net) {
+        var values = { 'in': collected, out: spent, net: net };
+        Array.prototype.forEach.call(document.querySelectorAll('[data-settle-live]'), function (node) {
+            node.textContent = show(values[node.getAttribute('data-settle-live')]);
+        });
+        if (!handedBox) return;
+        handedBox.dataset.net = String(Math.round(net * 100) / 100);
+        // المورَّد يتبع الصافي ما لم يكتب فيه المستخدم بنفسه
+        if (!handedBox.dataset.touched) handedBox.value = String(Math.max(Math.round(net * 100) / 100, 0));
+        handedBox.dispatchEvent(new Event('input'));
     }
 
     // بطاقات الإجماليات الثابتة على يسار الصفحة (فوق «دفتر جديد»): نسخة حية من الشريط تتحدث معه
