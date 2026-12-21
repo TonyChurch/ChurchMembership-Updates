@@ -375,3 +375,78 @@
     form.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
     window.addEventListener('scroll', hide, true);
 })();
+
+// خانة «المستفيد» في نموذج المنصرف: اكتب حرفين فأكثر فتظهر الأسر المسجلة (من /Families/Find)؛
+// اختيار أسرة يربط المنصرف بملفها (وبالفرد إن طابق البحث فردًا) فيظهر في ملف الأسرة وملف الفرد.
+// الكتابة اليدوية تبقى كما هي، وتعديل الاسم بعد الاختيار يفك الربط.
+(function () {
+    var form = document.getElementById('bookExpenseForm');
+    var input = document.getElementById('expenseCategory');
+    if (!form || !input || !form.elements.familyId) return;
+    var fam = form.elements.familyId, mem = form.elements.memberId;
+    var box = document.createElement('div');
+    box.className = 'fin-name-hits no-print';
+    box.hidden = true;
+    document.body.appendChild(box);
+    var timer = 0, seq = 0, picking = false;
+
+    function mark() {
+        var linked = !!fam.value;
+        input.classList.toggle('fin-linked', linked);
+        if (linked) input.title = 'مربوط بملف أسرة مسجلة'; else input.removeAttribute('title');
+    }
+    function hide() { box.hidden = true; box.innerHTML = ''; }
+    function show(list) {
+        box.innerHTML = '';
+        if (!list.length) { hide(); return; }
+        list.slice(0, 8).forEach(function (f) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            var name = document.createElement('b');
+            name.textContent = f.name;
+            var more = document.createElement('small');
+            more.textContent = [f.code, f.phone, f.match].filter(Boolean).join(' · ');
+            b.append(name, more);
+            b.addEventListener('mousedown', function (e) {
+                e.preventDefault();
+                picking = true;
+                input.value = f.name;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                picking = false;
+                fam.value = f.id;
+                mem.value = f.memberId || '';
+                mark();
+                hide();
+            });
+            box.appendChild(b);
+        });
+        var r = input.getBoundingClientRect();
+        box.style.top = (window.scrollY + r.bottom + 2) + 'px';
+        box.style.left = (window.scrollX + r.left) + 'px';
+        box.style.width = Math.max(r.width, 260) + 'px';
+        box.hidden = false;
+    }
+
+    input.addEventListener('input', function () {
+        if (picking) return;
+        fam.value = '';
+        mem.value = '';
+        mark();
+        clearTimeout(timer);
+        var q = input.value.trim();
+        if (q.length < 2) { hide(); return; }
+        timer = setTimeout(function () {
+            var mine = ++seq;
+            fetch('/Families/Find?q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } })
+                .then(function (r) { return r.ok && (r.headers.get('content-type') || '').indexOf('json') >= 0 ? r.json() : []; })
+                .then(function (list) { if (mine === seq && document.activeElement === input) show(list); })
+                .catch(function () { /* إضافي */ });
+        }, 250);
+    });
+    input.addEventListener('blur', function () { setTimeout(hide, 150); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    window.addEventListener('scroll', hide, true);
+    // عند «تعديل» منصرف قائم تُملأ الخانات المخفية من الزر ثم نعكس الحالة
+    form.addEventListener('change', mark);
+    setTimeout(mark, 0);
+})();
