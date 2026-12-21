@@ -58,3 +58,32 @@
         });
     });
 })();
+
+// (2026-12-21، طلب المستخدم) «إضافة سطر» و«الكشوف» لوحتان أعلى الصفحة تُفتحان بزرين عائمين (والزر العلوي «إضافة سطر» يفتح الأولى).
+// لوحة الإضافة تبقى مفتوحة بعد الحفظ لإضافة سطر آخر، وتُغلق بالضغط على زرها مرة أخرى.
+(() => {
+    const panels = {};
+    document.querySelectorAll("[data-sheet-panel]").forEach(panel => { panels[panel.dataset.sheetPanel] = panel; });
+    if (!Object.keys(panels).length) return;
+    const KEY = "sheet-add-open";
+    const show = (name, on) => {
+        const panel = panels[name];
+        if (!panel) return;
+        panel.hidden = !on;
+        document.querySelectorAll(`[data-sheet-open="${name}"]`).forEach(button => button.setAttribute("aria-expanded", on ? "true" : "false"));
+        if (on) {
+            Object.keys(panels).filter(other => other !== name).forEach(other => show(other, false));
+            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+            const first = panel.querySelector("input:not([type=hidden]), select");
+            if (first) setTimeout(() => first.focus({ preventScroll: true }), 250);
+        }
+    };
+    document.querySelectorAll("[data-sheet-open]").forEach(button => {
+        button.addEventListener("click", () => show(button.dataset.sheetOpen, panels[button.dataset.sheetOpen]?.hidden !== false));
+    });
+    const addForm = panels.add?.querySelector("form");
+    if (addForm) addForm.addEventListener("submit", () => { try { sessionStorage.setItem(KEY, "1"); } catch { /* تخزين ممنوع */ } });
+    let reopen = false;
+    try { reopen = sessionStorage.getItem(KEY) === "1"; sessionStorage.removeItem(KEY); } catch { /* تخزين ممنوع */ }
+    if (reopen) { panels.add.hidden = false; document.querySelectorAll('[data-sheet-open="add"]').forEach(button => button.setAttribute("aria-expanded", "true")); }
+})();

@@ -72,3 +72,11 @@
 .sheet-table tfoot td { font-weight: 800; }
 .sheet-name { position: relative; }
 .sheet-name .agenda-people__results { position: absolute; inset-inline: 0; top: 100%; z-index: 5; background: var(--ui-surface); }
+
+/* لوحتا «إضافة سطر» و«الكشوف» أعلى صفحة الكشوف وزرّاهما العائمان (أسفل اليسار) */
+.sheet-panel[hidden] { display: none; }
+.sheet-fabs { position: fixed; inset-inline-start: 1rem; bottom: 1rem; z-index: 40; display: flex; flex-direction: column; gap: .5rem; }
+.sheet-fab { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1rem; border: 0; border-radius: 999px; background: var(--ui-primary); color: #fff; font: inherit; font-weight: 800; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); cursor: pointer; }
+.sheet-fab--alt { background: var(--ui-primary-strong, #1d4ed8); }
+.sheet-fab[aria-expanded="true"] { outline: 3px solid var(--ui-primary-soft); }
+@media print { .sheet-fabs { display: none; } }
