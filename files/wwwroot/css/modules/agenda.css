@@ -65,3 +65,8 @@
 .agenda-dash__list { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
 .agenda-dash__list li a { display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .75rem; border-radius: 999px; background: var(--ui-primary-soft); color: var(--ui-primary-strong); text-decoration: none; font-weight: 700; }
 .agenda-dash__list li.is-overdue a { background: var(--ui-danger-soft); color: var(--ui-danger); }
+
+/* الكشوف الشهرية (للكاهن) */
+.sheet-add { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .6rem; align-items: end; }
+.sheet-table tr.is-done td { opacity: .65; }
+.sheet-table tfoot td { font-weight: 800; }
