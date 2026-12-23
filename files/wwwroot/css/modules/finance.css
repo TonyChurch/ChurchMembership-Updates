@@ -2880,3 +2880,16 @@ form.bro-filter-line .ui-btn { min-height: 2rem; padding: .2rem .7rem; font-size
 /* أزرار «تسوية جديدة / إضافة لتسوية سابقة» في ملخص رأس الدفتر المُسوّى */
 .fin-total-actions { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; padding: 0; margin: 0; }
 .fin-total-actions form { margin: 0; }
+
+/* دفتر إيصالات: بطاقات الملخص شبكة 2×2 في الركن (بدل عمود طويل)، وأزرار «تسوية جديدة» في سطر أزرار العنوان */
+.fin-page--book .fin-corner > ul.fin-totals { display: grid; grid-template-columns: repeat(2, minmax(10.5rem, 1fr)); gap: .3rem .4rem; }
+.fin-page--book .fin-head-add { display: inline-flex; flex-wrap: wrap; gap: .4rem; }
+.fin-page--book .fin-head-add form { margin: 0; }
+@media (max-width: 700px) { .fin-page--book .fin-corner > ul.fin-totals { grid-template-columns: minmax(0, 1fr); } }
+
+/* نقل المنصرف لدفتر آخر: زر أيقونة يفتح نموذجًا صغيرًا */
+.fin-move { position: relative; display: inline-block; }
+.fin-move > summary { list-style: none; cursor: pointer; }
+.fin-move > summary::-webkit-details-marker { display: none; }
+.fin-move__form { position: absolute; inset-inline-end: 0; top: calc(100% + .25rem); z-index: 30; min-width: 12rem; padding: .6rem; background: #fff; border: 1px solid var(--ui-border, #e2e8f0); border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, .16); }
+.fin-move__form .form-label { font-size: .78rem; font-weight: 700; }
