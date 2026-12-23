@@ -2876,3 +2876,7 @@ form.bro-filter-line .ui-btn { min-height: 2rem; padding: .2rem .7rem; font-size
 }
 /* «تسوية وقفل» العائم في صفحة الدفتر المفتوح: بلون ثانوي ليتميز عن «دفتر جديد» */
 .fin-fab--settle { border: 0; cursor: pointer; background: #b7791f; font-family: inherit; font-size: inherit; }
+
+/* أزرار «تسوية جديدة / إضافة لتسوية سابقة» في ملخص رأس الدفتر المُسوّى */
+.fin-total-actions { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; padding: 0; margin: 0; }
+.fin-total-actions form { margin: 0; }
