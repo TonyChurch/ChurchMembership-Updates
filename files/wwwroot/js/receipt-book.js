@@ -55,9 +55,11 @@
     if (handed) {
         var badge = document.getElementById('finDifference');
         var compare = function () {
-            var difference = Math.round((money(handed.value) - money(handed.dataset.net)) * 100) / 100;
-            badge.className = 'ui-status ' + (difference === 0 ? 'ui-status--success' : 'ui-status--danger');
-            badge.textContent = difference === 0 ? 'مطابق' : (difference < 0 ? 'عجز ' : 'زيادة ') + show(Math.abs(difference));
+            // الصافي السالب لا يُورَّد: المستحق صفر والعجز يبقى مُرحَّلًا
+            var net = money(handed.dataset.net);
+            var difference = Math.round((money(handed.value) - Math.max(net, 0)) * 100) / 100;
+            badge.className = 'ui-status ' + (difference !== 0 ? 'ui-status--danger' : net < 0 ? 'ui-status--primary' : 'ui-status--success');
+            badge.textContent = difference === 0 ? (net < 0 ? 'عجز مُرحَّل ' + show(-net) : 'مطابق') : (difference < 0 ? 'عجز ' : 'زيادة ') + show(Math.abs(difference));
         };
         handed.addEventListener('input', compare);
         compare();
