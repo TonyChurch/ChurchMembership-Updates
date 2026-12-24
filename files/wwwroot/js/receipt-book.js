@@ -86,7 +86,7 @@
     if (grid) {
         var rows = Array.prototype.slice.call(grid.rows);
         var fieldsOf = function (row) {
-            return Array.prototype.slice.call(row.querySelectorAll('input:not([type=hidden])'));
+            return Array.prototype.slice.call(row.querySelectorAll('input:not([type=hidden]):not(.rc-pick)'));
         };
 
         grid.addEventListener('keydown', function (event) {
@@ -489,5 +489,54 @@
             return;
         }
         settle.requestSubmit();
+    });
+})();
+
+// تحديد أرقام الإيصالات و«تفريغ المحدد»: في الدفتر المفتوح تُمسح خانات السطور ثم يُحفظ النموذج،
+// وفي الدفتر المُسوّى (للكاهن) يُرسل نموذج التفريغ بالأرقام المحددة. Shift + ضغطة تحدد ما بين سطرين.
+(function () {
+    var picks = Array.prototype.slice.call(document.querySelectorAll('.rc-pick'));
+    if (!picks.length) return;
+    var all = document.querySelector('.rc-all');
+    var last = null;
+    function chosen() { return picks.filter(function (box) { return box.checked; }); }
+    function refresh() {
+        var n = chosen().length;
+        document.querySelectorAll('[data-rc-count]').forEach(function (node) { node.textContent = n ? '(' + n + ')' : ''; });
+        if (all) all.checked = n === picks.length;
+    }
+    picks.forEach(function (box) {
+        box.addEventListener('click', function (event) {
+            if (event.shiftKey && last) {
+                var from = picks.indexOf(last), to = picks.indexOf(box);
+                picks.slice(Math.min(from, to), Math.max(from, to) + 1).forEach(function (other) { other.checked = box.checked; });
+            }
+            last = box;
+            refresh();
+        });
+    });
+    if (all) all.addEventListener('change', function () { picks.forEach(function (box) { box.checked = all.checked; }); refresh(); });
+
+    var empty = document.querySelector('[data-rc-empty]');
+    if (empty) empty.addEventListener('click', function () {
+        var rows = chosen().map(function (box) { return box.closest('tr'); });
+        if (!rows.length) { alert('حدّد إيصالًا واحدًا على الأقل لتفريغه.'); return; }
+        if (!confirm('تفريغ ' + rows.length + ' إيصال من الدفتر وحفظ الدفتر؟')) return;
+        rows.forEach(function (row) {
+            row.querySelectorAll('input').forEach(function (field) {
+                if (/\.Number$/.test(field.name)) return;
+                if (field.type === 'checkbox') field.checked = false; else field.value = '';
+                if (field.type !== 'hidden') field.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+        });
+        var form = empty.closest('form');
+        if (form.requestSubmit) form.requestSubmit(); else form.submit();
+    });
+
+    var clear = document.querySelector('form[data-rc-clear]');
+    if (clear) clear.addEventListener('submit', function (event) {
+        var n = chosen().length;
+        if (!n) { event.preventDefault(); alert('حدّد إيصالًا واحدًا على الأقل لتفريغه.'); return; }
+        if (!confirm(clear.getAttribute('data-rc-clear').replace('{n}', n))) event.preventDefault();
     });
 })();

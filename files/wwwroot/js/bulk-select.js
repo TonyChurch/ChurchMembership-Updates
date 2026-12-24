@@ -81,6 +81,8 @@
         if (!button || event.defaultPrevented) return;
         const isGo = button.hasAttribute("data-bulk-go");
         if (!isGo && !button.hasAttribute("data-bulk-confirm")) return;
+        // نماذج لها تحديدها الخاص (مثل قائمة دفاتر الإيصالات: bookIds) لا تخص هذا المعالج
+        if (!isGo && !form.matches("[data-bulk-form]") && ![...form.elements].some((item) => item.name === "ids")) return;
 
         const linked = [...form.elements].filter((item) => item.name === "ids" && (item.type === "hidden" || item.checked));
         const count = new Set(linked.map((item) => item.value)).size;

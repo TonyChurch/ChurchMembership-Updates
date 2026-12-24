@@ -2894,15 +2894,16 @@ form.bro-filter-line .ui-btn { min-height: 2rem; padding: .2rem .7rem; font-size
 .fin-move__form { position: absolute; inset-inline-end: 0; top: calc(100% + .25rem); z-index: 30; min-width: 12rem; padding: .6rem; background: #fff; border: 1px solid var(--ui-border, #e2e8f0); border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, .16); }
 .fin-move__form .form-label { font-size: .78rem; font-weight: 700; }
 
-/* (2026-12-24) رأس دفتر الإيصالات بعرضه كله: العنوان والتبويبات، ثم الأرقام الأربعة، ثم سطر الأزرار */
+/* (2026-12-24) رأس صفحات الحسابات بعرضه كله: العنوان والتبويبات، ثم البطاقات الرقمية، ثم سطر الأزرار */
 @media screen and (min-width: 992px) {
-    html body .app-main .fin-page--book header.ui-page-header.fin-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title nav" "totals totals" "actions actions"; align-items: center; gap: .7rem 1rem; }
-    .fin-page--book header.fin-head > :is(.fin-head__main, .fin-corner) { display: contents; }
-    .fin-page--book header.fin-head .ui-page-header__title { grid-area: title; justify-self: start; min-width: 0; margin: 0; }
-    .fin-page--book header.fin-head .fin-corner > nav.fin-nav { grid-area: nav; margin: 0; }
-    .fin-page--book header.fin-head .fin-corner__sep { display: none; }
-    html body .app-main .fin-page--book header.fin-head .fin-corner > ul.fin-totals { grid-area: totals; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; width: 100%; margin: 0; }
-    html body .app-main .fin-page--book header.fin-head .fin-corner > ul.fin-totals > li.fin-total { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: .35rem .6rem; border-radius: 14px; text-align: center; line-height: 1.35; }
-    .fin-page--book header.fin-head .fin-corner > ul.fin-totals .fin-total strong { font-size: 1.2rem; }
-    html body .app-main .fin-page--book header.fin-head .fin-books-actions { grid-area: actions; width: 100%; padding: 0; background: transparent; border: 0; box-shadow: none; }
+    html body .app-main .fin-page header.ui-page-header.fin-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title nav" "totals totals" "actions actions"; align-items: center; gap: .7rem 1rem; }
+    html body .app-main .fin-page header.fin-head > :is(.fin-head__main, .fin-corner) { display: contents; }
+    html body .app-main .fin-page header.fin-head .ui-page-header__title { grid-area: title; justify-self: start; min-width: 0; margin: 0; }
+    html body .app-main .fin-page header.fin-head .fin-corner > nav.fin-nav { grid-area: nav; margin: 0; }
+    html body .app-main .fin-page header.fin-head .fin-corner__sep { display: none; }
+    html body .app-main .fin-page header.fin-head .fin-corner > :is(ul.fin-totals, ul.page-stats) { grid-area: totals; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .5rem; width: 100%; margin: 0; }
+    html body .app-main .fin-page header.fin-head .fin-corner > ul.fin-totals > li.fin-total { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: .35rem .6rem; border-radius: 14px; text-align: center; white-space: normal; line-height: 1.35; }
+    html body .app-main .fin-page header.fin-head .fin-corner > ul.fin-totals .fin-total strong { font-size: 1.2rem; }
+    html body .app-main .fin-page header.fin-head .fin-corner > ul.page-stats > li > * { width: 100%; justify-content: center; }
+    html body .app-main .fin-page header.fin-head .fin-books-actions { grid-area: actions; width: 100%; padding: 0; background: transparent; border: 0; box-shadow: none; }
 }
