@@ -124,6 +124,7 @@
 html .file-totals tbody .file-strong th, html .file-totals tbody .file-strong td { font-weight: 800; background: #f3f4f6 !important; color: #111 !important; }
 .file-doc { text-align: center; }
 .file-doc img { display: block; max-width: 100%; height: auto; margin: .5rem auto; }
+.file-doc__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
 .file-pdf { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; padding: .35rem 0; border-bottom: 1px dotted #999; }
 .file-unlinked { margin-top: .8rem; }
 .file-unlinked summary { cursor: pointer; font-weight: 700; }
@@ -145,4 +146,11 @@ html .file-totals tbody .file-strong th, html .file-totals tbody .file-strong td
     .file-statement tr { break-inside: avoid; }
     .file-doc { margin: 0; break-inside: avoid; }
     .file-doc img { max-height: 250mm; max-width: 100%; }
+}
+/* طباعة «ملف التسوية»: أبيض بلا فراغ في آخر الملف (كان يضيف ورقة فارغة) */
+@media print {
+    html:has(.file-page), html:has(.file-page) body, html:has(.file-page) .app-shell, html:has(.file-page) .app-main { background: #fff !important; padding-bottom: 0 !important; margin-bottom: 0 !important; min-height: 0 !important; }
+    html .ui-page.file-page { gap: 0 !important; min-height: 0 !important; }
+    .file-page .file-doc { padding: 0; }
+    .file-page .file-doc img { max-height: 240mm; margin-bottom: 0; }
 }
