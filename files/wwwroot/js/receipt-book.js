@@ -75,6 +75,31 @@
         };
         handed.addEventListener('input', compare);
         compare();
+
+        // «من إيصال … إلى إيصال …»: صافي المدى هو ما يُورَّد
+        var ranged = handed.form && handed.form.dataset.rangeSpent !== undefined ? handed.form : null;
+        if (ranged) {
+            handed.addEventListener('input', function (event) { if (event.isTrusted) handed.dataset.touched = '1'; });
+            var fields = Array.prototype.slice.call(ranged.querySelectorAll('[data-range-to]'));
+            var rangeUpdate = function () {
+                var collected = 0;
+                fields.forEach(function (field) {
+                    var to = parseInt(field.value, 10);
+                    (field.dataset.receipts || '').split(';').forEach(function (pair) {
+                        var parts = pair.split(':');
+                        if (parts.length === 2 && +parts[0] <= to) collected += parseFloat(parts[1]) || 0;
+                    });
+                });
+                var net = Math.round((collected - money(ranged.dataset.rangeSpent)) * 100) / 100;
+                handed.dataset.net = String(net);
+                if (!handed.dataset.touched) handed.value = String(Math.max(net, 0));
+                compare();
+                if (ranged.id === 'finSettleForm' && fields.length === 1)
+                    ranged.dataset.confirm = 'تسوية الإيصالات من ' + fields[0].dataset.first + ' إلى ' + fields[0].value + ' وقفلها؟ احفظ الإيصالات أولًا إن كنت عدّلت فيها.';
+            };
+            fields.forEach(function (field) { field.addEventListener('input', rangeUpdate); });
+            rangeUpdate();
+        }
     }
 })();
 
@@ -246,7 +271,8 @@
         Array.prototype.forEach.call(document.querySelectorAll('[data-settle-live]'), function (node) {
             node.textContent = show(values[node.getAttribute('data-settle-live')]);
         });
-        if (!handedBox) return;
+        // مع مدى الأرقام يُحسب المورَّد من الإيصالات المحفوظة حتى «إلى الإيصال رقم»
+        if (!handedBox || (handedBox.form && handedBox.form.dataset.rangeSpent !== undefined)) return;
         handedBox.dataset.net = String(Math.round(net * 100) / 100);
         // المورَّد يتبع الصافي ما لم يكتب فيه المستخدم بنفسه
         if (!handedBox.dataset.touched) handedBox.value = String(Math.max(Math.round(net * 100) / 100, 0));
