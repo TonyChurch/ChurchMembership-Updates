@@ -1828,3 +1828,7 @@ tr.is-search-hidden {
 .visit-card--small { margin: 8px 0 0; padding: 8px 12px; }
 .visit-card--small .visit-card__icon { width: 32px; height: 32px; font-size: 1rem; }
 @media print { .visit-card { display: none !important; } }
+
+/* قائمة «الفرد المقصود من الأسرة» تحت خانة الاسم (site.js) */
+select.member-pick { margin-top: .25rem; width: 100%; min-width: 0; font-size: .85rem; padding-block: .2rem; }
+select.member-pick[hidden] { display: none; }

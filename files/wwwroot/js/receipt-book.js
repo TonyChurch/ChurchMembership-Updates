@@ -188,7 +188,10 @@
 
     var savedCollected = money(strip.dataset.collected);
     var savedSpent = money(strip.dataset.spent);
+    var paid = money(strip.dataset.paid); // ما وُرِّد بالتسوية فلا يبقى في الرصيد المرحَّل
     var form = document.getElementById('finReceiptsForm');
+    // الإيصالات الباقية في دفتر مُسوّى تخص تسوية جديدة، فلا تدخل في أرقام هذا الدفتر
+    if (form && form.dataset.newSettlement) form = null;
     var expenseAmount = document.getElementById('expenseAmount');
 
     function refresh() {
@@ -206,11 +209,12 @@
         var net = collected - spent;
         document.getElementById('finStripIn').textContent = show(collected);
         document.getElementById('finStripOut').textContent = show(spent);
-        document.getElementById('finStripNet').textContent = show(net);
-        document.getElementById('finStripNetCell').classList.toggle('is-negative', net < 0);
+        var carried = Math.round((net - paid) * 100) / 100;
+        document.getElementById('finStripNet').textContent = show(carried);
+        document.getElementById('finStripNetCell').classList.toggle('is-negative', carried < 0);
         var unsaved = Math.abs(collected - savedCollected) > 0.004 || pending > 0;
         document.getElementById('finStripNote').hidden = !unsaved;
-        mirror(collected, spent, net);
+        mirror(collected, spent, carried, unsaved);
         settleLive(collected, spent, net);
     }
 
@@ -238,12 +242,14 @@
         wrap.setAttribute('aria-live', 'polite');
         wrap.innerHTML = '<div class="fin-fab-total fin-fab-total--in"><span>الوارد</span><strong data-k="in"></strong></div>'
             + '<div class="fin-fab-total fin-fab-total--out"><span>المنصرف</span><strong data-k="out"></strong></div>'
-            + '<div class="fin-fab-total fin-fab-total--net"><span>الرصيد المرحَّل</span><strong data-k="net"></strong></div>';
+            + '<div class="fin-fab-total fin-fab-total--net"><span>الرصيد المرحَّل</span><strong data-k="net"></strong></div>'
+            + '<small data-k="unsaved" hidden>يشمل ما لم يُحفظ بعد</small>';
         fabs.insertBefore(wrap, fabs.firstChild);
         cards = wrap;
     }
-    function mirror(collected, spent, net) {
+    function mirror(collected, spent, net, unsaved) {
         if (!cards) return;
+        cards.querySelector('[data-k=unsaved]').hidden = !unsaved;
         cards.querySelector('[data-k=in]').textContent = show(collected);
         cards.querySelector('[data-k=out]').textContent = show(spent);
         cards.querySelector('[data-k=net]').textContent = show(net);
@@ -326,6 +332,21 @@
     document.body.appendChild(box);
     var current = null, timer = 0, seq = 0, picking = false;
 
+    // قائمة «الفرد المقصود» تحت اسم السطر المربوط بأسرة
+    function memberPick(input) {
+        var cell = input.closest('td');
+        var fam = cell && cell.querySelector('input[name$=".FamilyId"]');
+        var mem = cell && cell.querySelector('input[name$=".MemberId"]');
+        if (!input.refreshPick && fam && mem && window.familyMemberPick) input.refreshPick = window.familyMemberPick(input, fam, mem);
+        return input.refreshPick;
+    }
+    form.querySelectorAll('input[name$=".FamilyId"]').forEach(function (fam) {
+        var input = fam.closest('td').querySelector('input[name$=".DonorName"]');
+        if (!input) return;
+        if (fam.value) memberPick(input);
+        else fam.addEventListener('change', function () { var refresh = memberPick(input); if (refresh) refresh(); });
+    });
+
     function hide() { box.hidden = true; box.innerHTML = ''; }
     function place(input) {
         var r = input.getBoundingClientRect();
@@ -358,6 +379,8 @@
                 if (mem) mem.value = f.memberId || '';
                 input.classList.add('fin-linked');
                 input.title = 'مربوط بملف أسرة مسجلة';
+                var refresh = memberPick(input);
+                if (refresh) refresh(true);
                 hide();
             });
             box.appendChild(b);
@@ -375,6 +398,7 @@
         if (linkCell) linkCell.querySelectorAll('input[type=hidden]').forEach(function (h) { h.value = ''; });
         input.classList.remove('fin-linked');
         input.removeAttribute('title');
+        if (input.refreshPick) input.refreshPick();
         current = input;
         clearTimeout(timer);
         var q = input.value.trim();
@@ -392,12 +416,12 @@
     window.addEventListener('scroll', hide, true);
 })();
 
-// خانة «المستفيد» في نموذج المنصرف: اكتب حرفين فأكثر فتظهر الأسر المسجلة (من /Families/Find)؛
+// خانة «المستفيد» في نموذج المنصرف (و«من / إلى» في حسابات القربان والعطاء): اكتب حرفين فأكثر فتظهر الأسر المسجلة (من /Families/Find)؛
 // اختيار أسرة يربط المنصرف بملفها (وبالفرد إن طابق البحث فردًا) فيظهر في ملف الأسرة وملف الفرد.
 // الكتابة اليدوية تبقى كما هي، وتعديل الاسم بعد الاختيار يفك الربط.
-(function () {
-    var form = document.getElementById('bookExpenseForm');
-    var input = document.getElementById('expenseCategory');
+[['bookExpenseForm', 'expenseCategory'], ['ledgerEntryForm', 'entryParty']].forEach(function (ids) {
+    var form = document.getElementById(ids[0]);
+    var input = document.getElementById(ids[1]);
     if (!form || !input || !form.elements.familyId) return;
     var fam = form.elements.familyId, mem = form.elements.memberId;
     var box = document.createElement('div');
@@ -405,6 +429,7 @@
     box.hidden = true;
     document.body.appendChild(box);
     var timer = 0, seq = 0, picking = false;
+    var refreshPick = window.familyMemberPick ? window.familyMemberPick(input, fam, mem) : function () { };
 
     function mark() {
         var linked = !!fam.value;
@@ -432,6 +457,7 @@
                 fam.value = f.id;
                 mem.value = f.memberId || '';
                 mark();
+                refreshPick(true);
                 hide();
             });
             box.appendChild(b);
@@ -448,6 +474,7 @@
         fam.value = '';
         mem.value = '';
         mark();
+        refreshPick();
         clearTimeout(timer);
         var q = input.value.trim();
         if (q.length < 2) { hide(); return; }
@@ -465,7 +492,15 @@
     // عند «تعديل» منصرف قائم تُملأ الخانات المخفية من الزر ثم نعكس الحالة
     form.addEventListener('change', mark);
     setTimeout(mark, 0);
-})();
+    // اختيار جاهز من القائمة (فصل من فصول المرحلة مثلًا) يكتب اسمًا آخر، فيُفك الربط
+    form.addEventListener('change', function (e) {
+        if (e.target.dataset.pickFor !== input.id || e.target.value === '__other') return;
+        fam.value = '';
+        mem.value = '';
+        mark();
+        refreshPick();
+    });
+});
 
 // «تسوية وقفل» عائم في صفحة الدفتر المفتوح (بجوار «دفتر جديد»): يُرسل نموذج التسوية نفسه (برسالة التأكيد نفسها)،
 // وإن كان هناك فرق يحتاج ملاحظة ولم تُكتب ينتقل إلى النموذج بدل أن يرفضه الخادم.

@@ -2167,3 +2167,52 @@ document.addEventListener('change', (event) => {
         location.href = target(select.dataset.list);
     }, true));
 })();
+
+// (2026-12-24) «الفرد المقصود من الأسرة»: قائمة تظهر تحت خانة الاسم متى رُبطت بأسرة (خانتا familyId وmemberId المخفيتان).
+// «الأسرة كلها» أو فرد بعينه، واختيار الفرد يكتب اسمه في الخانة. تُعيد دالة refresh(writeName).
+window.familyMemberPick = (input, family, member) => {
+    const cache = window.familyMemberPick.cache || (window.familyMemberPick.cache = new Map());
+    const select = document.createElement("select");
+    select.className = "form-select member-pick no-print";
+    select.setAttribute("aria-label", "الفرد المقصود من الأسرة");
+    select.title = "الأسرة كلها أو فرد بعينه منها";
+    select.hidden = true;
+    input.after(select);
+    let loaded = "", familyName = "";
+    const load = (id) => {
+        if (!cache.has(id)) cache.set(id, fetch(`/Families/FindMembers?familyId=${id}&withFamily=true`, { headers: { Accept: "application/json" } })
+            .then((reply) => reply.ok && (reply.headers.get("content-type") || "").includes("json") ? reply.json() : null)
+            .catch(() => null));
+        return cache.get(id);
+    };
+    const write = (name) => {
+        if (!name) return;
+        input.value = input.maxLength > 0 ? name.slice(0, input.maxLength) : name;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    const refresh = async (writeName) => {
+        const id = family.value;
+        if (!id) { select.hidden = true; loaded = ""; return; }
+        if (id !== loaded) {
+            select.hidden = true;
+            const data = await load(id);
+            if (family.value !== id) return;
+            if (!data || !data.members.length) { cache.delete(id); return; }
+            loaded = id;
+            familyName = data.family || "";
+            select.replaceChildren(new Option("الأسرة كلها", ""), ...data.members.map((person) => new Option(person.name, person.id)));
+        }
+        select.value = member.value;
+        if (select.selectedIndex < 0) select.value = "";
+        select.hidden = false;
+        if (writeName === true && select.value) write(select.selectedOptions[0].text);
+    };
+    select.addEventListener("change", () => {
+        member.value = select.value;
+        write(select.value ? select.selectedOptions[0].text : familyName);
+    });
+    family.addEventListener("change", () => refresh());
+    member.addEventListener("change", () => refresh());
+    refresh();
+    return refresh;
+};

@@ -11,7 +11,8 @@
         const other = form.querySelector("[data-sheet-other]");
         let timer = 0, ticket = 0;
 
-        const unlink = () => { family.value = ""; member.value = ""; if (badge) badge.hidden = true; };
+        const refreshPick = window.familyMemberPick ? window.familyMemberPick(name, family, member) : () => { };
+        const unlink = () => { family.value = ""; member.value = ""; if (badge) badge.hidden = true; refreshPick(); };
         const syncOther = () => {
             const show = item.value === "أخرى";
             other.hidden = !show;
@@ -44,11 +45,12 @@
                         button.textContent = found.kind === "family" ? `أسرة ${found.name}` : found.name;
                         button.addEventListener("click", () => {
                             name.value = found.name;
-                            family.value = found.kind === "family" ? found.id : "";
+                            family.value = found.kind === "family" ? found.id : found.familyId || "";
                             member.value = found.kind === "member" ? found.id : "";
                             if (badge) badge.hidden = false;
                             results.hidden = true;
                             results.replaceChildren();
+                            refreshPick();
                         });
                         results.append(button);
                     });
