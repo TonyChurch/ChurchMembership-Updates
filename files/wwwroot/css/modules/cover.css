@@ -155,3 +155,8 @@ html .file-totals tbody .file-strong th, html .file-totals tbody .file-strong td
     .file-page .file-doc { padding: 0; }
     .file-page .file-doc img { max-height: 240mm; margin-bottom: 0; }
 }
+
+/* رقم الدفتر في رأس جدول المنصرف عند الطباعة (يتكرر مع كل صفحة) وفي إيصالات الملف */
+.file-statement .file-print-only { display: none; }
+@media print { .file-statement .file-print-only { display: table-row; } }
+.file-vouchers .fin-voucher__book { margin: 0; text-align: center; }
