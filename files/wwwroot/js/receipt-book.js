@@ -46,6 +46,18 @@
             });
         });
 
+        // «ملغي» على إيصال له مبلغ يمسح المبلغ من الوارد عند الحفظ، فيُسأل المستخدم أولًا
+        rows.forEach(function (row) {
+            var box = row.querySelector('.fin-cancel');
+            box.addEventListener('change', function () {
+                var amount = money(row.querySelector('.fin-amount').value);
+                if (!box.checked || amount <= 0) return;
+                var label = (box.getAttribute('aria-label') || 'الإيصال').replace(/ ملغي$/, '');
+                if (!window.confirm(label + ' مبلغه ' + show(amount) + '. تعليمه «ملغي» يمسح هذا المبلغ من وارد الدفتر. هل تريد إلغاءه؟'))
+                    box.checked = false;
+            });
+        });
+
         form.addEventListener('input', update);
         form.addEventListener('change', update);
         update();
