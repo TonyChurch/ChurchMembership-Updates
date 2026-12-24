@@ -8,8 +8,11 @@
     function money(text) {
         var value = (text || '')
             .replace(/[٠-٩]/g, function (digit) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(digit); })
-            .replace(/[٫,]/g, '.')
-            .replace(/[^0-9.\-]/g, '');
+            .replace(/٫/g, '.')
+            .replace(/،/g, ',')
+            .replace(/[^0-9.,\-]/g, '');
+        // «1,500» فاصلة آلاف، وغير ذلك فاصلة عشرية (مثل ParseMoney في الخادم)
+        value = /^-?\d{1,3}(,\d{3})+(\.\d*)?$/.test(value) ? value.replace(/,/g, '') : value.replace(/,/g, '.');
         return parseFloat(value) || 0;
     }
     function show(value) { return (Math.round(value * 100) / 100).toLocaleString('en-US'); }

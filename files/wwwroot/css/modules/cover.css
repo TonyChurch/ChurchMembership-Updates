@@ -108,3 +108,41 @@
 .cover-month .form-control, .cover-month .form-select { width: auto; max-width: 100%; }
 .cover-month .form-select { min-width: 12rem; }
 @media print { .cover-month { display: none !important; } }
+/* «ملف التسوية» لدفتر واحد، وسطور الغلاف الفارغة لا تُطبع */
+@media print { .cover-table tbody tr.cover-empty { display: none; } }
+.ui-page.file-page { grid-template-columns: minmax(0, 1fr); }
+.file-sheet { width: 100%; max-width: 820px; margin: 0 auto; box-sizing: border-box; padding: 1rem; }
+.file-head { text-align: center; margin-bottom: .8rem; }
+.file-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
+.file-head h3, .file-title { font-size: 1.1rem; font-weight: 800; text-align: center; margin: .2rem 0 .6rem; }
+.file-head p, .file-note { margin: 0 0 .5rem; }
+.file-table { width: 100%; margin-bottom: .8rem; }
+.file-table td, .file-table th { white-space: normal; overflow-wrap: anywhere; vertical-align: middle; }
+.file-table .fin-num, .file-table .file-nowrap, .file-table td[dir="ltr"] { white-space: nowrap; }
+.file-totals th, html .file-totals tbody th { width: 60%; text-align: right; color: var(--ui-text, #172033) !important; background: transparent; }
+.file-totals td { font-size: 1.05rem; }
+html .file-totals tbody .file-strong th, html .file-totals tbody .file-strong td { font-weight: 800; background: #f3f4f6 !important; color: #111 !important; }
+.file-doc { text-align: center; }
+.file-doc img { display: block; max-width: 100%; height: auto; margin: .5rem auto; }
+.file-pdf { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; padding: .35rem 0; border-bottom: 1px dotted #999; }
+.file-unlinked { margin-top: .8rem; }
+.file-unlinked summary { cursor: pointer; font-weight: 700; }
+@media screen {
+    .file-statement { font-size: .85rem; }
+    .file-page .file-sheet { overflow-x: auto; }
+    .file-page .cover-sheet { width: 100%; box-sizing: border-box; }
+}
+@media (max-width: 640px) {
+    .file-sheet { padding: .6rem; }
+    .file-statement td, .file-statement th { font-size: .72rem; padding: .2rem; }
+    .file-statement .fin-num, .file-statement .file-nowrap { white-space: normal; }
+}
+@media print {
+    .file-sheet { max-width: none; border: 0; box-shadow: none; padding: 0; overflow: visible; }
+    .file-break { break-before: page; page-break-before: always; }
+    .file-table { border-collapse: collapse; }
+    .file-table th, .file-table td { border: 1px solid #222 !important; font-size: 10pt; padding: .2rem .35rem; }
+    .file-statement tr { break-inside: avoid; }
+    .file-doc { margin: 0; break-inside: avoid; }
+    .file-doc img { max-height: 250mm; max-width: 100%; }
+}

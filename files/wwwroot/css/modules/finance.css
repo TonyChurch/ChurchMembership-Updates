@@ -2907,3 +2907,6 @@ form.bro-filter-line .ui-btn { min-height: 2rem; padding: .2rem .7rem; font-size
     html body .app-main .fin-page header.fin-head .fin-corner > ul.page-stats > li > * { width: 100%; justify-content: center; }
     html body .app-main .fin-page header.fin-head .fin-books-actions { grid-area: actions; width: 100%; padding: 0; background: transparent; border: 0; box-shadow: none; }
 }
+/* رابط «ملف التسوية» أمام كل دفتر في قائمة الدفاتر */
+.fin-file-link { display: inline-flex; align-items: center; gap: .3rem; margin-top: .2rem; padding: .1rem .55rem; border: 1px solid var(--ui-border); border-radius: 999px; font-size: .76rem; font-weight: 700; white-space: nowrap; text-decoration: none; width: fit-content; }
+td > .fin-file-link { display: flex; }

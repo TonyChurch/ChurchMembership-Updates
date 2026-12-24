@@ -26,9 +26,11 @@
     const num = text => {
         const value = String(text || "")
             .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-            .replace(/[٫,،]/g, ".")
-            .replace(/[^0-9.\-]/g, "");
-        return parseFloat(value) || 0;
+            .replace(/٫/g, ".")
+            .replace(/،/g, ",")
+            .replace(/[^0-9.,\-]/g, "");
+        const plain = /^-?\d{1,3}(,\d{3})+(\.\d*)?$/.test(value) ? value.replace(/,/g, "") : value.replace(/,/g, ".");
+        return parseFloat(plain) || 0;
     };
     const round = v => Math.round(v * 100) / 100;
     const show = v => round(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
