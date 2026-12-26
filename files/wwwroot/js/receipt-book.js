@@ -477,16 +477,32 @@
     var timer = 0, seq = 0, picking = false;
     var refreshPick = window.familyMemberPick ? window.familyMemberPick(input, fam, mem) : function () { };
 
+    // قائمة واحدة فقط: قائمة المتصفح (datalist) كانت تظهر بجوار قائمة البحث فتُلغى، وأسماؤها السابقة (جهة أو مستفيد غير مسجل) تظهر آخر قائمة البحث
+    var past = input.list ? Array.prototype.map.call(input.list.options, function (option) { return option.value; }) : [];
+    input.removeAttribute('list');
+    input.setAttribute('autocomplete', 'off');
+    function pastMatches(q, shown) {
+        if (!window.arabicMatch) return [];
+        var key = window.arabicKey(q);
+        var taken = shown.map(function (f) { return window.arabicKey(f.name); });
+        var starts = function (name) { return window.arabicKey(name).indexOf(key) === 0 ? 0 : 1; };
+        return past.filter(function (name) { return window.arabicMatch(name, q) && taken.indexOf(window.arabicKey(name)) < 0; })
+            .sort(function (a, b) { return starts(a) - starts(b) || a.length - b.length; })
+            .slice(0, 3);
+    }
+
     function mark() {
         var linked = !!fam.value;
         input.classList.toggle('fin-linked', linked);
         if (linked) input.title = 'مربوط بملف أسرة مسجلة'; else input.removeAttribute('title');
     }
     function hide() { box.hidden = true; box.innerHTML = ''; }
-    function show(list) {
+    function show(list, q) {
         box.innerHTML = '';
+        list = list.slice(0, 8);
+        list = list.concat(pastMatches(q, list).map(function (name) { return { id: '', name: name, match: 'صُرف له من قبل' }; }));
         if (!list.length) { hide(); return; }
-        list.slice(0, 8).forEach(function (f) {
+        list.forEach(function (f) {
             var b = document.createElement('button');
             b.type = 'button';
             var name = document.createElement('b');
@@ -500,7 +516,7 @@
                 input.value = f.name;
                 input.dispatchEvent(new Event('change', { bubbles: true }));
                 picking = false;
-                fam.value = f.id;
+                fam.value = f.id || '';
                 mem.value = f.memberId || '';
                 mark();
                 refreshPick(true);
@@ -526,14 +542,30 @@
         if (q.length < 2) { hide(); return; }
         timer = setTimeout(function () {
             var mine = ++seq;
-            fetch('/Families/Find?q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } })
+            fetch('/Families/Find?rank=true&q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } })
                 .then(function (r) { return r.ok && (r.headers.get('content-type') || '').indexOf('json') >= 0 ? r.json() : []; })
-                .then(function (list) { if (mine === seq && document.activeElement === input) show(list); })
+                .then(function (list) { if (mine === seq && document.activeElement === input) show(list, q); })
                 .catch(function () { /* إضافي */ });
         }, 250);
     });
     input.addEventListener('blur', function () { setTimeout(hide, 150); });
-    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    // الأسهم للتنقل في النتائج وEnter للاختيار (كما كانت قائمة المتصفح)
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { hide(); return; }
+        if (box.hidden) return;
+        var buttons = Array.prototype.slice.call(box.children);
+        var at = buttons.findIndex(function (b) { return b.classList.contains('is-active'); });
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            e.stopPropagation();
+            at = e.key === 'ArrowDown' ? (at + 1) % buttons.length : (at <= 0 ? buttons.length : at) - 1;
+            buttons.forEach(function (b, i) { b.classList.toggle('is-active', i === at); });
+        } else if (e.key === 'Enter' && at >= 0) {
+            e.preventDefault();
+            e.stopPropagation();
+            buttons[at].dispatchEvent(new MouseEvent('mousedown', { cancelable: true }));
+        }
+    });
     window.addEventListener('scroll', hide, true);
     // عند «تعديل» منصرف قائم تُملأ الخانات المخفية من الزر ثم نعكس الحالة
     form.addEventListener('change', mark);
