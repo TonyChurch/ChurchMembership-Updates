@@ -1886,6 +1886,25 @@ document.addEventListener("submit", event => {
                     members.hidden = true;
                     wire(show, members, family, null);
                     card.append(open, show, members);
+                    // data-family-select (صفحة «نقل الفرد»): زر «تحديد» يبلّغ الصفحة بالأسرة المختارة بحدث family-select
+                    const selectHost = input.closest("[data-family-select]");
+                    if (selectHost && String(family.id) === selectHost.dataset.familySelectExcept) {
+                        const current = document.createElement("small");
+                        current.textContent = "أسرته الحالية";
+                        show.before(current);
+                    } else if (selectHost) {
+                        const select = document.createElement("button");
+                        select.type = "button";
+                        select.className = "ui-family-hits__show ui-family-hits__select";
+                        select.innerHTML = '<i class="bi bi-check2-circle" aria-hidden="true"></i> تحديد';
+                        select.setAttribute("aria-label", "تحديد أسرة " + family.name);
+                        select.addEventListener("click", () => {
+                            list.querySelectorAll(".is-selected").forEach((item) => item.classList.remove("is-selected"));
+                            card.classList.add("is-selected");
+                            input.dispatchEvent(new CustomEvent("family-select", { bubbles: true, detail: family }));
+                        });
+                        show.before(select);
+                    }
                     list.append(card);
                 });
             }

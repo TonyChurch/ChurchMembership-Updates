@@ -624,6 +624,9 @@
 .member-move__target:has(input:checked) { border-color: #7c3aed; background: color-mix(in srgb, #7c3aed 7%, var(--ui-surface)); }
 .member-move__target > span { display: grid; flex: 1; }
 .member-move__target small { color: var(--ui-text-muted); }
+.member-move .ui-family-hits__item.is-selected { border-color: #7c3aed; background: color-mix(in srgb, #7c3aed 7%, var(--ui-surface)); }
+.member-move .ui-family-hits__select { color: #fff; background: #7c3aed; }
+.member-move__target.is-picked strong { color: #7c3aed; }
 .member-move__target--new strong { color: #0a7a55; }
 .member-move__none, .member-move__hint { color: var(--ui-text-muted); font-size: .88rem; }
 .member-move__person { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .5rem 0; border-bottom: 1px dashed var(--ui-border); }
