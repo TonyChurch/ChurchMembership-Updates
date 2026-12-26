@@ -2910,3 +2910,14 @@ form.bro-filter-line .ui-btn { min-height: 2rem; padding: .2rem .7rem; font-size
 /* رابط «ملف التسوية» أمام كل دفتر في قائمة الدفاتر */
 .fin-file-link { display: inline-flex; align-items: center; gap: .3rem; margin-top: .2rem; padding: .1rem .55rem; border: 1px solid var(--ui-border); border-radius: 999px; font-size: .76rem; font-weight: 700; white-space: nowrap; text-decoration: none; width: fit-content; }
 td > .fin-file-link { display: flex; }
+
+/* (2026-12-26) إجراءات كل دفتر في قائمة دفاتر المطرانية */
+.fin-book-row-actions { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.fin-book-row-btn { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .6rem; font-size: .8rem; font-weight: 600; white-space: nowrap; color: var(--ui-primary, #2563a6); background: var(--ui-surface, #fff); border: 1px solid var(--ui-border, #e2e8f0); border-radius: 999px; text-decoration: none; cursor: pointer; }
+.fin-book-row-btn:hover, .fin-book-row-btn:focus-visible { border-color: var(--ui-primary, #2563a6); }
+dialog.fin-book-menu { width: min(22rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; padding: .8rem; color: var(--ui-text, #172033); background: var(--ui-surface, #fff); border: 1px solid var(--ui-border, #e2e8f0); border-radius: 1rem; box-shadow: 0 18px 40px rgba(15, 23, 42, .3); }
+dialog.fin-book-menu::backdrop { background: rgba(15, 23, 42, .45); }
+.fin-book-menu__head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
+.fin-book-menu__list { display: flex; flex-direction: column; gap: .3rem; }
+.fin-book-menu__list form { margin: 0; }
+.fin-book-menu__list .ui-btn { width: 100%; justify-content: flex-start; }
