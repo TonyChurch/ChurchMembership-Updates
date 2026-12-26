@@ -226,6 +226,9 @@ div.edu-linkask { padding: .8rem; border: 1px solid #fcd34d; border-radius: 14px
     .edu-list td { overflow: hidden; overflow-wrap: anywhere; }
     .edu-list .edu-move { flex-wrap: nowrap; }
     .edu-list .edu-move .form-select { min-width: 0; width: 100%; padding: .25rem .35rem; font-size: .8rem; }
+    /* (2026-12-26) «نقل إلى فصل»: القائمة بعرض العمود كله وزر النقل تحتها، ومكان للسهم فيظهر اسم الفصل كاملًا */
+    html .edu-list .c-move .edu-move { flex-wrap: wrap; justify-content: center; }
+    html .edu-list .c-move .edu-move .form-select { flex: 1 1 100%; max-width: none; padding-inline: .3rem 1.25rem; font-size: .78rem; background-image: var(--bs-form-select-bg-img); background-repeat: no-repeat; background-position: left .25rem center; background-size: 11px 9px; }
 }
 .edu-cell-form { margin-bottom: .3rem; }
 .edu-cell-form:last-child { margin-bottom: 0; }
