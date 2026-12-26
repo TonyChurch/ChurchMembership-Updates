@@ -219,3 +219,24 @@ html:not(.edu-ready) .ui-page > .edu-tools ~ .edu-bar { visibility: hidden; anim
 /* (2026-12-03) صفحة «القوائم» في الاجتماعات والخدمات */
 .edu-lists { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .8rem; }
 .edu-lists__links { display: flex; flex-wrap: wrap; gap: .4rem; }
+/* (2026-12-26، طلب المستخدم: «المساحة المستهلكة تفوق أضعاف البيانات») الرأس الملوّن لنظام التعليم في ثلاثة أسطر:
+   العنوان وأوامره، ثم الأرقام الصغيرة وأعياد الميلاد، ثم التبويبات بعرض الرأس */
+@media screen {
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-head.ch-hero.edu-head { gap: .45rem; margin-bottom: .5rem; padding: .6rem .8rem; border-radius: 18px; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head > .ch-head__main { flex: 1 1 100%; max-width: none; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head .ui-page-header__title { flex: 1 1 100%; align-items: flex-start; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head .ch-title-box { flex: 1 1 0; min-width: 0; row-gap: .4rem; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head .ch-title-box > .edu-coordinator--under { flex: 0 1 auto; order: 3; margin: 0; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head .ch-title-box > .ch-actions.edu-backline { flex: 0 1 auto; order: 2; margin: 0; margin-inline-start: auto; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head .ch-title-box > .edu-head-stats { flex: 0 1 auto; flex-direction: row; align-items: center; margin: 0; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head .edu-head-stats > ul.ch-stats { display: flex; width: auto; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head ul.ch-stats > li.ui-chip-stat { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem .15rem .35rem; border-radius: 999px; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head ul.ch-stats > li.ui-chip-stat > i { width: 1.5rem; height: 1.5rem; border-radius: 999px; font-size: .78rem; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head ul.ch-stats > li.ui-chip-stat > strong { font-size: .98rem; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head > .ch-corner { flex: 1 1 100%; max-width: none; min-width: 0; margin: 0; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head > .ch-corner > nav.ch-corner-tabs { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: .2rem; min-width: 0; padding: .3rem; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head nav.ch-corner-tabs > a { flex: 1 0 auto; justify-content: center; padding: .22rem .55rem; white-space: nowrap; }
+    html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head nav.ch-corner-tabs > .edu-money { flex: 3 1 17rem; contain: none; margin: 0; }
+}
+/* «الفصول» صار قرب الحافة اليسرى للرأس المضغوط: قائمته تمتد يمينًا فلا تخرج من الشاشة */
+@media screen and (min-width: 768px) { html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head .ch-tools__menu.edu-classes__menu { inset-inline: auto 0; } }
