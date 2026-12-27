@@ -70,3 +70,6 @@ body {
     .book__period + .book__period { break-before: page; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* طباعة اليمين لليسار بمقياس غير 100%: بدون هذا يُقص يمين الصفحة (انظر theme.css) */
+@media print { html { direction: ltr !important; } body { direction: rtl !important; } }

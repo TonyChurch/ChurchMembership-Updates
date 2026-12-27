@@ -129,3 +129,6 @@ body:has(.as-table--weeks) .as-page, body:has(.as-table--weeks) .as-tools { max-
 .as-table--weeks .as-birth { font-size: .74rem; }
 .as-table--weeks tfoot .as-topic td { height: 8mm; }
 @media screen and (max-width: 1000px) { .as-page:has(.as-table--weeks) { overflow-x: auto; } .as-table--weeks { min-width: 263mm; } }
+
+/* طباعة اليمين لليسار بمقياس غير 100%: بدون هذا يُقص يمين الصفحة (انظر theme.css) */
+@media print { html { direction: ltr !important; } body { direction: rtl !important; } }

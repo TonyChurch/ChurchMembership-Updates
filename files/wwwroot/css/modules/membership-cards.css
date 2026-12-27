@@ -42,3 +42,6 @@ body { margin: 0; padding: 1rem; color: #0f172a; font-family: "Cairo", "Segoe UI
     .mc-tools, .mc-empty { display: none; }
     .mc-card, .mc-card__head, .mc-card__foot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* طباعة اليمين لليسار بمقياس غير 100%: بدون هذا يُقص يمين الصفحة (انظر theme.css) */
+@media print { html { direction: ltr !important; } body { direction: rtl !important; } }

@@ -30,3 +30,6 @@ body { margin: 0; padding: 1rem; color: #172036; font-family: "Cairo", "Segoe UI
     .cards-tools { display: none; }
     .cards { max-width: none; }
 }
+
+/* طباعة اليمين لليسار بمقياس غير 100%: بدون هذا يُقص يمين الصفحة (انظر theme.css) */
+@media print { html { direction: ltr !important; } body { direction: rtl !important; } }

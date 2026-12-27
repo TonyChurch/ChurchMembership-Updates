@@ -17,3 +17,6 @@ body { margin: 0; padding: 1rem; color: #1d1a14; font-family: "Cairo", "Segoe UI
 .sheet__readings dd { margin: 0; min-height: 1.6rem; border-bottom: 1px dotted #999; }
 .sheet__notes { margin-top: 1rem; }
 @media print { body { padding: 0; background: #fff; } .print-tools { display: none; } .sheet { border: 0; } }
+
+/* طباعة اليمين لليسار بمقياس غير 100%: بدون هذا يُقص يمين الصفحة (انظر theme.css) */
+@media print { html { direction: ltr !important; } body { direction: rtl !important; } }

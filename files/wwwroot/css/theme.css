@@ -1832,3 +1832,10 @@ tr.is-search-hidden {
 /* قائمة «الفرد المقصود من الأسرة» تحت خانة الاسم (site.js) */
 select.member-pick { margin-top: .25rem; width: 100%; min-width: 0; font-size: .85rem; padding-block: .2rem; }
 select.member-pick[hidden] { display: none; }
+
+/* طباعة الصفحات من اليمين لليسار: Chrome/Edge يُزيح الصفحة ويقصّ يمينها متى كان مقياس الطباعة غير 100%.
+   جذر المستند وحده يصير من اليسار، والمحتوى يبقى من اليمين كما هو. */
+@media print {
+    html { direction: ltr !important; }
+    body { direction: rtl !important; }
+}

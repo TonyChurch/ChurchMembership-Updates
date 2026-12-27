@@ -63,3 +63,6 @@ body {
     .certificate-tools { display: none; }
     .certificate { min-height: 265mm; }
 }
+
+/* طباعة اليمين لليسار بمقياس غير 100%: بدون هذا يُقص يمين الصفحة (انظر theme.css) */
+@media print { html { direction: ltr !important; } body { direction: rtl !important; } }

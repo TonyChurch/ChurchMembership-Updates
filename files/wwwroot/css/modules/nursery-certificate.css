@@ -180,3 +180,6 @@ b.is-excellent, b.is-very-good, b.is-good, b.is-pass, b.is-weak { padding: .1rem
 .cert--bg .cert__title { font-size: 1.2rem; }
 .cert--bg .cert__verse { display: none; }
 .cert--bg .cert__signs i { margin-top: 4mm; }
+
+/* طباعة اليمين لليسار بمقياس غير 100%: بدون هذا يُقص يمين الصفحة (انظر theme.css) */
+@media print { html { direction: ltr !important; } body { direction: rtl !important; } }
