@@ -1,3 +1,3 @@
 ﻿# ChurchMembership updates
 
-Program files only (no church data). Version 202612272055, 2026-12-27 20:55.
+Program files only (no church data). Version 202612280004, 2026-12-28 00:04.
