@@ -457,6 +457,7 @@ document.addEventListener("change", event => {
         panel.replaceChildren();
         renderTabs();
         if (tab === "news") { renderNews(); return; }
+        renderAlertSwitch();
         if (list.length === 0) {
             const empty = document.createElement("p");
             empty.textContent = "لا توجد إضافات من المستخدمين الآخرين في آخر أسبوعين.";
@@ -474,6 +475,78 @@ document.addEventListener("change", event => {
             time.textContent = when(item.at);
             row.append(who, what, time);
             panel.append(row);
+        });
+    };
+    // تنبيه الدخول على هذا الجهاز والبرنامج مغلق
+    const canPush = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    let subscription = null;
+    const worker = () => navigator.serviceWorker.register("/sw.js").then(() => navigator.serviceWorker.ready);
+    if (canPush) worker().then(item => item.pushManager.getSubscription()).then(item => { subscription = item; }).catch(() => { });
+    const send = (method, body) => fetch("/api/activity/login-alerts", {
+        method, headers: { "Content-Type": "application/json", "X-Login-Alerts": "1" }, body: JSON.stringify(body)
+    }).then(response => { if (!response.ok) throw new Error(response.status); });
+    const subscribe = async () => {
+        if (await Notification.requestPermission() !== "granted") throw new Error("denied");
+        const { key } = await fetch("/api/activity/login-alerts").then(response => response.json());
+        const bytes = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), letter => letter.charCodeAt(0));
+        const manager = (await worker()).pushManager;
+        // اشتراك قديم بمفتاح آخر يمنع الاشتراك الجديد
+        await (await manager.getSubscription())?.unsubscribe();
+        const made = await manager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
+        const data = made.toJSON();
+        await send("POST", { endpoint: data.endpoint, p256dh: data.keys.p256dh, auth: data.keys.auth });
+        subscription = made;
+    };
+    const unsubscribe = async () => {
+        await send("DELETE", { endpoint: subscription.endpoint });
+        await subscription.unsubscribe();
+        subscription = null;
+    };
+    const renderAlertSwitch = () => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "activity-news__more";
+        button.textContent = subscription ? "إيقاف تنبيه الدخول على هذا الجهاز" : "فعّل تنبيه الدخول على هذا الجهاز";
+        button.addEventListener("click", () => {
+            if (!canPush) {
+                button.textContent = "هذا المتصفح لا يدعم التنبيه. على iPhone ثبّت البرنامج على الشاشة الرئيسية أولًا.";
+                return;
+            }
+            button.disabled = true;
+            (subscription ? unsubscribe() : subscribe())
+                .then(() => render())
+                .catch(error => {
+                    button.disabled = false;
+                    button.textContent = error.message === "denied"
+                        ? "الإشعارات ممنوعة لهذا الموقع: اسمح بها من إعدادات المتصفح"
+                        : "تعذر التنفيذ، حاول مرة أخرى";
+                });
+        });
+        panel.append(button);
+    };
+    // رسالة صغيرة عند دخول مستخدم والبرنامج مفتوح
+    const toastKey = "activity-login-toast";
+    const toastLogins = () => {
+        let last;
+        try { last = localStorage.getItem(toastKey); } catch { return; }
+        const logins = list.filter(item => item.login);
+        if (!logins.length) return;
+        try { localStorage.setItem(toastKey, logins[0].at); } catch { return; }
+        // أول مرة على هذا الجهاز: لا تُعرض دخولات قديمة
+        if (!last) return;
+        logins.filter(item => item.at > last).slice(0, 3).forEach((item, index) => {
+            const toast = document.createElement("a");
+            toast.href = item.url;
+            toast.className = "activity-toast";
+            toast.setAttribute("role", "status");
+            toast.style.cssText = `position:fixed;left:16px;bottom:${16 + index * 76}px;z-index:2000;max-width:min(340px,calc(100vw - 32px));padding:12px 16px;border-radius:12px;background:#1f2a44;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none`;
+            const who = document.createElement("b");
+            who.textContent = `🔔 ${item.by}`;
+            const what = document.createElement("div");
+            what.textContent = item.text;
+            toast.append(who, what);
+            document.body.append(toast);
+            setTimeout(() => toast.remove(), 12000);
         });
     };
     const close = () => {
@@ -555,10 +628,11 @@ document.addEventListener("change", event => {
             list = items;
             if (!panel) build();
             refreshBadge();
+            toastLogins();
         })
         .catch(() => { /* الجرس إضافي: البرنامج يعمل بدونه */ });
     load();
-    setInterval(() => { if (!document.hidden) load(); }, 120000);
+    setInterval(() => { if (!document.hidden) load(); }, 45000);
 })();
 
 // صفحات الأسرة: زر ثابت يفتح «إضافة أسرة» مباشرة
