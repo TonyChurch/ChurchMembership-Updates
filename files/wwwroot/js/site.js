@@ -1780,7 +1780,7 @@ document.addEventListener("submit", event => {
         // «عرض الأسرة»: أفرادها تحت البطاقة (أو تحت الصف في الجدول) لاختيار واحد منهم
         const wire = (show, members, family, row) => {
             const sync = () => { if (row) row.hidden = members.hidden; };
-            show.addEventListener("click", async () => {
+            const load = async () => {
                 readPick();
                 if (members.dataset.loaded) { members.hidden = !members.hidden; sync(); return; }
                 show.disabled = true;
@@ -1804,6 +1804,7 @@ document.addEventListener("submit", event => {
                         const personName = document.createElement("span");
                         personName.textContent = person.name;
                         link.append(personName, label);
+                        link.dataset.memberId = person.id;
                         if (bulk && people.length > 1) {
                             // (2026-12-09، طلب المستخدم) تحديد أكثر من اسم من الأسرة وإضافتهم دفعة واحدة
                             const row = document.createElement("div");
@@ -1876,8 +1877,142 @@ document.addEventListener("submit", event => {
                     members.hidden = false;
                     sync();
                 } catch { /* إضافي */ } finally { show.disabled = false; }
-            });
+            };
+            show.addEventListener("click", load);
+            // في «نقل الفرد» زر «تحديد» موجود بمعنى آخر
+            if (!input.closest("[data-family-select]")) addJoin(show, members, load, row);
         };
+        // (2026-12-28، طلب المستخدم) «تحديد» بجوار «عرض الأسرة» دائمًا: تحديد أفراد منها وضمهم لأي مرحلة أو فصل
+        let joinPlaces = null;
+        const loadPlaces = () => joinPlaces ||= fetch("/Families/JoinPlaces", { headers: { Accept: "application/json" } })
+            .then(reply => reply.ok && (reply.headers.get("content-type") || "").includes("json") ? reply.json() : [])
+            .catch(() => []);
+        const joinOne = async (place, ids) => {
+            const token = document.querySelector("input[name=__RequestVerificationToken]")?.value;
+            if (!token) return "تعذر الضم: حدّث الصفحة وحاول مرة أخرى.";
+            const post = (url, body) => fetch(url, { method: "POST", body });
+            if (place.target) {
+                const body = new URLSearchParams({ __RequestVerificationToken: token, op: "extra", target: place.target, returnUrl: "/Help" });
+                ids.forEach(id => body.append("ids", id));
+                const reply = await post("/Members/Bulk", body);
+                const page = new DOMParser().parseFromString(await reply.text(), "text/html");
+                return reply.ok && page.querySelector("main .alert-success[role=status]")?.textContent.trim() || "تعذر الضم، حاول مرة أخرى.";
+            }
+            let done = 0;
+            // الضم خادمًا يردّ برسالة لكل اسم (ضُمَّ، أو سنه أصغر، أو يخدم فيه)، والفصول التعليمية تنتقل لصفحة الفصل
+            const messages = [];
+            for (const id of ids) {
+                try {
+                    const reply = await post(place.url.replace("{id}", id), new URLSearchParams({ __RequestVerificationToken: token }));
+                    if (!reply.ok) continue;
+                    if ((reply.headers.get("content-type") || "").startsWith("text/plain")) { messages.push(await reply.text()); done++; }
+                    else if (reply.redirected) done++;
+                } catch { /* يُحسب فيما لم يتم */ }
+            }
+            if (messages.length === ids.length) return messages.join(" — ");
+            return messages.join(" — ") + `تم ضم ${done} من ${ids.length} إلى ${place.label} (ومن كان مسجلًا فيه لا يتكرر).`
+                + (done < ids.length ? " الباقون يحتاجون اختيارًا أو تأكيدًا: أضفهم من صفحة الفصل." : "");
+        };
+        const addJoin = (show, members, load, row) => loadPlaces().then(places => {
+            if (!places.length) return;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "ui-family-hits__show ui-family-hits__join";
+            button.innerHTML = '<i class="bi bi-check2-square" aria-hidden="true"></i> تحديد';
+            button.setAttribute("aria-pressed", "false");
+            // متجاوران في سطر واحد
+            const pair = document.createElement("span");
+            pair.style.cssText = "display:flex;flex-wrap:wrap;gap:.4rem";
+            show.before(pair);
+            pair.append(show, button);
+            let bar = null;
+            button.addEventListener("click", async () => {
+                if (bar) {
+                    bar.remove();
+                    bar = null;
+                    members.querySelectorAll(".is-join-check").forEach(box => box.remove());
+                    button.setAttribute("aria-pressed", "false");
+                    return;
+                }
+                button.disabled = true;
+                if (!members.dataset.loaded) await load();
+                button.disabled = false;
+                if (!members.dataset.loaded) return;
+                members.hidden = false;
+                if (row) row.hidden = false;
+                const links = [...members.querySelectorAll("a[data-member-id]")];
+                if (!links.length) return;
+                // الصفحات التي لها تحديد خاص بها: المربعات نفسها تخدم الاثنين
+                links.filter(link => !link.parentElement.classList.contains("ui-family-hits__row")).forEach(link => {
+                    const wrap = document.createElement("div");
+                    wrap.className = "ui-family-hits__row";
+                    link.before(wrap);
+                    wrap.append(link);
+                });
+                links.forEach(link => {
+                    if (link.parentElement.querySelector(".ui-family-hits__check")) return;
+                    const box = document.createElement("input");
+                    box.type = "checkbox";
+                    box.value = link.dataset.memberId;
+                    box.className = "ui-family-hits__check is-join-check";
+                    box.setAttribute("aria-label", "تحديد " + link.querySelector("span").textContent);
+                    link.before(box);
+                });
+                const boxes = () => [...members.querySelectorAll(".ui-family-hits__check")];
+                bar = document.createElement("div");
+                bar.className = "ui-family-hits__bulk";
+                const allLabel = document.createElement("label");
+                const all = document.createElement("input");
+                all.type = "checkbox";
+                allLabel.append(all, " تحديد الكل");
+                const select = document.createElement("select");
+                select.className = "form-select form-select-sm";
+                select.style.cssText = "width:auto;max-width:100%";
+                select.setAttribute("aria-label", "ضم المحددين إلى");
+                select.add(new Option("ضم المحددين إلى…", ""));
+                const groups = new Map();
+                places.forEach((place, index) => {
+                    if (!groups.has(place.group)) {
+                        const group = document.createElement("optgroup");
+                        group.label = place.group;
+                        groups.set(place.group, group);
+                        select.append(group);
+                    }
+                    groups.get(place.group).append(new Option(place.label, index));
+                });
+                const go = document.createElement("button");
+                go.type = "button";
+                go.className = "ui-family-hits__show";
+                const status = document.createElement("span");
+                status.setAttribute("role", "status");
+                status.style.flexBasis = "100%";
+                const chosen = () => boxes().filter(box => box.checked).map(box => box.value);
+                const refresh = () => {
+                    const count = chosen().length;
+                    go.textContent = `ضم المحددين (${count})`;
+                    go.disabled = !count || !select.value;
+                    all.checked = count > 0 && count === boxes().length;
+                };
+                all.addEventListener("change", () => {
+                    boxes().forEach(box => { box.checked = all.checked; box.dispatchEvent(new Event("change", { bubbles: true })); });
+                });
+                const current = bar;
+                members.addEventListener("change", () => { if (current.isConnected) refresh(); });
+                go.addEventListener("click", async () => {
+                    const place = places[select.value];
+                    const ids = chosen();
+                    if (!place || !ids.length || !confirm(`ضم ${ids.length} إلى «${place.label}» ${place.group.split(" ")[0]}؟`)) return;
+                    go.disabled = true;
+                    status.textContent = "جارٍ الضم…";
+                    try { status.textContent = await joinOne(place, ids); } catch { status.textContent = "تعذر الضم، حاول مرة أخرى."; }
+                    go.disabled = false;
+                });
+                bar.append(allLabel, select, go, status);
+                members.prepend(bar);
+                button.setAttribute("aria-pressed", "true");
+                refresh();
+            });
+        });
         const showButton = () => {
             const show = document.createElement("button");
             show.type = "button";
