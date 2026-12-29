@@ -27,8 +27,7 @@
             if (back) line.insertBefore(back, line.firstChild);
             // (2026-11-26، طلب المستخدم) «منسق الخدمة» سطر مستقل تحت اسم الصفحة مباشرة (كان في آخر سطر «رجوع»)
             var coordinator = titleBox.querySelector(':scope > .edu-coordinator') || header.querySelector('.edu-coordinator');
-            if (coordinator) { coordinator.classList.add('edu-coordinator--under'); titleBox.appendChild(coordinator); }
-            if (line.children.length) titleBox.appendChild(line); else line.remove();
+            if (coordinator) { coordinator.classList.add('edu-coordinator--under'); }
 
             // (2026-12-29، طلب المستخدم) «الفصول» و«الدارسون» و«المدرسون» بجوار اسم الصفحة مباشرة
             var opened = header.querySelector('.edu-classopen');
@@ -61,7 +60,6 @@
                 var classesLink = quick && quick.querySelector(':scope > a.edu-quicknav__classes');
                 if (classesLink) classesLink.replaceWith(classes);
                 else line.appendChild(classes);
-                if (!line.parentNode && line.children.length) titleBox.appendChild(line);
                 document.addEventListener('keydown', function (event) {
                     if (event.key !== 'Escape' || !classes.open) return;
                     classes.open = false;
@@ -69,33 +67,43 @@
                 });
             }
 
-            // (3) (2026-11-26، طلب المستخدم) الأرقام (دارس / نشط / مربوط بملف...) وشارة «أعياد الميلاد» تخرج من بطاقة التبويبات
-            // إلى سطر تحت سطر «رجوع / أدوات / الفصول» داخل الرأس؛ وبطاقة التبويبات تبقى روابط فقط
+            // (2026-11-28، طلب المستخدم) أمر نادر أو خطر في شريط الصفحة (مثل «إزالة» الفصل) ينتقل إلى آخر «أدوات»
+            var tool = line.querySelector(':scope > .ch-tools:not(.edu-classes)');
+            var menu = tool && tool.querySelector(':scope > .ch-tools__menu');
+            if (menu) Array.prototype.forEach.call(document.querySelectorAll('.app-main [data-edu-head-tool]'), function (node) { menu.appendChild(node); });
+
+            // (2026-12-29، طلب المستخدم بالأسهم) السطر الأول: العنوان والأزرار الثلاثة، وفي طرفه «أدوات» ومنسق الخدمة
+            if (tool || coordinator) {
+                var end = document.createElement('div');
+                end.className = 'ch-actions edu-headend no-print';
+                if (tool) end.appendChild(tool);
+                if (coordinator) end.appendChild(coordinator);
+                titleBox.appendChild(end);
+            }
+
+            // السطر الثاني: «رجوع» ثم الأرقام ثم أوامر الصفحة (قوائم الفصول، الشهر)، وأعياد الميلاد في طرفه
             var stats = header.querySelector('.ch-corner > ul.ch-stats');
             var bday = header.querySelector('.edu-bday');
             var money = header.querySelector('.edu-money');
-            if (stats || bday || money) {
-                var statsRow = document.createElement('div');
-                statsRow.className = 'edu-head-stats no-print';
-                if (stats) {
-                    var sep = stats.nextElementSibling;
-                    if (sep && sep.classList.contains('ch-corner__sep')) sep.remove();
-                    sep = stats.previousElementSibling;
-                    if (sep && sep.classList.contains('ch-corner__sep')) sep.remove();
-                    statsRow.appendChild(stats);
-                }
-                if (bday) statsRow.appendChild(bday);
-                // (2026-11-26) بيان الاشتراكات المجمَّعة (للكاهن) تحت الأرقام وأعياد الميلاد
-                if (money) statsRow.appendChild(money);
-                titleBox.appendChild(statsRow);
-                // (2026-11-28، طلب المستخدم بالأسهم) على الشاشة العريضة ينتقل البيان إلى أسفل بطاقة التبويبات
-                var tabs = header.querySelector('.ch-corner > nav.ch-corner-tabs');
-                if (money && tabs) whenWide('(min-width: 768px)', function (wide) { (wide ? tabs : statsRow).appendChild(money); });
+            var statsRow = document.createElement('div');
+            statsRow.className = 'edu-head-stats no-print';
+            var backbar = line.querySelector(':scope > .ui-backbar');
+            if (backbar) statsRow.appendChild(backbar);
+            if (stats) {
+                var sep = stats.nextElementSibling;
+                if (sep && sep.classList.contains('ch-corner__sep')) sep.remove();
+                sep = stats.previousElementSibling;
+                if (sep && sep.classList.contains('ch-corner__sep')) sep.remove();
+                statsRow.appendChild(stats);
             }
-
-            // (2026-11-28، طلب المستخدم) أمر نادر أو خطر في شريط الصفحة (مثل «إزالة» الفصل) ينتقل إلى آخر «أدوات»
-            var menu = line.querySelector(':scope > .ch-tools:not(.edu-classes) > .ch-tools__menu');
-            if (menu) Array.prototype.forEach.call(document.querySelectorAll('.app-main [data-edu-head-tool]'), function (node) { menu.appendChild(node); });
+            if (line.children.length) statsRow.appendChild(line); else line.remove();
+            if (bday) statsRow.appendChild(bday);
+            // (2026-11-26) بيان الاشتراكات المجمَّعة (للكاهن)
+            if (money) statsRow.appendChild(money);
+            if (statsRow.children.length) titleBox.appendChild(statsRow);
+            // (2026-11-28، طلب المستخدم بالأسهم) على الشاشة العريضة ينتقل البيان إلى أسفل بطاقة التبويبات
+            var tabs = header.querySelector('.ch-corner > nav.ch-corner-tabs');
+            if (money && tabs) whenWide('(min-width: 768px)', function (wide) { (wide ? tabs : statsRow).appendChild(money); });
 
             // قائمة «طباعة الشهادات والكشف» في شريط الأوامر: تُغلق بالضغط خارجها أو بـ Esc
             var print = document.querySelector('.app-main .edu-bar > .edu-print');

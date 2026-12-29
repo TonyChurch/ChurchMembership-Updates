@@ -106,7 +106,7 @@
 
     // «أدوات» في رأس الصفحة (الرأس المضغوط): يفتحها ويضع المؤشر على أول أمر فيها
     function openTools() {
-        const tools = [...document.querySelectorAll(".app-main details.ch-tools")].find(item => item.offsetParent !== null);
+        const tools = [...document.querySelectorAll(".app-main details.ch-tools:not(.edu-classes)")].find(item => item.offsetParent !== null);
         if (!tools) return false;
         tools.open = !tools.open;
         if (tools.open) tools.querySelector(".ch-tools__menu a, .ch-tools__menu button")?.focus();
