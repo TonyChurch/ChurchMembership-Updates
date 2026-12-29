@@ -30,18 +30,25 @@
             if (coordinator) { coordinator.classList.add('edu-coordinator--under'); titleBox.appendChild(coordinator); }
             if (line.children.length) titleBox.appendChild(line); else line.remove();
 
-            // (2026-11-26) شرائح الصفوف صارت قائمة منسدلة «الفصول (عددها)» بجوار «أدوات» (كانت سطرين في الرأس تُقطع مع 11 فصلًا)؛
+            // (2026-12-29، طلب المستخدم) «الفصول» و«الدارسون» و«المدرسون» بجوار اسم الصفحة مباشرة
+            var opened = header.querySelector('.edu-classopen');
+            var heading = titleBox.querySelector(':scope > h1');
+            if (opened && heading) heading.after(opened);
+            var quick = header.querySelector('.edu-quicknav');
+            if (quick) titleBox.appendChild(quick);
+
+            // (2026-11-26) شرائح الصفوف صارت قائمة منسدلة «الفصول (عددها)» (كانت سطرين في الرأس تُقطع مع 11 فصلًا)، ومكانها أول الأزرار الثلاثة؛
             // في صفحة فصل يحمل الزر اسمه، والفصل الحالي مميّز داخل اللوحة. الإغلاق بالضغط خارجها (compact-head.js) وبـ Esc (هنا)
             var strip = document.querySelector('.app-main .edu-top--compact + .edu-strip--compact');
             if (strip) {
-                var classCount = strip.querySelectorAll(':scope > .edu-strip__item:not(.edu-strip__add)').length;
-                var current = strip.querySelector(':scope > .edu-strip__item.is-open');
+                var classCount = strip.querySelectorAll('.edu-strip__item:not(.edu-strip__add)').length;
+                var current = strip.querySelector('.edu-strip__item.is-open');
                 var currentName = current ? current.cloneNode(true) : null;
                 if (currentName) Array.prototype.forEach.call(currentName.querySelectorAll('i, .edu-strip__count'), function (node) { node.remove(); });
                 var classes = document.createElement('details');
                 classes.className = 'ch-tools edu-classes no-print';
                 var summary = document.createElement('summary');
-                summary.className = 'ui-btn' + (current ? ' edu-classes__current ' + (current.className.match(/edu-tone-\d/) || [''])[0] : '');
+                summary.className = 'edu-quicknav__btn edu-quicknav__classes' + (current ? ' edu-classes__current ' + (current.className.match(/edu-tone-\d/) || [''])[0] : '');
                 summary.innerHTML = '<i class="bi bi-easel-fill" aria-hidden="true"></i> ';
                 summary.appendChild(document.createTextNode(currentName ? 'الفصل: ' + currentName.textContent.trim() : 'الفصول (' + classCount + ')'));
                 summary.insertAdjacentHTML('beforeend', ' <i class="bi bi-chevron-down edu-classes__caret" aria-hidden="true"></i>');
@@ -51,11 +58,10 @@
                 panel.appendChild(strip);
                 classes.appendChild(summary);
                 classes.appendChild(panel);
-                var toolsMenu = line.querySelector(':scope > .ch-tools');
-                if (toolsMenu) toolsMenu.after(classes);
-                else if (coordinator && coordinator.parentNode === line) line.insertBefore(classes, coordinator);
+                var classesLink = quick && quick.querySelector(':scope > a.edu-quicknav__classes');
+                if (classesLink) classesLink.replaceWith(classes);
                 else line.appendChild(classes);
-                if (!line.parentNode) titleBox.appendChild(line);
+                if (!line.parentNode && line.children.length) titleBox.appendChild(line);
                 document.addEventListener('keydown', function (event) {
                     if (event.key !== 'Escape' || !classes.open) return;
                     classes.open = false;

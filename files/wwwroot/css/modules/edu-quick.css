@@ -112,15 +112,14 @@ html:not(.edu-ready) .ui-page > .edu-tools ~ .edu-bar { visibility: hidden; anim
 /* سطر الأرقام والشارة لا يحدد عرض أعمدة التبويبات (يلتف داخل خاناته بدل أن يوسّع البطاقة) */
 .app-main header.ch-head .ch-corner > nav.ch-corner-tabs > ul.edu-tab-stats { contain: inline-size; min-width: 0; }
 /* (2026-11-26، js/edu-head.js) الصفوف قائمة منسدلة «الفصول (عددها)» بجوار «أدوات»: لوحة فيها الشرائح بألوانها وأعدادها، تلتف أسطرًا ولا تُسحب */
-.app-main header.ch-head .edu-classes > summary { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
-.app-main header.ch-head .edu-classes > summary.edu-classes__current { border-inline-start: 4px solid var(--tone); }
+.app-main header.ch-head .edu-classes > summary.edu-classes__current { border-inline-start: 5px solid var(--tone); }
 .edu-classes__caret { font-size: .7rem; transition: transform .15s; }
 .edu-classes[open] .edu-classes__caret { transform: rotate(180deg); }
 .ch-tools__menu.edu-classes__menu { min-width: min(18rem, 92vw); width: max-content; max-width: min(36rem, 92vw); max-height: min(60vh, 26rem); overflow-y: auto; }
 .edu-classes__menu > nav.edu-strip--menu { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; overflow: visible; }
 .edu-classes__menu > nav.edu-strip--menu .edu-strip__item { flex: none; white-space: nowrap; width: auto; }
 @media (max-width: 767.98px) {
-    .ch-actions > .ch-tools.edu-classes .ch-tools__menu.edu-classes__menu { width: auto; max-width: 100%; }
+    .edu-quicknav > .ch-tools.edu-classes .ch-tools__menu.edu-classes__menu { inset-inline: 0; width: auto; min-width: 0; max-width: 100%; }
     .edu-classes__menu > nav.edu-strip--menu { flex-wrap: wrap; overflow: visible; }
     .edu-classes__menu > nav.edu-strip--menu .edu-strip__item { white-space: normal; }
 }
@@ -238,5 +237,43 @@ html:not(.edu-ready) .ui-page > .edu-tools ~ .edu-bar { visibility: hidden; anim
     html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head nav.ch-corner-tabs > a { flex: 1 0 auto; justify-content: center; padding: .22rem .55rem; white-space: nowrap; }
     html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head nav.ch-corner-tabs > .edu-money { flex: 3 1 17rem; contain: none; margin: 0; }
 }
-/* «الفصول» صار قرب الحافة اليسرى للرأس المضغوط: قائمته تمتد يمينًا فلا تخرج من الشاشة */
-@media screen and (min-width: 768px) { html body[data-hero-head] .app-main .edu-top--compact > header.ch-hero.edu-head .ch-tools__menu.edu-classes__menu { inset-inline: auto 0; } }
+/* (2026-12-29، طلب المستخدم) «الفصول» و«الدارسون» و«المدرسون»: أزرار ذهبية ظاهرة بجوار اسم الصفحة في كل صفحات النظام */
+.edu-quicknav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.app-main header.ch-head .ch-title-box > .edu-quicknav { order: 1; flex: 0 0 auto; margin: 0 .35rem; }
+.edu-quicknav .edu-classes { position: relative; margin: 0; }
+html body .app-main header.edu-head .edu-quicknav .edu-quicknav__btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.35rem; padding: .35rem 1rem; border: 2px solid #f2b53a; border-radius: 999px; background: linear-gradient(135deg, #ffe7a3, #ffc94d); color: #3a2400; font-size: .95rem; font-weight: 800; line-height: 1.4; white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+html body .app-main header.edu-head .edu-quicknav .edu-quicknav__btn > i:first-child { color: #8a1446; }
+html body .app-main header.edu-head .edu-quicknav .edu-quicknav__btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+html body .app-main header.edu-head .edu-quicknav .edu-quicknav__btn.is-active { background: #fff; box-shadow: 0 0 0 3px rgba(255, 214, 120, .85); }
+.edu-quicknav summary { list-style: none; }
+.edu-quicknav summary::-webkit-details-marker { display: none; }
+@media (max-width: 767.98px) {
+    .app-main header.ch-head .ch-title-box > .edu-quicknav { flex: 1 1 100%; position: relative; margin: 0; gap: .3rem; }
+    .edu-quicknav > * { flex: 1 1 0; min-width: max-content; }
+    .edu-quicknav > .ch-tools.edu-classes { position: static; }
+    .edu-quicknav > .ch-tools.edu-classes > summary { width: 100%; }
+    html body .app-main header.edu-head .edu-quicknav .edu-quicknav__btn { padding: .3rem .5rem; font-size: .86rem; }
+}
+/* (2026-12-29، طلب المستخدم) عدد الدارسين والمدرسين بجوار اسم الفصل وزر «نقل»، وصفحة النقل */
+.edu-classcounts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; font-size: .8rem; line-height: 1.5; vertical-align: middle; }
+.edu-classcounts__n, .edu-classcounts__move { display: inline-flex; align-items: center; gap: .25rem; padding: .1rem .5rem; border: 1px solid; border-radius: 999px; white-space: nowrap; font-weight: 700; }
+.edu-classcounts__n b { font-size: .95rem; font-weight: 800; }
+.edu-classcounts__n--st { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+.edu-classcounts__n--te { border-color: #c4b5fd; background: #f5f3ff; color: #6d28d9; }
+.edu-classcounts__move, .edu-classcounts__move:hover { border-color: #f2b53a; background: #ffe7a3; color: #3a2400; text-decoration: none; }
+.app-main header.ch-head .ch-title-box > .edu-classopen { order: 0; }
+.ch-tools__menu.edu-classes__menu { max-width: min(46rem, 92vw); min-width: min(26rem, 92vw); }
+.edu-classes__menu > nav.edu-strip--menu { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+.edu-classes__menu > nav.edu-strip--menu .edu-strip__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .5rem; }
+.edu-classes__menu > nav.edu-strip--menu .edu-strip__row .edu-strip__item { flex: 1 1 9rem; margin: 0; }
+.edu-classes__menu > nav.edu-strip--menu .edu-strip__stage { grid-column: 1 / -1; }
+.edu-strip__row { display: inline-flex; align-items: center; gap: .3rem; }
+.edu-classes .edu-classcounts { color: #1e293b; }
+.edu-classes--stage td[data-label="الفصل"] .edu-classcounts { display: flex; margin-top: .25rem; }
+.edu-move { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: .8rem; align-items: start; }
+.edu-move > section { min-width: 0; padding: .6rem; }
+.edu-move__title { font-size: 1rem; margin: 0 0 .5rem; }
+.edu-move__empty, .edu-move__note { margin: 0 0 .5rem; font-size: .84rem; }
+.edu-move__row { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; }
+.edu-move__row .form-select { width: auto; flex: 1 1 9rem; }
+.edu-move .bulk-bar .form-select { width: auto; max-width: 100%; }
