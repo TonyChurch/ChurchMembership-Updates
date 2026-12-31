@@ -1,0 +1,22 @@
+/* صفحة «روابط» */
+.links-page { display: grid; gap: 1rem; }
+.links-page > * { min-width: 0; }
+.links-card { padding: 1rem; }
+.links-card h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 .5rem; }
+.links-list { list-style: none; margin: 0; padding: 0; }
+.links-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .7rem 0; border-top: 1px solid var(--ui-border, #e2e8f0); }
+.links-row:first-child { border-top: 0; }
+.links-row__text { display: grid; flex: 1 1 16rem; min-width: 0; }
+.links-row__text a { overflow-wrap: anywhere; text-align: right; font-size: .9rem; }
+.links-row__text small, .links-empty { color: var(--ui-text-muted, #64748b); }
+.links-row__actions { display: flex; gap: .4rem; }
+.links-edit { flex-basis: 100%; }
+.links-edit summary { cursor: pointer; font-size: .85rem; color: var(--ui-text-muted, #64748b); }
+.links-add { margin-top: .75rem; }
+.links-add > summary { display: inline-flex; list-style: none; cursor: pointer; }
+.links-add > summary::-webkit-details-marker { display: none; }
+.links-form { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .6rem 0; }
+.links-form label { display: grid; gap: .2rem; min-width: 0; }
+.links-form__wide { grid-column: 1 / -1; }
+.links-form button { justify-self: start; }
+@media (max-width: 640px) { .links-form { grid-template-columns: 1fr; } }
