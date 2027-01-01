@@ -499,6 +499,35 @@
     font-weight: 700;
 }
 
+.fp-head__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin: .3rem 0 .1rem;
+}
+
+.fp-head__stats span {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .15rem .65rem;
+    color: #1f2937;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    font-size: .84rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fp-head__stats b {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.fp-head__stats .is-male { color: #1d4ed8; }
+.fp-head__stats .is-female { color: #be185d; }
+
 .fp-head__family p {
     margin: .15rem 0 0;
     color: var(--ui-text-muted);
