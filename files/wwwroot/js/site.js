@@ -245,6 +245,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (/(ExternalConfessionFather\w*|PhoneNumber)$/.test(input.name)) params.set("formatOnly", "true");
         // الأب والأم البالغان يُقترح لهما مرحلة الأسرة
         if (kind === "NationalId" && ["father", "mother"].includes(roleOf(input))) params.set("parent", "true");
+        // صفحة الأسرة: المحذوف لا يعيق (الرقم القومي للوحة يُرسل مع الموبايل)
+        if (input.form?.querySelector("[data-attach-deleted]")) {
+            params.set("attachDeleted", "true");
+            const paneId = input.closest("[data-pane]")?.querySelector('input[name$=".NationalId"]')?.value;
+            if (kind === "Mobile" && paneId?.length === 14) params.set("nid", paneId);
+        }
         try {
             const response = await fetch(`/Validation/${kind}?${params}`, { headers: { "Accept": "application/json" } });
             if (!response.ok) return;
@@ -252,7 +258,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (kind === "NationalId" && data.birthDate) fillFromNationalId(input, data);
             const genderError = kind === "NationalId" && data.ok && data.gender ? roleGenderError(input, data.gender) : "";
             if (genderError) { showMessage(input, false, genderError); return; }
-            showMessage(input, data.ok, data.ok ? (kind === "NationalId" && data.birthDate ? `✓ ${data.gender} · ${data.age} سنة` : "✓") : data.message, data.owner);
+            showMessage(input, data.ok, data.deleted ? data.message : data.ok ? (kind === "NationalId" && data.birthDate ? `✓ ${data.gender} · ${data.age} سنة` : "✓") : data.message, data.owner);
+            // موبايل كُتب قبل الرقم القومي يُعاد فحصه بعد معرفة أنه المحذوف نفسه
+            if (data.deleted) input.closest("[data-pane]")?.querySelectorAll('input[name$=".Phone"], input[name$=".Phone2"]').forEach(phone => { if (phone.value.length === 11) check(phone, "Mobile"); });
         } catch { /* الفحص الفوري اختياري؛ الحفظ يتحقق مرة أخرى */ }
     };
 
